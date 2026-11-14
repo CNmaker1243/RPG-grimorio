@@ -23,10 +23,12 @@
 - [x] Verify persisted rolls, same-account live updates and desktop/mobile navigation.
 - [x] Record tested outcomes and explicit verification limits in AUDIT.md.
 - [ ] Verify signup/email/password/Google completion — needs a real account/provider flow.
-- [ ] Verify live updates across distinct users — needs a second authorized session.
+- [x] Verify live updates across distinct users — temporary player and requesting owner's sessions exercised bidirectional rolls and live inventory changes.
 - [ ] Certify forced database tie/reroll and all pointer-selection states — unverified execution paths, not a readiness claim.
 
 # Functional maintenance
-- [ ] Inspect current policies, RPCs, realtime, authentication and numeric inputs; preserve correct implementations.
-- [ ] Fix confirmed defects only and add focused regression tests.
-- [ ] Exercise changed flows and existing automated tests; document evidence and manual verification gaps.
+- [x] Inspect current policies, RPCs, realtime, authentication and numeric inputs; preserve correct implementations.
+- [x] Fix confirmed defects only and add focused regression tests.
+- [x] Exercise changed flows and existing automated tests; document evidence and manual verification gaps.
+- [ ] Verify three simultaneous identities (two players plus GM), forced RPC ties/rerolls and all deletion/editor controls — requires extended controlled flow tests; not certified.
+- [ ] Complete password-recovery UX — no existing reset request or recovery handler found; remains absent rather than silently replacing authentication.

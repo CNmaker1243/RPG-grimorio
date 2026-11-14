@@ -51,3 +51,8 @@ use the editor.
 - Require active campaign membership for character and inventory reads and writes, including former owners, so removal revokes every related access path.
 - Clear query caches on sign-out and periodically revalidate campaign membership; scoped realtime subscriptions avoid unrelated campaign refreshes.
 - Keep public invite pages public with an inline sign-in action and return confirmation links to the public auth page before protected navigation.
+
+## Maintenance validation
+- Keep numeric draft validation in `src/lib/validation.ts` and sheet-specific checks in `src/lib/sheets.ts`; invalid drafts must not serialize NaN into backend writes.
+- Fetch active combats separately from bounded completed history so newer fights cannot hide actionable combat states.
+- Use one independently cleaned-up realtime channel per sheet table; filter campaign rows in callbacks, accept primary-key-only DELETE events and refresh on subscription to recover missed changes.
