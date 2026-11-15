@@ -1,3 +1,5 @@
+import { useConfirm } from "@/components/ConfirmProvider";
+import { LoadingState, EmptyState, ErrorState } from "@/components/Feedback";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -27,6 +29,7 @@ export const Route = createFileRoute("/_authenticated/campanha/$id/mestra")({
 });
 
 function PainelMestra() {
+  const confirm = useConfirm();
   const { id } = Route.useParams();
   useSheetUpdates(id);
   const qc = useQueryClient();
@@ -70,13 +73,13 @@ function PainelMestra() {
     refresh();
   }
   async function removeMember(mid: string, n: string) {
-    if (!confirm(`Remover ${n} da campanha?`)) return;
+    if (!await confirm({title:`Remover "${n}" da campanha?`,description:"O jogador perderá acesso à campanha e às suas fichas. O histórico será preservado.",action:"Remover jogador"})) return;
     const { error } = await supabase.from("campaign_members").delete().eq("id", mid);
     if (error) { toast.error(errMsg(error)); return; }
     refresh();
   }
   async function deleteCampaign() {
-    if (!confirm("Excluir a campanha e todos os dados dela? Isso não pode ser desfeito.")) return;
+    if (!await confirm({title:`Excluir a campanha "${c?.name}"?`,description:"Todos os personagens, modelos, itens, combates e rolagens desta campanha serão apagados permanentemente. Isso não pode ser desfeito."})) return;
     const { error } = await supabase.from("campaigns").delete().eq("id", id);
     if (error) { toast.error(errMsg(error)); return; }
     qc.invalidateQueries({ queryKey: ["my-campaigns"] });

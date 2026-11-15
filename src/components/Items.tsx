@@ -1,3 +1,5 @@
+import { useConfirm } from "@/components/ConfirmProvider";
+import { LoadingState, EmptyState, ErrorState } from "@/components/Feedback";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -71,6 +73,7 @@ function ItemForm({ campaignId, item, categories, done }: { campaignId: string; 
 }
 
 export function ItemsManager({ id }: { id: string }) {
+  const confirm = useConfirm();
   const qc = useQueryClient();
   const items = useQuery(itemsQuery(id));
   const chars = useQuery(charactersQuery(id));
@@ -80,7 +83,7 @@ export function ItemsManager({ id }: { id: string }) {
   const categories = [...new Set(list.map(i => i.category).filter(Boolean))];
   const refresh = () => qc.invalidateQueries({ queryKey: ["items", id] });
   async function remove(i: Item) {
-    if (!confirm(`Excluir o item ${i.name}? Ele sairá de todas as fichas.`)) return;
+    if (!await confirm({title:`Excluir o item "${i.name}"?`,description:"O item será removido permanentemente da campanha e de todas as fichas. O histórico será preservado."})) return;
     const { error } = await supabase.from("items").delete().eq("id", i.id); if (error) { toast.error(errMsg(error)); return; } await refresh();
   }
   async function give(i: Item) {

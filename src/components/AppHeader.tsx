@@ -15,18 +15,18 @@ export function AppHeader() {
   }
   return (
     <header className="border-b border-border bg-card/60 backdrop-blur sticky top-0 z-20">
-      <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
-        <Link to="/painel" className="flex items-center gap-2 font-display text-2xl font-bold text-primary">
-          <Dices className="h-6 w-6" /> Grimório
+      <div className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] max-w-6xl items-center gap-2 px-4 py-3">
+        <Link to="/painel" className="flex min-w-0 items-center gap-2 font-display text-2xl font-bold text-primary">
+          <Dices className="h-6 w-6 shrink-0" /> <span className="truncate">Grimório</span>
         </Link>
-        <nav className="ml-auto flex items-center gap-1 text-sm">
-          <Link to="/painel" className="rounded-md px-3 py-2 hover:bg-secondary" activeProps={{ className: "text-primary" }}>
-            Painel
+        <nav aria-label="Navegação principal" className="flex items-center gap-1 text-sm">
+          <Link to="/painel" className="rounded-md px-2 py-3 sm:px-3 hover:bg-secondary" activeProps={{ className: "text-primary" }}>
+            Campanhas
           </Link>
-          <Link to="/fichas" className="rounded-md px-3 py-2 hover:bg-secondary" activeProps={{ className: "text-primary" }}>
-            Minhas fichas
+          <Link to="/fichas" className="rounded-md px-2 py-3 sm:px-3 hover:bg-secondary" activeProps={{ className: "text-primary" }}>
+            Fichas
           </Link>
-          <Button variant="ghost" size="sm" onClick={signOut} aria-label="Sair">
+          <Button variant="ghost" size="sm" onClick={signOut} aria-label="Sair" title="Sair">
             <LogOut className="h-4 w-4" /> <span className="hidden sm:inline">Sair</span>
           </Button>
         </nav>

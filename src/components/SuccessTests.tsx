@@ -1,3 +1,5 @@
+import { useConfirm } from "@/components/ConfirmProvider";
+import { LoadingState, EmptyState, ErrorState } from "@/components/Feedback";
 import { useState } from "react";
 import { useQuery,useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -17,9 +19,10 @@ export function SuccessTestEditor({id}:{id:string}){
  return <section className="space-y-4 border-t border-border pt-6"><h2 className="text-3xl">Testes de sucesso</h2><form onSubmit={create} className="grid gap-3 sm:grid-cols-3"><div className="space-y-1"><Label htmlFor="test-name">Nome do teste</Label><Input id="test-name" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></div><div className="space-y-1"><Label>Perícia do teste</Label><Select value={skill} onValueChange={setSkill}><SelectTrigger aria-label="Perícia do teste"><SelectValue placeholder="Selecionar perícia"/></SelectTrigger><SelectContent>{data?.skills.map(s=><SelectItem key={s.id} value={s.id}>{data.templates.find(t=>t.id===s.template_id)?.name} · {s.name}</SelectItem>)}</SelectContent></Select></div><div className="space-y-1"><Label htmlFor="test-difficulty">Dificuldade</Label><Input id="test-difficulty" type="number" required min={1} max={100} value={Number.isNaN(difficulty)?"":difficulty} onChange={e=>setDifficulty(e.target.valueAsNumber)}/></div><Button disabled={!name.trim()||!skill||!integerInRange(difficulty,1,100)}>Criar teste</Button></form><ul className="divide-y divide-border">{data?.tests.map(t=><TestSettings key={`${t.id}-${t.difficulty}-${t.name}`} test={t} refresh={()=>qc.invalidateQueries({queryKey:["sheets",id]})}/>)}</ul></section>;
 }
 function TestSettings({test,refresh}:{test:SuccessTest;refresh:()=>Promise<unknown>}){
+ const confirm = useConfirm();
  const [name,setName]=useState(test.name);const [difficulty,setDifficulty]=useState(test.difficulty);
  async function save(){if(!integerInRange(difficulty,1,100))return;const {error}=await supabase.from("success_tests").update({name:name.trim(),difficulty}).eq("id",test.id);if(error){toast.error(errMsg(error));return;}await refresh();toast.success("Teste salvo");}
- async function remove(){if(!confirm(`Excluir o teste ${test.name}?`))return;const {error}=await supabase.from("success_tests").delete().eq("id",test.id);if(error){toast.error(errMsg(error));return;}await refresh();}
+ async function remove(){if(!await confirm({title:`Excluir o teste "${test.name}"?`,description:"Ele não estará mais disponível para novas rolagens. O histórico será preservado. A exclusão é permanente."}))return;const {error}=await supabase.from("success_tests").delete().eq("id",test.id);if(error){toast.error(errMsg(error));return;}await refresh();}
  return <li className="flex flex-wrap items-end gap-3 py-4"><div className="min-w-0 flex-1 space-y-1"><Label>Teste</Label><Input aria-label={`Nome do teste ${test.name}`} value={name} onChange={e=>setName(e.target.value)}/></div><div className="w-28 space-y-1"><Label>Dificuldade</Label><Input aria-label={`Dificuldade de ${test.name}`} type="number" min={1} max={100} value={Number.isNaN(difficulty)?"":difficulty} onChange={e=>setDifficulty(e.target.valueAsNumber)}/></div><Button onClick={save} disabled={!name.trim()||!Number.isInteger(difficulty)||difficulty<1||difficulty>100}>Salvar teste</Button><Button size="icon" variant="ghost" aria-label={`Excluir teste ${test.name}`} title="Excluir teste" onClick={remove}><Trash2 className="h-4 w-4"/></Button></li>;
 }
 export function SuccessTestRoller({id}:{id:string}){

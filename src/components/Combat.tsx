@@ -1,3 +1,5 @@
+import { useConfirm } from "@/components/ConfirmProvider";
+import { LoadingState, EmptyState, ErrorState } from "@/components/Feedback";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -73,6 +75,7 @@ export function CombatPanel({ id }: { id: string }) {
 }
 
 function CombatCard({ cb, master, controlsAttacker, controlsDefender, defenderAttrs, busy, call }: { cb: Combat; master: boolean; controlsAttacker: boolean; controlsDefender: boolean; defenderAttrs: { id: string; name: string; value: number }[]; busy: boolean; call: (fn: () => PromiseLike<{ error: unknown }>, ok?: string) => Promise<void> }) {
+  const confirm = useConfirm();
   const [def, setDef] = useState("");
   const validDef = defenderAttrs.some(x => x.id === def && Number.isInteger(x.value) && x.value >= 1 && x.value <= 100);
   const open = ["awaiting_defense_attribute", "awaiting_defense", "awaiting_reroll"].includes(cb.status);
@@ -91,7 +94,7 @@ function CombatCard({ cb, master, controlsAttacker, controlsDefender, defenderAt
       {cb.status === "awaiting_defense" && (controlsDefender || master) && <Button disabled={busy} onClick={() => call(() => supabase.rpc("combat_defend", { _combat: cb.id }))}><Shield className="h-4 w-4" />Rolar defesa</Button>}
       {cb.status === "awaiting_reroll" && controlsAttacker && <Button disabled={busy} onClick={() => call(() => supabase.rpc("combat_reroll_attack", { _combat: cb.id }))}><Swords className="h-4 w-4" />Rolar ataque novamente</Button>}
       {cb.status === "attacker_won" && cb.damage_formula && controlsAttacker && <Button disabled={busy} onClick={() => call(() => supabase.rpc("combat_damage", { _combat: cb.id }))}>Rolar dano ({cb.damage_formula})</Button>}
-      {(open || (cb.status === "attacker_won" && !!cb.damage_formula)) && master && <Button variant="ghost" size="sm" disabled={busy} onClick={() => confirm("Encerrar este combate?") && call(() => supabase.rpc("combat_cancel", { _combat: cb.id }))}>Encerrar</Button>}
+      {(open || (cb.status === "attacker_won" && !!cb.damage_formula)) && master && <Button variant="ghost" size="sm" disabled={busy} onClick={async () => { if (await confirm({title:`Encerrar ${cb.attacker_name} × ${cb.defender_name}?`,description:"Este combate será encerrado e não poderá continuar. As rolagens já registradas serão preservadas.",action:"Encerrar combate"})) await call(() => supabase.rpc("combat_cancel", { _combat: cb.id })); }}>Encerrar</Button>}
     </div>
   </li>;
 }
