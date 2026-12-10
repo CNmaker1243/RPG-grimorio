@@ -1,6 +1,6 @@
+import { BrandLogo } from "@/components/BrandLogo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Dices } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -106,9 +106,9 @@ function AuthPage() {
       <div className="w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-glow sm:p-8">
         <Link
           to="/"
-          className="flex items-center justify-center gap-2 font-display text-3xl font-bold text-primary"
+          className="flex items-center justify-center gap-3"
         >
-          <Dices className="h-7 w-7" /> Grimório
+          <BrandLogo className="h-14" nameClassName="text-3xl" />
         </Link>
         {sent ? (
           <div className="mt-6 space-y-4">

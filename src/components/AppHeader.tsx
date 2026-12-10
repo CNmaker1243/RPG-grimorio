@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Dices, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -27,7 +27,7 @@ export function AppHeader() {
             to="/painel"
             className="flex min-w-0 items-center gap-2 font-display text-2xl font-bold text-primary"
           >
-            <Dices className="h-6 w-6 shrink-0" /> <span className="truncate">Grimório</span>
+            <BrandLogo className="h-9" nameClassName="text-xl sm:text-2xl" />
           </Link>
           <nav aria-label="Navegação principal" className="flex items-center gap-1 text-sm">
             <Link

@@ -40,6 +40,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -59,46 +61,54 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Karla", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.17 0.02 40);
-  --foreground: oklch(0.93 0.03 80);
-  --card: oklch(0.21 0.025 40);
-  --card-foreground: oklch(0.93 0.03 80);
-  --popover: oklch(0.21 0.025 40);
-  --popover-foreground: oklch(0.93 0.03 80);
-  --primary: oklch(0.78 0.13 75);
-  --primary-foreground: oklch(0.18 0.02 40);
-  --secondary: oklch(0.27 0.03 35);
-  --secondary-foreground: oklch(0.93 0.03 80);
-  --muted: oklch(0.25 0.02 40);
-  --muted-foreground: oklch(0.7 0.03 70);
-  --accent: oklch(0.45 0.13 25);
-  --accent-foreground: oklch(0.95 0.02 80);
-  --destructive: oklch(0.6 0.2 25);
+  /* Official palette: #171322 bg, #24212E surface, #38245B secondary, #8B5CF6 highlight, #42D392 action/success */
+  --brand-bg: #171322;
+  --brand-surface: #24212e;
+  --brand-secondary: #38245b;
+  --brand-highlight: #8b5cf6;
+  --brand-action: #42d392;
+  --radius: 0.625rem;
+  --background: var(--brand-bg);
+  --foreground: oklch(0.95 0.01 300);
+  --card: var(--brand-surface);
+  --card-foreground: oklch(0.95 0.01 300);
+  --popover: var(--brand-surface);
+  --popover-foreground: oklch(0.95 0.01 300);
+  --primary: var(--brand-highlight);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: oklch(0.95 0.01 300);
+  --muted: color-mix(in oklab, var(--brand-surface) 80%, var(--brand-secondary));
+  --muted-foreground: oklch(0.76 0.03 300);
+  --accent: color-mix(in oklab, var(--brand-secondary) 75%, var(--brand-highlight));
+  --accent-foreground: oklch(0.97 0.01 300);
+  --success: var(--brand-action);
+  --success-foreground: var(--brand-bg);
+  --destructive: oklch(0.62 0.2 22);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.34 0.03 50);
-  --input: oklch(0.34 0.03 50);
-  --ring: oklch(0.78 0.13 75);
-  --chart-1: oklch(0.78 0.13 75);
-  --chart-2: oklch(0.6 0.12 160);
-  --chart-3: oklch(0.55 0.15 25);
-  --chart-4: oklch(0.7 0.1 250);
-  --chart-5: oklch(0.65 0.15 330);
-  --sidebar: oklch(0.2 0.02 40);
-  --sidebar-foreground: oklch(0.93 0.03 80);
-  --sidebar-primary: oklch(0.78 0.13 75);
-  --sidebar-primary-foreground: oklch(0.18 0.02 40);
-  --sidebar-accent: oklch(0.27 0.03 35);
-  --sidebar-accent-foreground: oklch(0.93 0.03 80);
-  --sidebar-border: oklch(0.34 0.03 50);
-  --sidebar-ring: oklch(0.78 0.13 75);
-  --gradient-ember: radial-gradient(ellipse at top, oklch(0.32 0.08 40 / 0.6), transparent 60%);
-  --shadow-glow: 0 0 40px -10px color-mix(in oklab, var(--primary) 45%, transparent);
+  --border: color-mix(in oklab, var(--brand-secondary) 70%, var(--brand-highlight) 15%);
+  --input: color-mix(in oklab, var(--brand-secondary) 70%, var(--brand-highlight) 15%);
+  --ring: var(--brand-highlight);
+  --chart-1: var(--brand-highlight);
+  --chart-2: var(--brand-action);
+  --chart-3: var(--brand-secondary);
+  --chart-4: oklch(0.75 0.12 290);
+  --chart-5: oklch(0.8 0.12 160);
+  --sidebar: var(--brand-surface);
+  --sidebar-foreground: oklch(0.95 0.01 300);
+  --sidebar-primary: var(--brand-highlight);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: var(--brand-secondary);
+  --sidebar-accent-foreground: oklch(0.95 0.01 300);
+  --sidebar-border: var(--brand-secondary);
+  --sidebar-ring: var(--brand-highlight);
+  --gradient-ember: radial-gradient(ellipse at top, color-mix(in oklab, var(--brand-secondary) 55%, transparent), transparent 60%);
+  --shadow-glow: 0 0 40px -12px color-mix(in oklab, var(--primary) 50%, transparent);
 }
 
 @layer base {
@@ -114,7 +124,8 @@
     background-attachment: fixed;
     min-height: 100vh;
   }
-  h1, h2, h3 { font-family: var(--font-display); }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 }
 
 @utility shadow-glow { box-shadow: var(--shadow-glow); }

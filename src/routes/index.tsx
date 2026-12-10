@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/BrandLogo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Dices, ScrollText, Shield, Users } from "lucide-react";
@@ -33,7 +34,7 @@ function Index() {
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-6xl items-center px-4 py-5">
         <span className="flex items-center gap-2 font-display text-2xl font-bold text-primary">
-          <Dices className="h-6 w-6" /> Grimório
+          <BrandLogo className="h-10" nameClassName="text-2xl" />
         </span>
         <div className="ml-auto">
           {signedIn ? (
