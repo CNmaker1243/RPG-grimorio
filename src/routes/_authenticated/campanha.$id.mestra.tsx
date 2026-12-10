@@ -1,6 +1,6 @@
 import { useConfirm } from "@/components/ConfirmProvider";
 import { LoadingState, EmptyState, ErrorState } from "@/components/Feedback";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -13,7 +13,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { campaignQuery, membersQuery, errMsg } from "@/lib/rpg";
 import { TemplateEditor } from "@/components/TemplateEditor";
 import { TemplatePermissions } from "@/components/TemplatePermissions";
-import { SuccessTestEditor } from "@/components/SuccessTests";
 import { integerInRange } from "@/lib/validation";
 import { useSheetUpdates } from "@/hooks/use-sheet-updates";
 
@@ -165,7 +164,7 @@ function PainelMestra() {
           ["configuracoes", "Configurações"],
           ["jogadores", "Jogadores e limites"],
           ["modelos", "Modelos e perícias"],
-          ["config-testes", "Testes"],
+          
         ].map(([anchor, text]) => (
           <Button asChild variant="secondary" key={anchor}>
             <a href={`#${anchor}`}>{text}</a>
@@ -289,7 +288,11 @@ function PainelMestra() {
       </section>
 
       <TemplateEditor id={id} />
-      <SuccessTestEditor id={id} />
+      <section className="space-y-3 border-t border-border pt-6">
+        <h2 className="text-2xl">Testes livres de perícia</h2>
+        <p className="text-sm text-muted-foreground">As solicitações e a definição de dificuldade ficam na sala da campanha. Não é necessário cadastrar testes antecipadamente.</p>
+        <Button asChild variant="secondary"><Link to="/campanha/$id" params={{ id }} hash="testes">Abrir solicitações de testes</Link></Button>
+      </section>
 
       {camp.data.userId === c.owner_id && (
         <section className="rounded-lg border border-destructive/50 bg-card p-5">

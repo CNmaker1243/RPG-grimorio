@@ -5,7 +5,6 @@ import { integerInRange } from "@/lib/validation";
 
 export type Template = Tables<"sheet_templates">;
 export type Skill = Tables<"sheet_skills">;
-export type SuccessTest = Tables<"success_tests">;
 export type SheetField = { id: string; name: string; kind: "attribute" | "number" | "text" | "textarea" };
 export type SheetData = { values: Record<string, string | number>; skills: Record<string, number> };
 export function validSheetDraft(data: SheetData, fields: SheetField[], skills: Skill[]) {
@@ -37,12 +36,11 @@ export const sheetsQuery = (campaignId: string) => queryOptions({
     const {data:templates,error} = await supabase.from("sheet_templates").select("*").eq("campaign_id",campaignId).order("created_at");
     if(error) throw error;
     const ids = (templates ?? []).map(t=>t.id);
-    const [skills,limits,tests] = await Promise.all([
+    const [skills,limits] = await Promise.all([
       ids.length ? supabase.from("sheet_skills").select("*").in("template_id",ids).order("name") : Promise.resolve({data:[],error:null}),
       ids.length ? supabase.from("member_template_limits").select("*").in("template_id",ids) : Promise.resolve({data:[],error:null}),
-      supabase.from("success_tests").select("*").eq("campaign_id",campaignId).order("name"),
     ]);
-    if(skills.error) throw skills.error; if(limits.error) throw limits.error; if(tests.error) throw tests.error;
-    return {templates:templates ?? [],skills:skills.data ?? [],limits:limits.data ?? [],tests:tests.data ?? []};
+    if(skills.error) throw skills.error; if(limits.error) throw limits.error;
+    return {templates:templates ?? [],skills:skills.data ?? [],limits:limits.data ?? []};
   },
 });

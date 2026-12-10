@@ -34,6 +34,13 @@ describe("Sheet realtime maintenance", () => {
     expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ["items", "campaign-a"] });
     hook.unmount();
   });
+  it("refreshes free requests and public results on a request resolution", () => {
+    const hook = renderHook(() => useSheetUpdates("campaign-a"));
+    mocks.channels.find(c => c.table === "skill_test_requests")?.callback({ eventType: "UPDATE", new: { campaign_id: "campaign-a" } });
+    expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ["skill-requests", "campaign-a"] });
+    expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ["rolls", "campaign-a"] });
+    hook.unmount();
+  });
   it("ignores other campaign updates and cleans up every channel", () => {
     const hook = renderHook(() => useSheetUpdates("campaign-a"));
     mocks.channels.find(c => c.table === "items")?.callback({ eventType: "UPDATE", new: { campaign_id: "campaign-b" } });

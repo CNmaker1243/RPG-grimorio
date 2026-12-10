@@ -41,3 +41,9 @@
 - [x] Inspect accessible internal screens at mobile, tablet and desktop without creating data.
 - [x] Apply semantic positive colors and reuse the logo for existing page-level loading.
 - [x] Run regression tests and validation; document screen-by-screen evidence and blocked checks in BRAND-AUDIT.md.
+
+# Free skill tests
+- [ ] Replace advance-test UI with owned-character skill requests and GM resolution.
+- [ ] Add secure, idempotent request RPCs and live request/history refresh; preserve legacy history.
+- [ ] Validate both authorized roles using the existing Gerson Pastelão player and requester GM, without new characters or campaigns.
+- [ ] Run available tests and authorized browser checks; record limits in SKILL-TEST-AUDIT.md.

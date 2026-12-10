@@ -71,6 +71,13 @@
       "when": 1794696150487,
       "tag": "0009_publish_campaign_setting_updates",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796910360366,
+      "tag": "0010_free_skill_test_requests",
+      "breakpoints": true
     }
   ]
 }

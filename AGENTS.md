@@ -38,8 +38,8 @@ use the editor.
 ## Custom sheets architecture
 - Store campaign templates, linked skills and per-member type quotas separately; validate sheet data and limits in database triggers so browser requests cannot bypass master settings.
 - Keep template field IDs stable across renames and store character values by those IDs; template deletion is restricted while sheets use it.
-- Define reusable success tests through master-only rows; the dice RPC derives the pool and difficulty from stored rows and snapshots the outcome in existing dice history.
-- Use `src/lib/sheets.ts` for typed queries and parsing, focused sheet editors for presentation, and `useSheetUpdates` for shared cache refresh after campaign changes.
+- Free skill tests use owned-character request RPCs and GM-only resolution with a row lock, idempotency and a single pending request per character/skill; snapshot results in existing dice history, retaining deprecated definitions without exposing advance registration.
+- Use `src/lib/sheets.ts` for sheet parsing, `src/lib/skill-tests.ts` for request queries/selection, and `useSheetUpdates` for scoped live request/history refresh; separate all pending requests from bounded resolved history so actionable requests remain visible.
 
 ## Items and combat architecture
 - Items, sheet assignments and combats are validated by database triggers and security-definer RPCs (combat_attack, combat_set_defense, combat_defend, combat_reroll_attack, combat_damage, combat_cancel); the browser never decides outcomes.

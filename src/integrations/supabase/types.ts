@@ -548,6 +548,84 @@ export type Database = {
           },
         ]
       }
+      skill_test_requests: {
+        Row: {
+          campaign_id: string
+          character_id: string | null
+          character_name: string
+          created_at: string
+          difficulty: number | null
+          id: string
+          requester_id: string
+          requester_name: string
+          resolved_at: string | null
+          roll_id: string | null
+          skill_id: string | null
+          skill_name: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign_id: string
+          character_id?: string | null
+          character_name?: string
+          created_at?: string
+          difficulty?: number | null
+          id?: string
+          requester_id: string
+          requester_name?: string
+          resolved_at?: string | null
+          roll_id?: string | null
+          skill_id?: string | null
+          skill_name?: string
+          status?: string
+        }
+        Update: {
+          campaign_id?: string
+          character_id?: string | null
+          character_name?: string
+          created_at?: string
+          difficulty?: number | null
+          id?: string
+          requester_id?: string
+          requester_name?: string
+          resolved_at?: string | null
+          roll_id?: string | null
+          skill_id?: string | null
+          skill_name?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skill_test_requests_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "skill_test_requests_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "skill_test_requests_roll_id_fkey"
+            columns: ["roll_id"]
+            isOneToOne: false
+            referencedRelation: "dice_rolls"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "skill_test_requests_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "sheet_skills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       success_tests: {
         Row: {
           campaign_id: string
@@ -892,6 +970,57 @@ export type Database = {
       join_campaign: { Args: { _code: string }; Returns: string }
       parse_damage_formula: { Args: { _formula: string }; Returns: Json }
       regenerate_invite: { Args: { _campaign: string }; Returns: string }
+      request_skill_test: {
+        Args: { _character: string; _request: string; _skill: string }
+        Returns: {
+          campaign_id: string
+          character_id: string | null
+          character_name: string
+          created_at: string
+          difficulty: number | null
+          id: string
+          requester_id: string
+          requester_name: string
+          resolved_at: string | null
+          roll_id: string | null
+          skill_id: string | null
+          skill_name: string
+          status: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "skill_test_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      resolve_skill_test: {
+        Args: { _difficulty: number; _request: string }
+        Returns: {
+          campaign_id: string
+          character_id: string | null
+          character_name: string
+          combat_data: Json | null
+          created_at: string
+          dice_groups: NonNullable<Json>
+          expression: string
+          id: string
+          label: string
+          modifier: number
+          results: number[]
+          roll_mode: string
+          roller_name: string
+          success_data: Json | null
+          total: number
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "dice_rolls"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       roll_dice: {
         Args: {
           _campaign: string
