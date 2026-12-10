@@ -66,3 +66,7 @@ use the editor.
 - Use app-panel for independent areas and section-group/list dividers for related content, avoiding redundant nested cards; native details keeps secondary template editors mounted and discoverable while reducing page density.
 - Campaign routes use the hybrid-terminal direction (route-local CSS, IBM Plex Mono loaded in the campaign layout head); character sections are tabs whose panels stay mounted via `hidden` so one controlled draft survives tab switches.
 - Terminal styling lives in styles.css utilities (app-panel flat module with mono uppercase title, section-group hairline, section-nav, cx-label) and fonts in __root.tsx: Chakra Petch (--font-display, titles and panel titles), IBM Plex Sans (--font-sans, body, nav, labels, buttons), IBM Plex Mono (--cx-mono/--font-mono, technical and numeric data only); components keep semantic tokens so the identity changes in one place.
+
+## Item classification and consumables
+- Items keep `category` only as the custom label for category_type='outro'; categories and damage types are labels, never mechanics; deals_damage gates damage_formula in items_guard.
+- Consumable use goes through the use_consumable RPC (row lock, client request id = dice_rolls id for idempotency, roll_mode='item_use' with item_use_data); last unit deletes the link because quantity must stay ≥ 1. Item labels/selection live in `src/lib/items.ts`.

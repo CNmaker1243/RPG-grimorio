@@ -16,6 +16,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { campaignQuery, charactersQuery, errMsg, type Character } from "@/lib/rpg";
 import { sheetsQuery, readFields, readSheet, type Template } from "@/lib/sheets";
+import { attackItems, hasDamage } from "@/lib/items";
 import { combatsQuery, itemsQuery, rosterQuery, STATUS_LABEL, type Combat } from "@/lib/combat";
 
 function attributesOf(c: Character | undefined, templates: Template[]) {
@@ -69,11 +70,7 @@ export function CombatPanel({ id }: { id: string }) {
   const a = mine.find((c) => c.id === attacker);
   const attrs = attributesOf(a, templates);
   const chosen = attrs.find((x) => x.id === attr);
-  const weapons = (items.data?.links ?? [])
-    .filter((l) => l.character_id === attacker)
-    .flatMap((l) =>
-      (items.data?.items ?? []).filter((i) => i.id === l.item_id && i.damage_formula),
-    );
+  const weapons = attackItems(items.data?.items ?? [], items.data?.links ?? [], attacker);
   const controls = (charId: string | null) =>
     !!charId && (master || roster.data?.some((r) => r.id === charId && r.owner_id === uid));
 
@@ -176,7 +173,7 @@ export function CombatPanel({ id }: { id: string }) {
                 <SelectItem value="none">Sem item</SelectItem>
                 {weapons.map((i) => (
                   <SelectItem key={i.id} value={i.id}>
-                    {i.name} · {i.damage_formula}
+                    {i.name} · {hasDamage(i) ? `dano ${i.damage_formula}` : "sem dano"}
                   </SelectItem>
                 ))}
               </SelectContent>

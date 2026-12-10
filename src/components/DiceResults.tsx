@@ -11,7 +11,27 @@ export function DiceResults({ roll }: { roll: DiceRoll }) {
     roll.combat_data && typeof roll.combat_data === "object" && !Array.isArray(roll.combat_data)
       ? roll.combat_data
       : null;
+  const use =
+    roll.item_use_data && typeof roll.item_use_data === "object" && !Array.isArray(roll.item_use_data)
+      ? roll.item_use_data
+      : null;
   const phase = combat?.["phase"];
+  if (use)
+    return (
+      <div className="space-y-1 text-base">
+        <p>
+          <strong>{String(use["item_name"])}</strong> usado · quantidade{" "}
+          <span className="font-mono">
+            {String(use["quantity_before"])} → {String(use["quantity_after"])}
+          </span>
+        </p>
+        {use["effect"] ? (
+          <p className="whitespace-pre-wrap break-words text-muted-foreground">
+            Efeito (aplicação manual): {String(use["effect"])}
+          </p>
+        ) : null}
+      </div>
+    );
   const outcome = combat?.["outcome"];
   return (
     <div className="space-y-3">

@@ -78,6 +78,13 @@
       "when": 1796910360366,
       "tag": "0010_free_skill_test_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796921779024,
+      "tag": "0011_item_categories_damage_consumables",
+      "breakpoints": true
     }
   ]
 }

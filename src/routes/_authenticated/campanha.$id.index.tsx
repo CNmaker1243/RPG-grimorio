@@ -452,7 +452,9 @@ function Sala() {
                     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
                       <div className="min-w-0 space-y-2">
                         <Badge variant="secondary">
-                          {r.roll_mode === "success"
+                          {r.roll_mode === "item_use"
+                            ? "Uso de item"
+                            : r.roll_mode === "success"
                             ? "Teste de sucesso"
                             : r.roll_mode === "combat"
                               ? r.combat_data &&
@@ -473,7 +475,9 @@ function Sala() {
                         </p>
                         <p className="break-words font-mono text-sm">{r.expression}</p>
                         <p className="text-xs text-muted-foreground">
-                          {r.roll_mode === "success"
+                          {r.roll_mode === "item_use"
+                            ? "Consumível"
+                            : r.roll_mode === "success"
                             ? "Teste de sucesso"
                             : r.roll_mode === "combat"
                               ? "Combate"
@@ -489,7 +493,7 @@ function Sala() {
                           <p className="break-words text-sm text-muted-foreground">{r.label}</p>
                         )}
                       </div>
-                      {r.roll_mode !== "success" && (
+                      {r.roll_mode !== "success" && r.roll_mode !== "item_use" && (
                         <div className="shrink-0 text-right">
                           <p className="text-xs text-muted-foreground">Total</p>
                           <p className="font-[family-name:var(--cx-mono)] tabular-nums text-3xl font-bold text-primary">{r.total}</p>

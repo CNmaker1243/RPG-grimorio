@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -16,7 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
-import { charactersQuery, errMsg } from "@/lib/rpg";
+import { campaignQuery, charactersQuery, errMsg } from "@/lib/rpg";
 import {
   itemsQuery,
   parseDamageFormula,
@@ -28,10 +29,26 @@ import {
 } from "@/lib/combat";
 import { integerInRange } from "@/lib/validation";
 import { diceExpression } from "@/lib/dice";
+import {
+  COMMON_FORMULAS,
+  DAMAGE_TYPES,
+  ITEM_CATEGORIES,
+  categoryLabel,
+  damageTypeLabel,
+  canUseConsumable,
+  hasDamage,
+  type CategoryType,
+} from "@/lib/items";
 
 type Draft = {
   name: string;
   category: string;
+  category_type: CategoryType;
+  deals_damage: boolean;
+  damage_type: string;
+  damage_type_custom: string;
+  consumable_mode: "manual" | "automatic";
+  effect_description: string;
   description: string;
   damage_formula: string;
   bonuses: Bonus[];
@@ -41,6 +58,12 @@ type Draft = {
 const empty: Draft = {
   name: "",
   category: "",
+  category_type: "outro",
+  deals_damage: false,
+  damage_type: "",
+  damage_type_custom: "",
+  consumable_mode: "manual",
+  effect_description: "",
   description: "",
   damage_formula: "",
   bonuses: [],
@@ -50,6 +73,12 @@ const empty: Draft = {
 const toDraft = (i: Item): Draft => ({
   name: i.name,
   category: i.category,
+  category_type: (ITEM_CATEGORIES.some(([k]) => k === i.category_type) ? i.category_type : "outro") as CategoryType,
+  deals_damage: i.deals_damage,
+  damage_type: i.damage_type,
+  damage_type_custom: i.damage_type_custom,
+  consumable_mode: i.consumable_mode === "automatic" ? "automatic" : "manual",
+  effect_description: i.effect_description,
   description: i.description,
   damage_formula: i.damage_formula,
   bonuses: readBonuses(i.bonuses),
@@ -65,18 +94,29 @@ export function ItemDetails({ item }: { item: Item }) {
     <div className="space-y-2 text-sm">
       <div className="flex flex-wrap items-baseline gap-2">
         <strong className="break-words text-xl font-semibold">{item.name}</strong>
-        {item.category && (
-          <span className="rounded border border-border px-2 text-xs text-muted-foreground">
-            {item.category}
-          </span>
-        )}
-        {item.damage_formula && (
+        <span className="rounded border border-border px-2 text-xs text-muted-foreground">
+          {categoryLabel(item)}
+        </span>
+        {hasDamage(item) ? (
           <span className="flex items-center gap-1 font-mono text-primary">
             <Swords className="h-4 w-4" />
             Dano · {item.damage_formula}
+            {damageTypeLabel(item) && <span className="font-sans text-muted-foreground">· {damageTypeLabel(item)}</span>}
           </span>
+        ) : (
+          <span className="text-xs text-muted-foreground">Sem dano · pode acompanhar um ataque</span>
         )}
       </div>
+      {item.category_type === "consumivel" && (
+        <p className="text-sm">
+          <span className="text-muted-foreground">
+            Consumível · {item.consumable_mode === "manual" ? "efeito manual" : "efeito automático (em preparação)"}
+          </span>
+          {item.effect_description && (
+            <span className="block whitespace-pre-wrap break-words">Efeito: {item.effect_description}</span>
+          )}
+        </p>
+      )}
       {item.description && (
         <p className="whitespace-pre-wrap break-words text-muted-foreground">{item.description}</p>
       )}
@@ -199,14 +239,26 @@ function ItemForm({
   const qc = useQueryClient();
   const [d, setD] = useState<Draft>(item ? toDraft(item) : empty);
   const [busy, setBusy] = useState(false);
-  const parsed = d.damage_formula.trim() ? parseDamageFormula(d.damage_formula) : null;
+  const parsed = d.deals_damage
+    ? d.damage_formula.trim()
+      ? parseDamageFormula(d.damage_formula)
+      : "Informe a fórmula de dano."
+    : null;
   const formulaError = typeof parsed === "string" ? parsed : null;
+  const customFormula = !COMMON_FORMULAS.some((f) => f === d.damage_formula.trim());
+  const [custom, setCustom] = useState(d.deals_damage && customFormula);
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (busy || formulaError) return;
     setBusy(true);
     const clean = {
       ...d,
+      category: d.category_type === "outro" ? d.category.trim() : "",
+      damage_formula: d.deals_damage ? d.damage_formula.trim() : "",
+      damage_type: d.deals_damage ? d.damage_type : "",
+      damage_type_custom: d.deals_damage && d.damage_type === "outro" ? d.damage_type_custom.trim() : "",
+      effect_description: d.category_type === "consumivel" ? d.effect_description.trim() : "",
+      consumable_mode: d.category_type === "consumivel" ? d.consumable_mode : ("manual" as const),
       name: d.name.trim(),
       bonuses: d.bonuses.filter((b) => b.description.trim() || b.value.trim()),
       attributes: d.attributes.filter((a) => a.name.trim()),
@@ -221,7 +273,10 @@ function ItemForm({
       return;
     }
     toast.success(item ? "Item salvo" : "Item criado");
-    if (!item) setD(empty);
+    if (!item) {
+      setD(empty);
+      setCustom(false);
+    }
     await qc.invalidateQueries({ queryKey: ["items", campaignId] });
     done();
   }
@@ -240,21 +295,42 @@ function ItemForm({
           />
         </div>
         <div className="space-y-1">
-          <Label htmlFor={`ic-${fid}`}>Categoria</Label>
-          <Input
-            id={`ic-${fid}`}
-            list={`cats-${fid}`}
-            maxLength={60}
-            placeholder="Arma, poção, armadura…"
-            value={d.category}
-            onChange={(e) => setD({ ...d, category: e.target.value })}
-          />
-          <datalist id={`cats-${fid}`}>
-            {categories.map((c) => (
-              <option key={c} value={c} />
-            ))}
-          </datalist>
+          <Label>Categoria</Label>
+          <Select
+            value={d.category_type}
+            onValueChange={(v) => setD({ ...d, category_type: v as CategoryType })}
+          >
+            <SelectTrigger aria-label="Categoria do item">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {ITEM_CATEGORIES.map(([k, label]) => (
+                <SelectItem key={k} value={k}>
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <p className="text-xs text-muted-foreground">Só organiza; não aplica regras automáticas.</p>
         </div>
+        {d.category_type === "outro" && (
+          <div className="space-y-1">
+            <Label htmlFor={`ic-${fid}`}>Categoria personalizada</Label>
+            <Input
+              id={`ic-${fid}`}
+              list={`cats-${fid}`}
+              maxLength={60}
+              placeholder="Ex.: Relíquia"
+              value={d.category}
+              onChange={(e) => setD({ ...d, category: e.target.value })}
+            />
+            <datalist id={`cats-${fid}`}>
+              {categories.map((c) => (
+                <option key={c} value={c} />
+              ))}
+            </datalist>
+          </div>
+        )}
         <div className="space-y-1 sm:col-span-2">
           <Label htmlFor={`id-${fid}`}>Descrição</Label>
           <Textarea
@@ -264,28 +340,132 @@ function ItemForm({
             onChange={(e) => setD({ ...d, description: e.target.value })}
           />
         </div>
-        <div className="space-y-1 sm:col-span-2">
-          <Label htmlFor={`if-${fid}`}>Fórmula de dano (opcional)</Label>
-          <Input
-            id={`if-${fid}`}
-            className="font-mono"
-            maxLength={60}
-            placeholder="1d6 + 2"
-            value={d.damage_formula}
-            onChange={(e) => setD({ ...d, damage_formula: e.target.value })}
-          />
-          {formulaError ? (
-            <p className="text-xs text-destructive">{formulaError}</p>
-          ) : parsed && typeof parsed !== "string" ? (
-            <p className="text-xs text-muted-foreground">
-              Rolagem: {diceExpression(parsed.dice, parsed.modifier)}
-            </p>
-          ) : (
-            <p className="text-xs text-muted-foreground">
-              Dados aceitos: d4, d6, d8, d10, d12, d20, d100.
-            </p>
+        {d.category_type === "consumivel" && (
+          <fieldset className="space-y-3 border-l-2 border-secondary pl-3 sm:col-span-2">
+            <legend className="text-sm font-medium">Efeito do consumível</legend>
+            <div className="flex flex-wrap gap-4 text-sm">
+              {([
+                ["manual", "Manual — descrição livre; ao usar, registra no histórico e tira 1 unidade"],
+                ["automatic", "Automático — em preparação"],
+              ] as const).map(([k, label]) => (
+                <label key={k} className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name={`mode-${fid}`}
+                    className="h-4 w-4 accent-[var(--primary)]"
+                    checked={d.consumable_mode === k}
+                    onChange={() => setD({ ...d, consumable_mode: k })}
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+            {d.consumable_mode === "automatic" && (
+              <p className="text-xs text-muted-foreground">
+                Ainda não há efeitos automáticos configuráveis com segurança nas fichas. O item fica
+                salvo, mas não poderá ser usado até voltar ao modo manual.
+              </p>
+            )}
+            <div className="space-y-1">
+              <Label htmlFor={`ie-${fid}`}>Descrição do efeito</Label>
+              <Textarea
+                id={`ie-${fid}`}
+                maxLength={2000}
+                value={d.effect_description}
+                onChange={(e) => setD({ ...d, effect_description: e.target.value })}
+              />
+            </div>
+          </fieldset>
+        )}
+        <fieldset className="space-y-3 sm:col-span-2">
+          <legend className="text-sm font-medium">Dano</legend>
+          <label className="flex items-center gap-2 text-sm">
+            <Switch
+              checked={d.deals_damage}
+              onCheckedChange={(v) => setD({ ...d, deals_damage: v })}
+            />
+            Este item causa dano
+          </label>
+          {d.deals_damage && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1">
+                <Label>Fórmula de dano</Label>
+                <Select
+                  value={custom ? "custom" : d.damage_formula.trim()}
+                  onValueChange={(v) => {
+                    if (v === "custom") setCustom(true);
+                    else {
+                      setCustom(false);
+                      setD({ ...d, damage_formula: v });
+                    }
+                  }}
+                >
+                  <SelectTrigger aria-label="Fórmula de dano">
+                    <SelectValue placeholder="Escolher fórmula" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {COMMON_FORMULAS.map((f) => (
+                      <SelectItem key={f} value={f}>
+                        {f}
+                      </SelectItem>
+                    ))}
+                    <SelectItem value="custom">Personalizada</SelectItem>
+                  </SelectContent>
+                </Select>
+                {custom && (
+                  <Input
+                    id={`if-${fid}`}
+                    aria-label="Fórmula personalizada"
+                    className="font-mono"
+                    maxLength={60}
+                    placeholder="2d6 + 3"
+                    value={d.damage_formula}
+                    onChange={(e) => setD({ ...d, damage_formula: e.target.value })}
+                  />
+                )}
+                {formulaError ? (
+                  <p className="text-xs text-destructive">{formulaError}</p>
+                ) : parsed && typeof parsed !== "string" ? (
+                  <p className="text-xs text-muted-foreground">
+                    Rolagem: {diceExpression(parsed.dice, parsed.modifier)}
+                  </p>
+                ) : null}
+                <p className="text-xs text-muted-foreground">
+                  Dados aceitos: d4, d6, d8, d10, d12, d20, d100.
+                </p>
+              </div>
+              <div className="space-y-1">
+                <Label>Tipo de dano (opcional)</Label>
+                <Select
+                  value={d.damage_type || "none"}
+                  onValueChange={(v) => setD({ ...d, damage_type: v === "none" ? "" : v })}
+                >
+                  <SelectTrigger aria-label="Tipo de dano">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">Sem tipo</SelectItem>
+                    {DAMAGE_TYPES.map(([k, label]) => (
+                      <SelectItem key={k} value={k}>
+                        {label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {d.damage_type === "outro" && (
+                  <Input
+                    aria-label="Tipo de dano personalizado"
+                    maxLength={40}
+                    placeholder="Ex.: sônico"
+                    value={d.damage_type_custom}
+                    onChange={(e) => setD({ ...d, damage_type_custom: e.target.value })}
+                  />
+                )}
+                <p className="text-xs text-muted-foreground">Rótulo descritivo, sem efeito mecânico.</p>
+              </div>
+            </div>
           )}
-        </div>
+        </fieldset>
       </div>
       <EntryList
         title="Bônus"
@@ -336,7 +516,7 @@ export function ItemsManager({ id }: { id: string }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [assign, setAssign] = useState<Record<string, string>>({});
   const list = items.data?.items ?? [];
-  const categories = [...new Set(list.map((i) => i.category).filter(Boolean))];
+  const categories = [...new Set(list.filter((i) => i.category_type === "outro").map((i) => i.category).filter(Boolean))];
   const refresh = () => qc.invalidateQueries({ queryKey: ["items", id] });
   async function remove(i: Item) {
     if (
@@ -526,8 +706,42 @@ export function CharacterItems({
   campaignId: string;
   characterId: string;
 }) {
+  const qc = useQueryClient();
+  const confirm = useConfirm();
   const items = useQuery(itemsQuery(campaignId));
+  const camp = useQuery(campaignQuery(campaignId));
+  const chars = useQuery(charactersQuery(campaignId));
+  const [using, setUsing] = useState<string | null>(null);
   const links = items.data?.links.filter((l) => l.character_id === characterId) ?? [];
+  const ownerId = chars.data?.find((c) => c.id === characterId)?.owner_id;
+  const master = camp.data?.me?.role === "mestra";
+  async function use(linkId: string, it: Item, quantity: number) {
+    if (using) return;
+    if (
+      !(await confirm({
+        title: `Usar "${it.name}"?`,
+        description:
+          quantity === 1
+            ? "O uso será registrado no histórico e esta é a última unidade: o item sairá do inventário."
+            : `O uso será registrado no histórico e a quantidade passará de ${quantity} para ${quantity - 1}.`,
+        action: "Usar item",
+      }))
+    )
+      return;
+    setUsing(linkId);
+    // One request id per click makes retries idempotent on the server.
+    const { error } = await supabase.rpc("use_consumable", { _request: crypto.randomUUID(), _link: linkId });
+    setUsing(null);
+    if (error) {
+      toast.error(errMsg(error));
+      return;
+    }
+    toast.success(`${it.name} usado`);
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: ["items", campaignId] }),
+      qc.invalidateQueries({ queryKey: ["rolls", campaignId] }),
+    ]);
+  }
   return (
     <div className="section-group">
       <h4 className="text-xl font-semibold">Itens</h4>
@@ -545,7 +759,29 @@ export function CharacterItems({
             const it = items.data?.items.find((i) => i.id === l.item_id);
             return it ? (
               <li key={l.id} className="border-b border-border pb-4">
-                <p className="mb-2 text-sm font-medium">Quantidade · {l.quantity}</p>
+                <div className="mb-2 flex flex-wrap items-center gap-3 text-sm">
+                  <span className="font-medium">
+                    Quantidade · <span className="font-mono">{l.quantity}</span>
+                  </span>
+                  <span className="text-muted-foreground">
+                    {it.category_type === "consumivel"
+                      ? it.consumable_mode === "manual"
+                        ? "Consumível utilizável pelo inventário"
+                        : "Consumível automático — em preparação, ainda não utilizável"
+                      : "Pode ser escolhido em um ataque"}
+                  </span>
+                  {canUseConsumable(it, l, ownerId, camp.data?.userId, master) && (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      className="ml-auto"
+                      disabled={using !== null}
+                      onClick={() => void use(l.id, it, l.quantity)}
+                    >
+                      {using === l.id ? "Usando…" : "Usar"}
+                    </Button>
+                  )}
+                </div>
                 <ItemDetails item={it} />
               </li>
             ) : null;

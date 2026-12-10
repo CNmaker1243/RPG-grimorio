@@ -316,6 +316,7 @@ export type Database = {
           dice_groups: NonNullable<Json>
           expression: string
           id: string
+          item_use_data: Json | null
           label: string
           modifier: number
           results: number[]
@@ -335,6 +336,7 @@ export type Database = {
           dice_groups?: NonNullable<Json>
           expression: string
           id?: string
+          item_use_data?: Json | null
           label?: string
           modifier?: number
           results: number[]
@@ -353,6 +355,7 @@ export type Database = {
           dice_groups?: NonNullable<Json>
           expression?: string
           id?: string
+          item_use_data?: Json | null
           label?: string
           modifier?: number
           results?: number[]
@@ -378,9 +381,15 @@ export type Database = {
           bonuses: NonNullable<Json>
           campaign_id: string
           category: string
+          category_type: string
+          consumable_mode: string
           created_at: string
           damage_formula: string
+          damage_type: string
+          damage_type_custom: string
+          deals_damage: boolean
           description: string
+          effect_description: string
           id: string
           name: string
           properties: NonNullable<Json>
@@ -392,9 +401,15 @@ export type Database = {
           bonuses?: NonNullable<Json>
           campaign_id: string
           category?: string
+          category_type?: string
+          consumable_mode?: string
           created_at?: string
           damage_formula?: string
+          damage_type?: string
+          damage_type_custom?: string
+          deals_damage?: boolean
           description?: string
+          effect_description?: string
           id?: string
           name: string
           properties?: NonNullable<Json>
@@ -405,9 +420,15 @@ export type Database = {
           bonuses?: NonNullable<Json>
           campaign_id?: string
           category?: string
+          category_type?: string
+          consumable_mode?: string
           created_at?: string
           damage_formula?: string
+          damage_type?: string
+          damage_type_custom?: string
+          deals_damage?: boolean
           description?: string
+          effect_description?: string
           id?: string
           name?: string
           properties?: NonNullable<Json>
@@ -897,6 +918,7 @@ export type Database = {
           dice_groups: NonNullable<Json>
           expression: string
           id: string
+          item_use_data: Json | null
           label: string
           modifier: number
           results: number[]
@@ -1005,6 +1027,7 @@ export type Database = {
           dice_groups: NonNullable<Json>
           expression: string
           id: string
+          item_use_data: Json | null
           label: string
           modifier: number
           results: number[]
@@ -1038,6 +1061,7 @@ export type Database = {
           dice_groups: NonNullable<Json>
           expression: string
           id: string
+          item_use_data: Json | null
           label: string
           modifier: number
           results: number[]
@@ -1072,6 +1096,7 @@ export type Database = {
           dice_groups: NonNullable<Json>
           expression: string
           id: string
+          item_use_data: Json | null
           label: string
           modifier: number
           results: number[]
@@ -1099,6 +1124,7 @@ export type Database = {
           dice_groups: NonNullable<Json>
           expression: string
           id: string
+          item_use_data: Json | null
           label: string
           modifier: number
           results: number[]
@@ -1116,6 +1142,34 @@ export type Database = {
         }
       }
       shares_campaign: { Args: { _a: string; _b: string }; Returns: boolean }
+      use_consumable: {
+        Args: { _link: string; _request: string }
+        Returns: {
+          campaign_id: string
+          character_id: string | null
+          character_name: string
+          combat_data: Json | null
+          created_at: string
+          dice_groups: NonNullable<Json>
+          expression: string
+          id: string
+          item_use_data: Json | null
+          label: string
+          modifier: number
+          results: number[]
+          roll_mode: string
+          roller_name: string
+          success_data: Json | null
+          total: number
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "dice_rolls"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       validate_sheet_values: {
         Args: { _data: Json; _template: string }
         Returns: undefined
