@@ -68,5 +68,5 @@ use the editor.
 - Terminal styling lives in styles.css utilities (app-panel flat module with mono uppercase title, section-group hairline, section-nav, cx-label) and fonts in __root.tsx: Chakra Petch (--font-display, titles and panel titles), IBM Plex Sans (--font-sans, body, nav, labels, buttons), IBM Plex Mono (--cx-mono/--font-mono, technical and numeric data only); components keep semantic tokens so the identity changes in one place.
 
 ## Items
-- Item category/damage type are labels only; deals_damage gates damage_formula (items_guard). Consumables use the locked, idempotent use_consumable RPC (roll_mode item_use); last unit deletes the link. Helpers in `src/lib/items.ts`.
-- Weapon crits: items.crit_threshold/crit_multiplier (arma + damage only, cleared by items_guard) are snapshotted into combats at attack; combat_defend sets is_critical from attack_highest; combat_damage multiplies dice counts only. Mirrors in src/lib/combat.ts.
+- Item category/damage type are labels; deals_damage gates damage_formula. Consumables use the locked, idempotent use_consumable RPC (roll_mode item_use); last unit deletes the link. Helpers in `src/lib/items.ts`.
+- Crits: weapon config snapshotted into combats; server decides is_critical and multiplies dice only.
