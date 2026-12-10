@@ -99,3 +99,41 @@ export function criticalDamage(formula: string, multiplier: number) {
   if (typeof p === "string") return p;
   return { dice: p.dice.map(d => ({ sides: d.sides, count: d.count * multiplier })), modifier: p.modifier };
 }
+
+export type FlowState = "done" | "current" | "todo" | "skipped";
+export type FlowStep = { key: string; label: string; state: FlowState };
+type FlowCombat = Pick<Combat, "status" | "defender_attribute_name" | "defense_highest" | "damage_formula">;
+
+/** Reads only stored combat state; never marks a future step as done. */
+export function combatSteps(cb: FlowCombat): FlowStep[] {
+  const s = cb.status;
+  const resolved = s === "attacker_won" || s === "defender_won" || s === "damage_rolled";
+  const cancelled = s === "cancelled";
+  const pick = (done: boolean, current: boolean): FlowState =>
+    done ? "done" : current ? "current" : cancelled ? "skipped" : "todo";
+  const damageApplies = !!cb.damage_formula && s !== "defender_won";
+  return [
+    { key: "ataque", label: "Ataque", state: "done" },
+    { key: "atributo", label: "Atributo de defesa", state: pick(!!cb.defender_attribute_name, s === "awaiting_defense_attribute") },
+    { key: "defesa", label: "Defesa", state: pick(cb.defense_highest != null && s !== "awaiting_defense", s === "awaiting_defense") },
+    { key: "comparacao", label: "Comparação", state: pick(resolved, s === "awaiting_reroll") },
+    {
+      key: "dano",
+      label: "Dano",
+      state: s === "damage_rolled" ? "done" : !damageApplies || cancelled ? "skipped" : s === "attacker_won" ? "current" : "todo",
+    },
+    {
+      key: "resultado",
+      label: "Resultado",
+      state: s === "defender_won" || s === "damage_rolled" || cancelled || (s === "attacker_won" && !cb.damage_formula) ? "done" : "todo",
+    },
+  ];
+}
+
+/** Who must act next, mirroring the RPC permission checks. */
+export function combatActor(status: string): "mestra" | "defensor" | "atacante" | null {
+  if (status === "awaiting_defense_attribute") return "mestra";
+  if (status === "awaiting_defense") return "defensor";
+  if (status === "awaiting_reroll" || status === "attacker_won") return "atacante";
+  return null;
+}

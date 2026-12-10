@@ -489,6 +489,10 @@ function CharacterCard({
         </section>
         <section role="tabpanel" id={panelId("atributos")} aria-labelledby={tabId("atributos")} hidden={section !== "atributos"} className="cx-panel">
           <h4 className="cx-h">Atributos do modelo · escala 0 a 100</h4>
+          <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
+            Atributos são as capacidades básicas do personagem. Cada perícia usa um deles, e o valor
+            entra na quantidade de dados dos testes de perícia e no número de d20 do combate.
+          </p>
           {attrs.length > 0 ? (
             <div className="cx-gauges">
               {attrs.map((f) => (
@@ -518,6 +522,11 @@ function CharacterCard({
         </section>
         <section role="tabpanel" id={panelId("pericias")} aria-labelledby={tabId("pericias")} hidden={section !== "pericias"} className="cx-panel">
           <h4 className="cx-h">Perícias do modelo</h4>
+          <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
+            Perícias são treinos específicos. Cada uma está ligada a um atributo (mostrado ao lado do
+            nome) e tem um nível de 0 até o máximo definido pela mestra. Num teste de perícia, rola-se
+            atributo + nível em d10; cada 6 ou mais é um sucesso.
+          </p>
           {mySkills.length > 0 ? (
             <div>
               {mySkills.map((s) => (

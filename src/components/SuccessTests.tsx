@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { DiceResults } from "@/components/DiceResults";
+import { HowItWorks } from "@/components/Help";
 import { supabase } from "@/integrations/supabase/client";
 import { campaignQuery, charactersQuery, errMsg } from "@/lib/rpg";
 import { integerInRange } from "@/lib/validation";
@@ -94,7 +95,7 @@ export function SuccessTestRoller({ id }: { id: string }) {
     }
   }
   if (sheets.isPending || chars.isPending || camp.isPending)
-    return <LoadingState label="Carregando testes de sucesso…" />;
+    return <LoadingState label="Carregando testes de perícia…" />;
   if (sheets.isError || chars.isError || camp.isError)
     return (
       <ErrorState
@@ -103,17 +104,37 @@ export function SuccessTestRoller({ id }: { id: string }) {
       />
     );
   return (
-    <section id="testes" aria-label="Testes de sucesso" className="app-panel space-y-6">
+    <section id="testes" aria-label="Testes de perícia" className="app-panel space-y-6">
       <div className="space-y-2">
         <h2 className="flex items-center gap-2 text-2xl font-semibold">
           <Dices className="size-6 shrink-0 text-primary" />
-          Testes de sucesso
+          Testes de perícia
         </h2>
         <p className="text-sm text-muted-foreground">
           {isGM
-            ? "Defina a dificuldade das solicitações abaixo ou realize um teste com um personagem próprio."
-            : "Escolha uma perícia do seu personagem. A mestra define a dificuldade e confirma a rolagem."}
+            ? "Defina a dificuldade das solicitações de teste abaixo ou faça um teste direto com um personagem seu."
+            : "Escolha uma perícia do seu personagem e envie a solicitação. A mestra define a dificuldade e faz a rolagem."}
         </p>
+        <HowItWorks title="Como funciona um teste de perícia">
+          <ol className="list-decimal space-y-1 pl-5">
+            <li>
+              {isGM ? "O jogador escolhe" : "Você escolhe"} o personagem e a perícia e envia a solicitação.
+            </li>
+            <li>
+              A quantidade de dados é <strong className="text-foreground">atributo + nível da perícia</strong>{" "}
+              (o atributo é o que a perícia usa na ficha). Ex.: atributo 3 e perícia 2 = 5d10.
+            </li>
+            <li>
+              A solicitação fica pendente até a mestra definir a <strong className="text-foreground">dificuldade</strong>{" "}
+              e confirmar. Só então os dados são rolados.
+            </li>
+            <li>
+              Cada d10 com resultado <strong className="text-foreground">6 ou mais</strong> vale 1 sucesso.
+              Se os sucessos igualarem ou passarem a dificuldade, o teste passa; senão, falha.
+            </li>
+            <li>O resultado aparece em “Testes resolvidos” e no histórico de rolagens para todos.</li>
+          </ol>
+        </HowItWorks>
       </div>
       {!options.length ? (
         <EmptyState title="Você ainda não possui personagens com perícias nesta campanha.">
@@ -297,7 +318,7 @@ export function SuccessTestRoller({ id }: { id: string }) {
           <div className="section-group" aria-live="polite">
             <h3 className="text-xl font-semibold">Testes resolvidos</h3>
             {!requests.data?.resolved.length ? (
-              <EmptyState title="Nenhum teste livre resolvido ainda.">
+              <EmptyState title="Nenhum teste de perícia resolvido ainda.">
                 Os resultados serão públicos e também aparecerão no histórico da campanha.
               </EmptyState>
             ) : (
@@ -392,6 +413,12 @@ function PendingRequest({
     >
       <RequestIdentity request={r} />
       <Badge variant="secondary">{busy ? "Em processamento" : "Aguardando a mestra"}</Badge>
+      {!isGM && (
+        <p className="text-sm text-muted-foreground">
+          Os dados ainda não foram rolados. Quando a mestra definir a dificuldade, o resultado
+          aparece em “Testes resolvidos”.
+        </p>
+      )}
       {isGM && (
         <form onSubmit={resolve} className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="space-y-1 sm:w-40">

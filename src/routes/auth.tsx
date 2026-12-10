@@ -30,7 +30,7 @@ function AuthPage() {
   const { redirect } = Route.useSearch();
   const navigate = useNavigate();
   const target = safeRedirect(redirect);
-  const [mode, setMode] = useState<"in" | "up">("in");
+  const [mode, setMode] = useState<"in" | "up" | "reset">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -62,7 +62,13 @@ function AuthPage() {
     setErrorMessage("");
     setBusy(true);
     try {
-      if (mode === "in") {
+      if (mode === "reset") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        setSent(true);
+      } else if (mode === "in") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       } else {
@@ -113,10 +119,15 @@ function AuthPage() {
         <p className="cx-label mt-2 text-center">PONTO CEGO</p>
         {sent ? (
           <div className="mt-6 space-y-4">
-            <h1 className="text-center text-2xl">Confirme seu e-mail</h1>
+            <h1 className="text-center text-2xl">
+              {mode === "reset" ? "Verifique seu e-mail" : "Confirme seu e-mail"}
+            </h1>
             <p className="text-center text-muted-foreground">
-              Enviamos um link de confirmação para{" "}
-              <strong className="text-foreground">{email}</strong>. Confirme seu e-mail para entrar.
+              {mode === "reset" ? "Se houver uma conta para " : "Enviamos um link de confirmação para "}
+              <strong className="text-foreground">{email}</strong>
+              {mode === "reset"
+                ? ", enviamos um link para criar uma nova senha."
+                : ". Confirme seu e-mail para entrar."}{" "}
               Verifique também a pasta de spam.
             </p>
             <Button
@@ -143,8 +154,13 @@ function AuthPage() {
         ) : (
           <>
             <h1 className="mt-4 text-center text-2xl font-semibold">
-              {mode === "in" ? "Entrar" : "Criar conta"}
+              {mode === "in" ? "Entrar" : mode === "up" ? "Criar conta" : "Recuperar senha"}
             </h1>
+            {mode === "reset" && (
+              <p className="mt-2 text-center text-sm text-muted-foreground">
+                Informe o e-mail da sua conta. Enviaremos um link para criar uma nova senha.
+              </p>
+            )}
             {errorMessage && (
               <p role="alert" className="mt-4 text-sm text-destructive">
                 {errorMessage}
@@ -175,6 +191,7 @@ function AuthPage() {
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
+              {mode !== "reset" && (
               <div className="space-y-1.5">
                 <Label htmlFor="password">Senha</Label>
                 <Input
@@ -186,9 +203,23 @@ function AuthPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                {mode === "in" && (
+                  <Button
+                    type="button"
+                    variant="link"
+                    className="h-auto px-0 text-xs"
+                    onClick={() => {
+                      setErrorMessage("");
+                      setMode("reset");
+                    }}
+                  >
+                    Esqueci minha senha
+                  </Button>
+                )}
               </div>
+              )}
               <Button type="submit" className="w-full" disabled={busy}>
-                {busy ? "Aguarde..." : mode === "in" ? "Entrar" : "Cadastrar"}
+                {busy ? "Aguarde..." : mode === "in" ? "Entrar" : mode === "up" ? "Cadastrar" : "Enviar link"}
               </Button>
             </form>
             <div className="my-4 text-center text-xs text-muted-foreground">ou</div>
@@ -219,7 +250,7 @@ function AuthPage() {
               Continuar com Google
             </Button>
             <p className="mt-6 text-center text-sm text-muted-foreground">
-              {mode === "in" ? "Não tem conta?" : "Já tem conta?"}{" "}
+              {mode === "in" ? "Não tem conta?" : mode === "up" ? "Já tem conta?" : "Lembrou a senha?"}{" "}
               <Button
                 disabled={busy}
                 variant="link"

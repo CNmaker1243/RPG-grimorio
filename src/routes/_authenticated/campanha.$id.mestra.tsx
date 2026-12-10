@@ -15,6 +15,7 @@ import { TemplateEditor } from "@/components/TemplateEditor";
 import { TemplatePermissions } from "@/components/TemplatePermissions";
 import { integerInRange } from "@/lib/validation";
 import { useSheetUpdates } from "@/hooks/use-sheet-updates";
+import { SetupChecklist } from "@/components/SetupChecklist";
 
 export const Route = createFileRoute("/_authenticated/campanha/$id/mestra")({
   head: () => ({
@@ -160,11 +161,12 @@ function PainelMestra() {
       <h2 className="text-3xl">Painel da mestra</h2>
       <nav aria-label="Configurações da mestra" className="section-nav">
         {[
+          ["preparacao", "Preparação"],
           ["convites", "Convites"],
           ["configuracoes", "Configurações"],
           ["jogadores", "Jogadores e limites"],
           ["modelos", "Modelos e perícias"],
-          ["testes-livres", "Testes livres"],
+          ["testes-livres", "Testes de perícia"],
           ["perigo", "Zona de perigo"],
         ].map(([anchor, text]) => (
           <Button asChild variant="secondary" key={anchor}>
@@ -172,6 +174,7 @@ function PainelMestra() {
           </Button>
         ))}
       </nav>
+      <SetupChecklist id={id} />
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
         <section id="convites" className="app-panel space-y-4">
           <h2 className="text-2xl font-semibold">Convite</h2>
@@ -292,14 +295,14 @@ function PainelMestra() {
 
       <TemplateEditor id={id} />
       <section id="testes-livres" className="app-panel space-y-3">
-        <h2 className="text-2xl">Testes livres de perícia</h2>
+        <h2 className="text-2xl">Testes de perícia</h2>
         <p className="text-sm text-muted-foreground">
-          As solicitações e a definição de dificuldade ficam na sala da campanha. Não é necessário
-          cadastrar testes antecipadamente.
+          As solicitações de teste e a definição da dificuldade ficam na sala da campanha. Não é
+          preciso cadastrar testes antes.
         </p>
         <Button asChild variant="secondary">
           <Link to="/campanha/$id" params={{ id }} hash="testes">
-            Abrir solicitações de testes
+            Abrir solicitações de teste
           </Link>
         </Button>
       </section>

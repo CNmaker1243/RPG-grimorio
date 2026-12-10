@@ -17,7 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { campaignQuery, charactersQuery, errMsg, type Character } from "@/lib/rpg";
 import { sheetsQuery, readFields, readSheet, type Template } from "@/lib/sheets";
 import { attackItems, hasDamage } from "@/lib/items";
-import { combatsQuery, itemsQuery, rosterQuery, STATUS_LABEL, type Combat } from "@/lib/combat";
+import { combatActor, combatSteps, combatsQuery, itemsQuery, rosterQuery, STATUS_LABEL, type Combat } from "@/lib/combat";
 
 function attributesOf(c: Character | undefined, templates: Template[]) {
   const t = templates.find((t) => t.id === c?.template_id);
@@ -122,7 +122,7 @@ export function CombatPanel({ id }: { id: string }) {
         Combate
       </h2>
       <p className="text-sm text-muted-foreground">
-        Prepare o ataque e acompanhe a próxima etapa de cada disputa.
+        Escolha atacante, atributo, item (opcional) e defensor. Cada combate abaixo mostra a etapa atual e quem precisa agir.
       </p>
       <form onSubmit={attack} className="section-group">
         <div className="grid gap-3 sm:grid-cols-2">
@@ -272,6 +272,36 @@ function CombatCard({
       : cb.status === "defender_won"
         ? "text-destructive"
         : "text-muted-foreground";
+  const actor = combatActor(cb.status === "attacker_won" && !cb.damage_formula ? "" : cb.status);
+  const actorName =
+    actor === "mestra"
+      ? "Mestra"
+      : actor === "defensor"
+        ? `${cb.defender_name} (defensor) ou a mestra`
+        : actor === "atacante"
+          ? `${cb.attacker_name} (atacante)`
+          : "";
+  const youAct =
+    (actor === "mestra" && master) ||
+    (actor === "defensor" && (controlsDefender || master)) ||
+    (actor === "atacante" && controlsAttacker);
+  const crit = cb.is_critical ? ` com acerto crítico (×${cb.crit_multiplier} nos dados de dano)` : "";
+  const [headline, detail] =
+    cb.status === "awaiting_defense_attribute"
+      ? [`Aguardando a mestra escolher o atributo de defesa de ${cb.defender_name}.`, "O ataque já foi rolado. A defesa usa um atributo da ficha do defensor, escolhido pela mestra."]
+      : cb.status === "awaiting_defense"
+        ? [`Aguardando a rolagem de defesa de ${cb.defender_name}.`, `A defesa rola ${cb.defender_value ?? "?"}d20 (${cb.defender_attribute_name ?? "atributo"}). Vence quem tiver o maior dado; em empate, o maior atributo.`]
+        : cb.status === "awaiting_reroll"
+          ? ["Empate total: mesmo maior dado e mesmo atributo.", `${cb.attacker_name} precisa rolar o ataque de novo para desempatar.`]
+          : cb.status === "attacker_won"
+            ? cb.damage_formula
+              ? [`Vitória do atacante: ${cb.attacker_name} venceu${crit}.`, `Falta rolar o dano (${cb.damage_formula}).`]
+              : [`Vitória do atacante: ${cb.attacker_name} venceu${crit}.`, "O item usado não causa dano, então a disputa termina aqui."]
+            : cb.status === "defender_won"
+              ? [`Defesa bem-sucedida: ${cb.defender_name} venceu.`, "O ataque falhou e não há rolagem de dano."]
+              : cb.status === "damage_rolled"
+                ? [`Concluído: ${cb.attacker_name} venceu${crit} e o dano foi rolado.`, "O resultado está registrado no histórico."]
+                : ["Combate encerrado pela mestra.", "As rolagens já feitas continuam no histórico."];
   return (
     <li
       className={`space-y-3 rounded-[4px] border p-4 ${open || (cb.status === "attacker_won" && cb.damage_formula) ? "border-primary bg-card" : "border-border"}`}
@@ -287,21 +317,30 @@ function CombatCard({
           {cb.round > 1 && ` · rodada ${cb.round}`}
         </span>
       </div>
-      <p role="status" className="border-l-2 border-primary pl-3 text-base font-medium">
-        {cb.status === "awaiting_defense_attribute"
-          ? `Próxima etapa: a mestra escolhe a defesa de ${cb.defender_name}.`
-          : cb.status === "awaiting_defense"
-            ? `Próxima etapa: rolar a defesa de ${cb.defender_name}.`
-            : cb.status === "awaiting_reroll"
-              ? "Empate completo. Próxima etapa: rolar o ataque novamente."
-              : cb.status === "attacker_won"
-                ? `${cb.attacker_name} venceu${cb.is_critical ? " com acerto crítico" : ""}.${cb.damage_formula ? " Dano disponível: " + cb.damage_formula + (cb.is_critical ? ` ×${cb.crit_multiplier} nos dados` : "") + "." : " Sem dano configurado."}`
-                : cb.status === "defender_won"
-                  ? `${cb.defender_name} venceu. Não há dano disponível.`
-                  : cb.status === "damage_rolled"
-                    ? "Disputa concluída. Dano registrado no histórico."
-                    : "Combate encerrado."}
-      </p>
+      <ol aria-label="Etapas do combate" className="grid grid-cols-3 gap-1 sm:grid-cols-6">
+        {combatSteps(cb).map((st, i) => (
+          <li
+            key={st.key}
+            className={`border-t-2 pt-1.5 text-xs ${st.state === "done" ? "border-success text-foreground" : st.state === "current" ? "border-primary font-semibold text-primary" : "border-border text-muted-foreground"} ${st.state === "skipped" ? "opacity-60" : ""}`}
+          >
+            <span className="font-mono tabular-nums">{i + 1}</span> {st.label}
+            <span className="sr-only">
+              {st.state === "done" ? " — concluída" : st.state === "current" ? " — etapa atual" : st.state === "skipped" ? " — não se aplica" : " — ainda não aconteceu"}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div role="status" className={`space-y-1 border-l-2 pl-3 ${cb.is_critical ? "border-success" : cb.status === "defender_won" ? "border-destructive" : "border-primary"}`}>
+        <p className="text-base font-medium">{headline}</p>
+        {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
+        {actor && (
+          <p className="text-sm">
+            <span className="cx-label">Quem age agora</span>{" "}
+            <strong>{actorName}</strong>
+            {youAct && <span className="text-primary"> · é a sua vez</span>}
+          </p>
+        )}
+      </div>
       <div className="grid gap-4 text-base sm:grid-cols-2">
         <div className="space-y-2">
           <p className="font-semibold break-words">Atacante · {cb.attacker_name}</p>
@@ -368,20 +407,6 @@ function CombatCard({
               Definir defesa
             </Button>
           </>
-        )}
-        {cb.status === "awaiting_defense_attribute" && !master && (
-          <p className="text-sm text-muted-foreground">A mestra escolherá o atributo de defesa.</p>
-        )}
-        {cb.status === "awaiting_defense" && !controlsDefender && !master && (
-          <p className="text-sm text-muted-foreground">
-            Aguardando a defesa do personagem ou da mestra.
-          </p>
-        )}
-        {cb.status === "awaiting_reroll" && !controlsAttacker && (
-          <p className="text-sm text-muted-foreground">Aguardando nova rolagem do atacante.</p>
-        )}
-        {cb.status === "attacker_won" && cb.damage_formula && !controlsAttacker && (
-          <p className="text-sm text-muted-foreground">Aguardando a rolagem de dano do atacante.</p>
         )}
         {cb.status === "awaiting_defense" && (controlsDefender || master) && (
           <Button

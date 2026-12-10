@@ -337,7 +337,10 @@ function ItemForm({
               ))}
             </SelectContent>
           </Select>
-          <p className="text-xs text-muted-foreground">Só organiza; não aplica regras automáticas.</p>
+          <p className="text-xs text-muted-foreground">
+            Só organiza a lista. Não dá bônus, defesa nem efeito. A única exceção é Arma: só armas
+            com dano podem ter acerto crítico.
+          </p>
         </div>
         {d.category_type === "outro" && (
           <div className="space-y-1">
@@ -371,7 +374,7 @@ function ItemForm({
             <legend className="text-sm font-medium">Efeito do consumível</legend>
             <div className="flex flex-wrap gap-4 text-sm">
               {([
-                ["manual", "Manual — descrição livre; ao usar, registra no histórico e tira 1 unidade"],
+                ["manual", "Manual — você descreve o efeito; ao usar, fica registrado no histórico e sai 1 unidade"],
                 ["automatic", "Automático — em preparação"],
               ] as const).map(([k, label]) => (
                 <label key={k} className="flex items-center gap-2">
@@ -457,7 +460,9 @@ function ItemForm({
                   </p>
                 ) : null}
                 <p className="text-xs text-muted-foreground">
-                  Dados aceitos: d4, d6, d8, d10, d12, d20, d100.
+                  Quantos dados rolar e de qual tipo, com bônus fixo opcional: 2d6 + 3 rola dois d6 e
+                  soma 3. Dados aceitos: d4, d6, d8, d10, d12, d20, d100. Só é rolado quando o atacante
+                  vence.
                 </p>
               </div>
               <div className="space-y-1">
@@ -487,19 +492,23 @@ function ItemForm({
                     onChange={(e) => setD({ ...d, damage_type_custom: e.target.value })}
                   />
                 )}
-                <p className="text-xs text-muted-foreground">Rótulo descritivo, sem efeito mecânico.</p>
+                <p className="text-xs text-muted-foreground">
+                  Só um rótulo no histórico. Não muda o dano nem interage com resistências.
+                </p>
               </div>
               {critOn && (
                 <div className="space-y-2 sm:col-span-2">
-                  <p className="text-sm font-medium">Acerto crítico (opcional)</p>
+                  <p className="text-sm font-medium">Acerto crítico desta arma (opcional)</p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1">
                       <Label htmlFor={`ict-${fid}`}>Margem de ameaça (d20 natural)</Label>
+                      <p className="text-xs text-muted-foreground">Menor resultado do maior d20 do ataque que ameaça crítico. Ex.: 19 = 19 ou 20.</p>
                       <Input id={`ict-${fid}`} inputMode="numeric" placeholder="Ex.: 19" value={d.crit_threshold}
                         onChange={(e) => setD({ ...d, crit_threshold: e.target.value })} />
                     </div>
                     <div className="space-y-1">
                       <Label htmlFor={`icm-${fid}`}>Multiplicador crítico</Label>
+                      <p className="text-xs text-muted-foreground">Quantas vezes a quantidade de dados de dano é multiplicada.</p>
                       <Input id={`icm-${fid}`} inputMode="numeric" placeholder="Ex.: 2" value={d.crit_multiplier}
                         onChange={(e) => setD({ ...d, crit_multiplier: e.target.value })} />
                     </div>
@@ -508,7 +517,7 @@ function ItemForm({
                     <p role="alert" className="text-sm text-destructive">{critError}</p>
                   ) : (
                     <p className="text-xs text-muted-foreground">
-                      Vale só se o maior d20 do ataque atingir a margem e o ataque vencer. Multiplica apenas os dados da fórmula, não o bônus fixo. Vazio = sem crítico.
+                      O crítico só acontece se o ataque vencer a defesa e o maior d20 atingir a margem. Multiplica só os dados, não o bônus: 1d6 + 2 com ×2 vira 2d6 + 2. Vale só para esta arma; deixe os dois vazios para não ter crítico.
                     </p>
                   )}
                 </div>

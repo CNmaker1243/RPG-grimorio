@@ -31,7 +31,8 @@
 - [x] Fix confirmed defects only and add focused regression tests.
 - [x] Exercise changed flows and existing automated tests; document evidence and manual verification gaps.
 - [ ] Verify three simultaneous identities (two players plus GM), forced RPC ties/rerolls and all deletion/editor controls — requires extended controlled flow tests; not certified.
-- [ ] Complete password-recovery UX — no existing reset request or recovery handler found; remains absent rather than silently replacing authentication.
+- [x] Password recovery: request on /auth and public /reset-password page.
+- [ ] Verify a real recovery e-mail arrives and the link opens /reset-password — needs a real inbox.
 
 # Usability maintenance
 - [x] Review existing navigation, sheets, editors and reusable controls without changing RPG rules or identity.
@@ -53,3 +54,6 @@
 - [x] Inspect real campaign, GM and character screens and identify remaining density problems.
 - [x] Refine main areas, secondary editors and sheet groups without changing logic or data.
 - [x] Run regression tests and multi-width visual checks; record evidence and limitations in UI-ORGANIZATION-AUDIT.md.
+
+# UX and onboarding
+- [x] Setup checklist from real data, sheet/test/item hints, combat step flow, unified "Testes de perícia" naming.

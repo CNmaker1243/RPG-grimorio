@@ -35,6 +35,7 @@ import {
 } from "@/lib/dice";
 import { SuccessTestRoller } from "@/components/SuccessTests";
 import { CombatPanel } from "@/components/Combat";
+import { SetupChecklist } from "@/components/SetupChecklist";
 import { useSheetUpdates } from "@/hooks/use-sheet-updates";
 
 export const Route = createFileRoute("/_authenticated/campanha/$id/")({
@@ -158,7 +159,7 @@ function Sala() {
           ["participantes", "Participantes"],
           ["dados", "Dados"],
           ["testes", "Testes"],
-          ["solicitacoes", "Pendentes"],
+          ["solicitacoes", "Solicitações"],
           ["combate", "Combate"],
           ["historico", "Histórico"],
         ].map(([anchor, text]) => (
@@ -167,6 +168,7 @@ function Sala() {
           </Button>
         ))}
       </nav>
+      <SetupChecklist id={id} compact />
       <div className="min-w-0 space-y-8">
         <div className="min-w-0 space-y-8">
           <div className="grid min-w-0 items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(240px,0.6fr)]">
@@ -455,7 +457,7 @@ function Sala() {
                           {r.roll_mode === "item_use"
                             ? "Uso de item"
                             : r.roll_mode === "success"
-                            ? "Teste de sucesso"
+                            ? "Teste de perícia"
                             : r.roll_mode === "combat"
                               ? r.combat_data &&
                                 typeof r.combat_data === "object" &&
@@ -478,7 +480,7 @@ function Sala() {
                           {r.roll_mode === "item_use"
                             ? "Consumível"
                             : r.roll_mode === "success"
-                            ? "Teste de sucesso"
+                            ? "Teste de perícia"
                             : r.roll_mode === "combat"
                               ? "Combate"
                               : r.roll_mode === "combined"
