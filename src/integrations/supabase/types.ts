@@ -198,6 +198,8 @@ export type Database = {
           campaign_id: string
           created_at: string
           created_by: string
+          crit_multiplier: number | null
+          crit_threshold: number | null
           damage_formula: string
           damage_roll_id: string | null
           damage_total: number | null
@@ -209,6 +211,7 @@ export type Database = {
           defense_highest: number | null
           defense_results: number[]
           id: string
+          is_critical: boolean
           item_id: string | null
           item_name: string
           round: number
@@ -228,6 +231,8 @@ export type Database = {
           campaign_id: string
           created_at?: string
           created_by: string
+          crit_multiplier?: number | null
+          crit_threshold?: number | null
           damage_formula?: string
           damage_roll_id?: string | null
           damage_total?: number | null
@@ -239,6 +244,7 @@ export type Database = {
           defense_highest?: number | null
           defense_results?: number[]
           id?: string
+          is_critical?: boolean
           item_id?: string | null
           item_name?: string
           round?: number
@@ -257,6 +263,8 @@ export type Database = {
           campaign_id?: string
           created_at?: string
           created_by?: string
+          crit_multiplier?: number | null
+          crit_threshold?: number | null
           damage_formula?: string
           damage_roll_id?: string | null
           damage_total?: number | null
@@ -268,6 +276,7 @@ export type Database = {
           defense_highest?: number | null
           defense_results?: number[]
           id?: string
+          is_critical?: boolean
           item_id?: string | null
           item_name?: string
           round?: number
@@ -384,6 +393,8 @@ export type Database = {
           category_type: string
           consumable_mode: string
           created_at: string
+          crit_multiplier: number | null
+          crit_threshold: number | null
           damage_formula: string
           damage_type: string
           damage_type_custom: string
@@ -404,6 +415,8 @@ export type Database = {
           category_type?: string
           consumable_mode?: string
           created_at?: string
+          crit_multiplier?: number | null
+          crit_threshold?: number | null
           damage_formula?: string
           damage_type?: string
           damage_type_custom?: string
@@ -423,6 +436,8 @@ export type Database = {
           category_type?: string
           consumable_mode?: string
           created_at?: string
+          crit_multiplier?: number | null
+          crit_threshold?: number | null
           damage_formula?: string
           damage_type?: string
           damage_type_custom?: string
@@ -721,6 +736,8 @@ export type Database = {
           campaign_id: string
           created_at: string
           created_by: string
+          crit_multiplier: number | null
+          crit_threshold: number | null
           damage_formula: string
           damage_roll_id: string | null
           damage_total: number | null
@@ -732,6 +749,7 @@ export type Database = {
           defense_highest: number | null
           defense_results: number[]
           id: string
+          is_critical: boolean
           item_id: string | null
           item_name: string
           round: number
@@ -759,6 +777,8 @@ export type Database = {
           campaign_id: string
           created_at: string
           created_by: string
+          crit_multiplier: number | null
+          crit_threshold: number | null
           damage_formula: string
           damage_roll_id: string | null
           damage_total: number | null
@@ -770,6 +790,7 @@ export type Database = {
           defense_highest: number | null
           defense_results: number[]
           id: string
+          is_critical: boolean
           item_id: string | null
           item_name: string
           round: number
@@ -797,6 +818,8 @@ export type Database = {
           campaign_id: string
           created_at: string
           created_by: string
+          crit_multiplier: number | null
+          crit_threshold: number | null
           damage_formula: string
           damage_roll_id: string | null
           damage_total: number | null
@@ -808,6 +831,7 @@ export type Database = {
           defense_highest: number | null
           defense_results: number[]
           id: string
+          is_critical: boolean
           item_id: string | null
           item_name: string
           round: number
@@ -835,6 +859,8 @@ export type Database = {
           campaign_id: string
           created_at: string
           created_by: string
+          crit_multiplier: number | null
+          crit_threshold: number | null
           damage_formula: string
           damage_roll_id: string | null
           damage_total: number | null
@@ -846,6 +872,7 @@ export type Database = {
           defense_highest: number | null
           defense_results: number[]
           id: string
+          is_critical: boolean
           item_id: string | null
           item_name: string
           round: number
@@ -873,6 +900,8 @@ export type Database = {
           campaign_id: string
           created_at: string
           created_by: string
+          crit_multiplier: number | null
+          crit_threshold: number | null
           damage_formula: string
           damage_roll_id: string | null
           damage_total: number | null
@@ -884,6 +913,7 @@ export type Database = {
           defense_highest: number | null
           defense_results: number[]
           id: string
+          is_critical: boolean
           item_id: string | null
           item_name: string
           round: number
@@ -956,6 +986,8 @@ export type Database = {
           campaign_id: string
           created_at: string
           created_by: string
+          crit_multiplier: number | null
+          crit_threshold: number | null
           damage_formula: string
           damage_roll_id: string | null
           damage_total: number | null
@@ -967,6 +999,7 @@ export type Database = {
           defense_highest: number | null
           defense_results: number[]
           id: string
+          is_critical: boolean
           item_id: string | null
           item_name: string
           round: number

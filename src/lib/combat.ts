@@ -88,3 +88,14 @@ export const combatsQuery = (campaignId: string) => queryOptions({
     return [...(open.data ?? []), ...(recent.data ?? [])];
   },
 });
+
+/** Mirrors combat_defend: only the highest natural attack die counts, and only a winning attack can be critical. */
+export function isCriticalHit(attack: number[], outcome: DuelOutcome, threshold: number | null, multiplier: number | null, hasDamage = true) {
+  return hasDamage && outcome === "attacker_won" && threshold != null && multiplier != null && attack.length > 0 && Math.max(...attack) >= threshold;
+}
+/** Mirrors combat_damage: multiplies dice counts only; fixed modifiers stay unchanged. */
+export function criticalDamage(formula: string, multiplier: number) {
+  const p = parseDamageFormula(formula);
+  if (typeof p === "string") return p;
+  return { dice: p.dice.map(d => ({ sides: d.sides, count: d.count * multiplier })), modifier: p.modifier };
+}

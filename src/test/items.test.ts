@@ -6,7 +6,7 @@ import { attackItems, canUseConsumable, categoryLabel, damageTypeLabel, hasDamag
 const base: Item = {
   id: "i", campaign_id: "c", name: "Corda", category: "", category_type: "ferramenta", description: "",
   damage_formula: "", deals_damage: false, damage_type: "", damage_type_custom: "", consumable_mode: "manual",
-  effect_description: "", bonuses: [], attributes: [], properties: [], created_at: "", updated_at: "",
+  effect_description: "", crit_threshold: null, crit_multiplier: null, bonuses: [], attributes: [], properties: [], created_at: "", updated_at: "",
 };
 const link = (item_id: string, character_id = "a", quantity = 1): CharacterItem =>
   ({ id: `l-${item_id}-${character_id}`, campaign_id: "c", character_id, item_id, quantity, created_at: "" });

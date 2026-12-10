@@ -295,7 +295,7 @@ function CombatCard({
             : cb.status === "awaiting_reroll"
               ? "Empate completo. Próxima etapa: rolar o ataque novamente."
               : cb.status === "attacker_won"
-                ? `${cb.attacker_name} venceu.${cb.damage_formula ? " Dano disponível: " + cb.damage_formula + "." : " Sem dano configurado."}`
+                ? `${cb.attacker_name} venceu${cb.is_critical ? " com acerto crítico" : ""}.${cb.damage_formula ? " Dano disponível: " + cb.damage_formula + (cb.is_critical ? ` ×${cb.crit_multiplier} nos dados` : "") + "." : " Sem dano configurado."}`
                 : cb.status === "defender_won"
                   ? `${cb.defender_name} venceu. Não há dano disponível.`
                   : cb.status === "damage_rolled"
@@ -325,11 +325,18 @@ function CombatCard({
         </div>
       </div>
       {cb.tiebreak && <p className="text-sm">Desempate: {cb.tiebreak}</p>}
+      {cb.crit_threshold != null && cb.crit_multiplier != null && (
+        <p className={cb.is_critical ? "text-sm font-semibold text-success" : "text-sm text-muted-foreground"}>
+          {cb.is_critical ? "Acerto crítico" : "Crítico possível"} · margem{" "}
+          <span className="font-mono">{cb.crit_threshold}–20</span> · multiplicador{" "}
+          <span className="font-mono">×{cb.crit_multiplier}</span>
+        </p>
+      )}
       {cb.damage_total != null && (
         <p className="text-lg">
           Dano final:{" "}
           <strong className="font-[family-name:var(--cx-mono)] tabular-nums text-3xl text-primary">{cb.damage_total}</strong>{" "}
-          <span className="font-mono text-sm text-muted-foreground">({cb.damage_formula})</span>
+          <span className="font-mono text-sm text-muted-foreground">({cb.damage_formula}{cb.is_critical ? ` · crítico ×${cb.crit_multiplier}` : ""})</span>
         </p>
       )}
       <div className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:flex-wrap sm:items-center">

@@ -59,6 +59,11 @@ export function DiceResults({ roll }: { roll: DiceRoll }) {
             </p>
           )}
           {combat["tiebreak"] ? <p>Desempate: {String(combat["tiebreak"])}</p> : null}
+          {combat["critical"] === true ? (
+            <p className="font-semibold text-success">
+              Acerto crítico · margem {String(combat["crit_threshold"])}–20 · ×{String(combat["crit_multiplier"])}
+            </p>
+          ) : null}
           {outcome && (
             <p
               className={
@@ -78,7 +83,8 @@ export function DiceResults({ roll }: { roll: DiceRoll }) {
           )}
           {phase === "damage" && (
             <p>
-              Fórmula {String(combat["formula"])} · dano final{" "}
+              Fórmula {String(combat["formula"])}
+              {combat["critical"] === true ? ` → ${String(combat["final_formula"])} (crítico)` : ""} · dano final{" "}
               <strong className="text-primary">{roll.total}</strong>
             </p>
           )}

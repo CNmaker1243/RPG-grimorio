@@ -69,3 +69,4 @@ use the editor.
 
 ## Items
 - Item category/damage type are labels only; deals_damage gates damage_formula (items_guard). Consumables use the locked, idempotent use_consumable RPC (roll_mode item_use); last unit deletes the link. Helpers in `src/lib/items.ts`.
+- Weapon crits: items.crit_threshold/crit_multiplier (arma + damage only, cleared by items_guard) are snapshotted into combats at attack; combat_defend sets is_critical from attack_highest; combat_damage multiplies dice counts only. Mirrors in src/lib/combat.ts.

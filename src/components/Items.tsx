@@ -51,6 +51,8 @@ type Draft = {
   effect_description: string;
   description: string;
   damage_formula: string;
+  crit_threshold: string;
+  crit_multiplier: string;
   bonuses: Bonus[];
   attributes: Entry[];
   properties: Entry[];
@@ -66,6 +68,8 @@ const empty: Draft = {
   effect_description: "",
   description: "",
   damage_formula: "",
+  crit_threshold: "",
+  crit_multiplier: "",
   bonuses: [],
   attributes: [],
   properties: [],
@@ -81,6 +85,8 @@ const toDraft = (i: Item): Draft => ({
   effect_description: i.effect_description,
   description: i.description,
   damage_formula: i.damage_formula,
+  crit_threshold: i.crit_threshold?.toString() ?? "",
+  crit_multiplier: i.crit_multiplier?.toString() ?? "",
   bonuses: readBonuses(i.bonuses),
   attributes: readEntries(i.attributes),
   properties: readEntries(i.properties),
@@ -105,6 +111,11 @@ export function ItemDetails({ item }: { item: Item }) {
           </span>
         ) : (
           <span className="text-xs text-muted-foreground">Sem dano · pode acompanhar um ataque</span>
+        )}
+        {item.crit_threshold != null && item.crit_multiplier != null && (
+          <span className="font-mono text-xs text-muted-foreground">
+            Crítico {item.crit_threshold}–20 · ×{item.crit_multiplier}
+          </span>
         )}
       </div>
       {item.category_type === "consumivel" && (
@@ -247,9 +258,22 @@ function ItemForm({
   const formulaError = typeof parsed === "string" ? parsed : null;
   const customFormula = !COMMON_FORMULAS.some((f) => f === d.damage_formula.trim());
   const [custom, setCustom] = useState(d.deals_damage && customFormula);
+  const critOn = d.category_type === "arma" && d.deals_damage;
+  const critError = (() => {
+    if (!critOn) return null;
+    const t = d.crit_threshold.trim(), m = d.crit_multiplier.trim();
+    if (!t && !m) return null;
+    if (!t || !m) return "Informe margem e multiplicador juntos, ou deixe ambos vazios.";
+    const tn = Number(t), mn = Number(m);
+    if (!Number.isInteger(tn) || tn < 1 || tn > 20) return "Margem de ameaça: inteiro entre 1 e 20.";
+    if (!Number.isInteger(mn) || mn < 2 || mn > 10) return "Multiplicador: inteiro entre 2 e 10.";
+    if (parsed && typeof parsed !== "string" && parsed.dice.reduce((s, x) => s + x.count, 0) * mn > 100)
+      return "O dano crítico excederia 100 dados.";
+    return null;
+  })();
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (busy || formulaError) return;
+    if (busy || formulaError || critError) return;
     setBusy(true);
     const clean = {
       ...d,
@@ -259,6 +283,8 @@ function ItemForm({
       damage_type_custom: d.deals_damage && d.damage_type === "outro" ? d.damage_type_custom.trim() : "",
       effect_description: d.category_type === "consumivel" ? d.effect_description.trim() : "",
       consumable_mode: d.category_type === "consumivel" ? d.consumable_mode : ("manual" as const),
+      crit_threshold: critOn && d.crit_threshold.trim() ? Number(d.crit_threshold) : null,
+      crit_multiplier: critOn && d.crit_multiplier.trim() ? Number(d.crit_multiplier) : null,
       name: d.name.trim(),
       bonuses: d.bonuses.filter((b) => b.description.trim() || b.value.trim()),
       attributes: d.attributes.filter((a) => a.name.trim()),
@@ -463,6 +489,30 @@ function ItemForm({
                 )}
                 <p className="text-xs text-muted-foreground">Rótulo descritivo, sem efeito mecânico.</p>
               </div>
+              {critOn && (
+                <div className="space-y-2 sm:col-span-2">
+                  <p className="text-sm font-medium">Acerto crítico (opcional)</p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="space-y-1">
+                      <Label htmlFor={`ict-${fid}`}>Margem de ameaça (d20 natural)</Label>
+                      <Input id={`ict-${fid}`} inputMode="numeric" placeholder="Ex.: 19" value={d.crit_threshold}
+                        onChange={(e) => setD({ ...d, crit_threshold: e.target.value })} />
+                    </div>
+                    <div className="space-y-1">
+                      <Label htmlFor={`icm-${fid}`}>Multiplicador crítico</Label>
+                      <Input id={`icm-${fid}`} inputMode="numeric" placeholder="Ex.: 2" value={d.crit_multiplier}
+                        onChange={(e) => setD({ ...d, crit_multiplier: e.target.value })} />
+                    </div>
+                  </div>
+                  {critError ? (
+                    <p role="alert" className="text-sm text-destructive">{critError}</p>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">
+                      Vale só se o maior d20 do ataque atingir a margem e o ataque vencer. Multiplica apenas os dados da fórmula, não o bônus fixo. Vazio = sem crítico.
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </fieldset>
