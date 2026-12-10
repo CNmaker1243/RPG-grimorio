@@ -17,6 +17,7 @@ const ConfirmContext = createContext<(request: Request) => Promise<boolean>>(asy
 export function ConfirmProvider({ children }: { children: ReactNode }) {
   const [request, setRequest] = useState<Request | null>(null);
   const resolve = useRef<((value: boolean) => void) | null>(null);
+  const trigger = useRef<HTMLElement | null>(null);
   function finish(value: boolean) {
     resolve.current?.(value);
     resolve.current = null;
@@ -24,6 +25,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   }
   function confirm(request: Request) {
     resolve.current?.(false);
+    trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setRequest(request);
     return new Promise<boolean>((done) => {
       resolve.current = done;
@@ -38,7 +40,13 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           if (!open) finish(false);
         }}
       >
-        <AlertDialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-lg">
+        <AlertDialogContent
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            trigger.current?.focus();
+          }}
+          className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-lg"
+        >
           <AlertDialogHeader>
             <AlertDialogTitle className="break-words text-2xl">{request?.title}</AlertDialogTitle>
             <AlertDialogDescription className="break-words">

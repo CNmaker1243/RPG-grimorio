@@ -194,7 +194,18 @@ function Model({
               size="icon"
               aria-label={`Remover campo ${f.name || i + 1}`}
               title="Remover campo"
-              onClick={() => setFields((v) => v.filter((x) => x.id !== f.id))}
+              onClick={async () => {
+                if (
+                  !f.name.trim() ||
+                  (await confirm({
+                    title: `Remover o campo "${f.name}"?`,
+                    description:
+                      "A remoção será aplicada ao salvar o modelo. O campo deixará de aparecer nas fichas que usam este modelo.",
+                    action: "Remover campo",
+                  }))
+                )
+                  setFields((v) => v.filter((x) => x.id !== f.id));
+              }}
             >
               <Trash2 className="h-4 w-4" />
             </Button>

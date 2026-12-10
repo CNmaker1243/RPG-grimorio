@@ -14,8 +14,15 @@ export function safeRedirect(path: unknown): string {
 }
 
 export function errMsg(e: unknown) {
-  if (e && typeof e === "object" && "message" in e) return String((e as { message: unknown }).message);
-  return "Algo deu errado";
+  const message = e && typeof e === "object" && "message" in e ? String(e.message) : "";
+  if (/invalid login credentials/i.test(message)) return "E-mail ou senha incorretos. Confira os dados e tente novamente.";
+  if (/email not confirmed/i.test(message)) return "Confirme seu e-mail pelo link recebido antes de entrar.";
+  if (/user already registered/i.test(message)) return "Este e-mail já possui uma conta. Use a opção Entrar.";
+  if (/rate limit|too many requests/i.test(message)) return "Muitas tentativas em pouco tempo. Aguarde um momento e tente novamente.";
+  if (/fetch|network|timeout|connection/i.test(message)) return "Não foi possível conectar. Verifique sua conexão e tente novamente.";
+  if (/row-level security|permission denied|not authorized/i.test(message)) return "Você não tem permissão para esta ação. Confira seu acesso com a mestra.";
+  if (/foreign key|violates|constraint|invalid input syntax|duplicate key/i.test(message)) return "Não foi possível salvar. Revise os valores e os vínculos com fichas ou itens e tente novamente.";
+  return message || "Não foi possível concluir a ação. Tente novamente.";
 }
 
 export async function currentUserId() {

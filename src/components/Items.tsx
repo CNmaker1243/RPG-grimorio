@@ -366,11 +366,24 @@ export function ItemsManager({ id }: { id: string }) {
     await refresh();
   }
   async function take(linkId: string) {
+    const link = items.data?.links.find((l) => l.id === linkId);
+    const item = list.find((i) => i.id === link?.item_id);
+    const character = chars.data?.find((c) => c.id === link?.character_id);
+    if (
+      !(await confirm({
+        title: `Retirar "${item?.name ?? "item"}" de "${character?.name ?? "personagem"}"?`,
+        description:
+          "Todas as unidades deste item serão retiradas desta ficha. O item continuará disponível na campanha.",
+        action: "Retirar item",
+      }))
+    )
+      return;
     const { error } = await supabase.from("character_items").delete().eq("id", linkId);
     if (error) {
       toast.error(errMsg(error));
       return;
     }
+    toast.success("Item retirado");
     await refresh();
   }
   async function setQty(linkId: string, quantity: number) {

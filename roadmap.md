@@ -34,6 +34,6 @@
 - [ ] Complete password-recovery UX — no existing reset request or recovery handler found; remains absent rather than silently replacing authentication.
 
 # Usability maintenance
-- [ ] Review existing navigation, sheets, editors and reusable controls without changing RPG rules or identity.
-- [ ] Improve campaign hierarchy, character sheets, combat/test feedback, inventory and shared loading/empty/error/confirmation states.
-- [ ] Verify GM/player flows and desktop/tablet/mobile layouts; run regression tests and document remaining manual checks.
+- [x] Review existing navigation, sheets, editors and reusable controls without changing RPG rules or identity.
+- [x] Improve campaign hierarchy, character sheets, combat/test feedback, inventory and shared loading/empty/error/confirmation states.
+- [x] Verify GM/player flows and desktop/tablet/mobile layouts; run regression tests and document remaining manual checks in UX-AUDIT.md.

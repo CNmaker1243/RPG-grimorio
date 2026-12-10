@@ -56,3 +56,8 @@ use the editor.
 - Keep numeric draft validation in `src/lib/validation.ts` and sheet-specific checks in `src/lib/sheets.ts`; invalid drafts must not serialize NaN into backend writes.
 - Fetch active combats separately from bounded completed history so newer fights cannot hide actionable combat states.
 - Use one independently cleaned-up realtime channel per sheet table; filter campaign rows in callbacks, accept primary-key-only DELETE events and refresh on subscription to recover missed changes.
+
+## Shared presentation patterns
+- Use Feedback components for loading, empty and retryable query errors so unavailable data is never presented as a successful empty list.
+- Use ConfirmProvider's promise-based AlertDialog for destructive actions; preserve existing mutation handlers and restore focus to the invoking control on cancellation.
+- Keep campaign tools in the existing campaign room with named in-page anchors; campaign resources remain distinct existing routes.

@@ -79,15 +79,13 @@ function Fichas() {
     e.preventDefault();
     if (!camp.data || !canCreate || busy) return;
     setBusy(true);
-    const { error } = await supabase
-      .from("characters")
-      .insert({
-        campaign_id: id,
-        owner_id: camp.data.userId,
-        name: name.trim(),
-        template_id: template || null,
-        data: { values: {}, skills: {} },
-      });
+    const { error } = await supabase.from("characters").insert({
+      campaign_id: id,
+      owner_id: camp.data.userId,
+      name: name.trim(),
+      template_id: template || null,
+      data: { values: {}, skills: {} },
+    });
     setBusy(false);
     if (error) {
       toast.error(errMsg(error));
