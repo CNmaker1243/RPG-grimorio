@@ -92,3 +92,15 @@
 - Não foram executados salvar, entregar, rolar ou excluir: essas ações adicionariam ou modificariam dados existentes, fora do escopo desta rodada.
 - Aparelhos físicos, leitores de tela, todos os diálogos/estados e contraste de toda a aplicação não certificados.
 - Ausência de dados/sessão foi registrada como limitação de verificação, não como defeito. Nenhuma regra de RPG, permissão, autenticação, tabela, migration, RLS, RPC ou realtime foi alterada.
+
+## Identidade de fantasia sombria — 10/12/2026
+- Fontes: **Cormorant Garamond** (títulos h1–h4 e resumos de editores), **Cinzel** apenas em rótulos curtos de navegação (cabeçalho e atalhos), **Inter** para corpo, formulários, números e controles.
+- Paleta preservada exatamente (#171322, #24212E, #38245B, #8B5CF6, #42D392); novos tokens `--rule`/`--rule-faint` são só derivados para filetes. Fundo radial suavizado.
+- Elementos: `app-panel` com moldura dupla gravada e filete sob o título; `section-group` com filete esmaecido e losango central; ornamento ◆ em títulos de painel sem ícone e ícones Lucide existentes em roxo; botões com relevo interno sutil; cabeçalho com borda dupla. Logo e conteúdos inalterados.
+- Arquivos: `src/styles.css`, `src/routes/__root.tsx`, `src/components/ui/button.tsx`, `src/components/AppHeader.tsx`.
+
+| Tela | Situação | Evidência/limite |
+| --- | --- | --- |
+| Sala, painel da mestra, fichas (Mestra) | Verificadas | 390/768/1280px, sem overflow horizontal, sem erros de página, fonte Cormorant aplicada. Painéis capturados ainda carregando em parte (testes/combate). |
+| Cabeçalho no celular | Corrigido | Nome da logo era truncado com Cinzel; rótulos reduzidos no celular. |
+| Login, home, painel, itens, Meus itens, papel Jogador, combate ativo, inventário preenchido | Não inspecionadas nesta rodada | Recebem os mesmos estilos globais, mas sem conferência visual. Contraste das novas fontes, leitor de tela e aparelhos físicos não certificados. |

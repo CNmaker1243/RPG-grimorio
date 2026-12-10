@@ -22,7 +22,7 @@ export function AppHeader() {
       >
         Pular para o conteúdo
       </a>
-      <header className="border-b border-border bg-card/60 backdrop-blur sticky top-0 z-20">
+      <header className="sticky top-0 z-20 border-b-2 border-double border-border bg-card/90 backdrop-blur">
         <div className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] max-w-6xl items-center gap-2 px-4 py-3">
           <Link
             to="/painel"
@@ -30,7 +30,10 @@ export function AppHeader() {
           >
             <BrandLogo className="h-9" nameClassName="text-xl sm:text-2xl" />
           </Link>
-          <nav aria-label="Navegação principal" className="flex items-center gap-1 text-sm">
+          <nav
+            aria-label="Navegação principal"
+            className="flex items-center gap-1 font-[family-name:var(--font-rune)] text-xs tracking-wide sm:text-sm"
+          >
             <Link
               to="/painel"
               className="rounded-md px-2 py-3 sm:px-3 hover:bg-secondary"
