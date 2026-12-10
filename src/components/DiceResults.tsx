@@ -80,8 +80,8 @@ export function DiceResults({ roll }: { roll: DiceRoll }) {
             <strong
               className={
                 success["passed"]
-                  ? "font-display text-3xl text-success"
-                  : "font-display text-3xl text-destructive"
+                  ? "font-[family-name:var(--cx-mono)] tabular-nums text-3xl text-success"
+                  : "font-[family-name:var(--cx-mono)] tabular-nums text-3xl text-destructive"
               }
             >
               {success["passed"] ? "Sucesso" : "Falha"}

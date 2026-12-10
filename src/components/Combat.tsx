@@ -277,7 +277,7 @@ function CombatCard({
         : "text-muted-foreground";
   return (
     <li
-      className={`space-y-3 rounded-lg border p-4 ${open || (cb.status === "attacker_won" && cb.damage_formula) ? "border-primary bg-card" : "border-border"}`}
+      className={`space-y-3 rounded-[4px] border p-4 ${open || (cb.status === "attacker_won" && cb.damage_formula) ? "border-primary bg-card" : "border-border"}`}
       data-combat-id={cb.id}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -331,7 +331,7 @@ function CombatCard({
       {cb.damage_total != null && (
         <p className="text-lg">
           Dano final:{" "}
-          <strong className="font-display text-3xl text-primary">{cb.damage_total}</strong>{" "}
+          <strong className="font-[family-name:var(--cx-mono)] tabular-nums text-3xl text-primary">{cb.damage_total}</strong>{" "}
           <span className="font-mono text-sm text-muted-foreground">({cb.damage_formula})</span>
         </p>
       )}

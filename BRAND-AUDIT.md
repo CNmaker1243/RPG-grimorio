@@ -113,3 +113,10 @@
 - Ficha: coluna de identificação (tipo, nome, Salvo/Não salvo, jogador) + abas internas "Visão geral", "Atributos", "Perícias", "Equipamentos", "Anotações" (setas/Home/End). Painéis ocultos com `hidden`, nunca desmontados: um único estado de edição.
 - Arquivos: `src/routes/_authenticated/campanha.$id.tsx`, `src/routes/_authenticated/campanha.$id.fichas.tsx`.
 - Pendente: demais telas da campanha (sala, itens, mestra) continuam com a identidade de fantasia anterior dentro das novas abas.
+
+## Terminal híbrido — etapa 2 (restante do site) — 10/12/2026
+- Global: fontes do site trocadas para Inter + IBM Plex Mono (Cormorant/Cinzel removidas de `__root.tsx`); `--font-display` = Inter; raio base 0,3rem; fundo sem brilho radial; `shadow-glow` neutralizado.
+- `app-panel`: superfície plana, sem moldura interna, título em mono maiúsculo com um filete; `section-group`: só filete, sem losango; ornamento ◆ removido; atalhos (`section-nav`) como teclas leves em mono com rolagem horizontal contida; novo utilitário `cx-label`.
+- Botões sem relevo interno, cantos mais retos. Totais de dados/dano em mono tabular. Cabeçalho global com borda simples e navegação em mono.
+- Página inicial alinhada à esquerda, recursos separados por filetes em vez de cartões; login com borda superior roxa; listagens de campanhas/fichas com marcação lateral no foco/passagem; itens como registros com borda lateral.
+- Paleta e logo inalteradas. Arquivos: `src/styles.css`, `src/routes/__root.tsx`, `src/components/ui/button.tsx`, `AppHeader.tsx`, `Combat.tsx`, `DiceResults.tsx`, `Items.tsx`, `TemplateEditor.tsx`, `src/routes/index.tsx`, `auth.tsx`, `_authenticated/painel.tsx`, `_authenticated/fichas.tsx`, `_authenticated/campanha.$id.index.tsx`.

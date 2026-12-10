@@ -65,7 +65,10 @@ function Painel() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-4xl font-bold">Minhas campanhas</h1>
+      <div className="border-b border-border pb-3">
+        <p className="cx-label">Registro de campanhas</p>
+        <h1 className="text-3xl font-bold sm:text-4xl">Minhas campanhas</h1>
+      </div>
       <div className="grid gap-4 md:grid-cols-2">
         <form onSubmit={create} className="space-y-3 border-b border-border pb-6">
           <h2 className="flex items-center gap-2 text-2xl font-semibold">
@@ -118,7 +121,7 @@ function Painel() {
                 key={campaign.id}
                 to="/campanha/$id"
                 params={{ id: campaign.id }}
-                className="rounded-lg border border-border bg-card p-5 transition hover:border-primary hover:shadow-glow"
+                className="rounded-[4px] border-l-2 border-transparent bg-card p-5 transition-colors hover:border-primary"
               >
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
                   <h3 className="min-w-0 break-words text-2xl font-semibold">{campaign.name}</h3>

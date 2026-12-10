@@ -145,7 +145,7 @@ function Model({
               value={name}
               maxLength={120}
               onChange={(e) => setName(e.target.value)}
-              className="font-display text-2xl"
+              className="text-xl font-semibold"
             />
             <Button
               variant="ghost"

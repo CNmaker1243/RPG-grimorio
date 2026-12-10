@@ -33,7 +33,7 @@ function Index() {
   return (
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-6xl items-center px-4 py-5">
-        <span className="flex items-center gap-2 font-display text-2xl font-bold text-primary">
+        <span className="flex items-center gap-2 text-2xl font-bold text-primary">
           <BrandLogo className="h-10" nameClassName="text-2xl" />
         </span>
         <div className="ml-auto">
@@ -44,24 +44,25 @@ function Index() {
           )}
         </div>
       </header>
-      <section className="mx-auto max-w-4xl px-4 pt-16 pb-20 text-center">
-        <h1 className="text-5xl font-bold leading-tight text-foreground sm:text-7xl">
+      <section className="mx-auto max-w-6xl px-4 pt-16 pb-16">
+        <p className="cx-label">Terminal de campanha</p>
+        <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-foreground sm:text-6xl">
           Sua mesa de RPG, <span className="text-primary">organizada</span>.
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
           Um grimório para qualquer sistema: a mestra define as regras, os jogadores cuidam das próprias fichas.
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button asChild size="lg" className="shadow-glow">
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button asChild size="lg">
             <Link to={signedIn ? "/painel" : "/auth"}>{signedIn ? "Abrir painel" : "Começar agora"}</Link>
           </Button>
         </div>
       </section>
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 pb-24 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mx-auto grid max-w-6xl gap-x-8 gap-y-6 px-4 pb-24 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((f) => (
-          <div key={f.t} className="rounded-lg border border-border bg-card p-5">
+          <div key={f.t} className="border-t border-border pt-4">
             <f.icon className="h-6 w-6 text-primary" />
-            <h3 className="mt-3 text-xl font-semibold">{f.t}</h3>
+            <h3 className="mt-3 text-lg font-semibold">{f.t}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{f.d}</p>
           </div>
         ))}

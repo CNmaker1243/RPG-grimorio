@@ -65,4 +65,4 @@ use the editor.
 - Use the existing success variant for saves and positive confirmations, not neutral creation/navigation or destructive actions; this keeps semantic color hierarchy consistent.
 - Use app-panel for independent areas and section-group/list dividers for related content, avoiding redundant nested cards; native details keeps secondary template editors mounted and discoverable while reducing page density.
 - Campaign routes use the hybrid-terminal direction (route-local CSS, IBM Plex Mono loaded in the campaign layout head); character sections are tabs whose panels stay mounted via `hidden` so one controlled draft survives tab switches.
-- Fantasy styling lives in styles.css utilities (app-panel frame, section-group lozenge rule, panel h2 ornament) and fonts in __root.tsx; components keep semantic tokens so the identity changes in one place.
+- Terminal styling lives in styles.css utilities (app-panel flat module with mono uppercase title, section-group hairline, section-nav, cx-label) and fonts (Inter + IBM Plex Mono) in __root.tsx; components keep semantic tokens so the identity changes in one place.

@@ -78,3 +78,7 @@ Os seis pontos do novo pedido (sala, painel da mestra, fichas, cartões/divisore
 ## Terminal híbrido — etapa 1 — verificado em 10/12/2026
 - Verificado como Mestra, campanha real "a volta dos q n foram" (2 fichas, 1 atributo e 1 perícia cada), em 390/768/1280px: sem overflow horizontal, sem erros de página; abas da campanha navegam para Personagens; nome editado sem salvar persistiu ao alternar Visão geral → Atributos → Perícias → Visão geral, com "Não salvo" exibido; alteração desfeita, nada salvo.
 - Não verificado: visão do Jogador, abas Equipamentos/Anotações com conteúdo preenchido, campos informativos de texto do modelo, mensagem de valores inválidos, leitor de tela e aparelhos físicos.
+
+## Terminal híbrido — etapa 2 — verificado em 10/12/2026
+- Como Mestra (sessão existente), em 390/768/1280px: início, painel de campanhas, fichas gerais, sala, personagens, equipamentos e painel da mestra da campanha "a volta dos q n foram"; login em 390px sem sessão. Sem overflow horizontal, sem erros de página, títulos em Inter, nenhuma das palavras inglesas verificadas (status, online, dashboard, inventory, settings, loading, save, cancel, delete, submit, login, logout) no texto visível.
+- Não verificado: papel Jogador, convite público, confirmação de e-mail, combate aguardando ação do jogador, inventário preenchido, leitor de tela e aparelhos físicos. Nenhuma ação foi executada nem dado alterado.

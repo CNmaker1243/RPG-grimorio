@@ -103,7 +103,7 @@ function AuthPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-glow sm:p-8">
+      <div className="w-full max-w-md rounded-[4px] border-t-2 border-primary bg-card p-6 sm:p-8">
         <Link
           to="/"
           className="flex items-center justify-center gap-3"

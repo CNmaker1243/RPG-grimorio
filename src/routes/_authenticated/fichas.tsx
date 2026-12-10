@@ -36,7 +36,10 @@ function MinhasFichas() {
   });
   return (
     <div className="space-y-4">
-      <h1 className="text-4xl font-bold">Minhas fichas</h1>
+      <div className="border-b border-border pb-3">
+        <p className="cx-label">Registro de personagens</p>
+        <h1 className="text-3xl font-bold sm:text-4xl">Minhas fichas</h1>
+      </div>
       {isLoading ? (
         <LoadingState label="Carregando suas fichas…" />
       ) : isError ? (
@@ -59,7 +62,7 @@ function MinhasFichas() {
               key={c.id}
               to="/campanha/$id/fichas"
               params={{ id: c.campaign_id }}
-              className="rounded-lg border border-border bg-card p-5 hover:border-primary"
+              className="rounded-[4px] border-l-2 border-transparent bg-card p-5 hover:border-primary"
             >
               <h3 className="break-words text-2xl font-semibold">{c.name}</h3>
               <p className="text-sm text-muted-foreground">{c.campaign?.name}</p>

@@ -64,7 +64,7 @@ export function ItemDetails({ item }: { item: Item }) {
   return (
     <div className="space-y-2 text-sm">
       <div className="flex flex-wrap items-baseline gap-2">
-        <strong className="break-words font-display text-2xl">{item.name}</strong>
+        <strong className="break-words text-xl font-semibold">{item.name}</strong>
         {item.category && (
           <span className="rounded border border-border px-2 text-xs text-muted-foreground">
             {item.category}
@@ -398,7 +398,7 @@ export function ItemsManager({ id }: { id: string }) {
   return (
     <div className="space-y-8">
       <details className="border-y border-border py-5">
-        <summary className="cursor-pointer font-display text-2xl text-primary">
+        <summary className="cursor-pointer text-lg font-semibold text-primary">
           Criar novo item
         </summary>
         <div className="pt-5">
@@ -420,7 +420,7 @@ export function ItemsManager({ id }: { id: string }) {
             {list.map((i) => {
               const links = items.data?.links.filter((l) => l.item_id === i.id) ?? [];
               return (
-                <li key={i.id} className="space-y-4 rounded-lg border border-border bg-card p-5">
+                <li key={i.id} className="space-y-4 rounded-[4px] border-l-2 border-secondary bg-card p-5">
                   {editing === i.id ? (
                     <ItemForm
                       campaignId={id}

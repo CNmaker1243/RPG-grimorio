@@ -380,7 +380,7 @@ function Sala() {
               <Button
                 type="submit"
                 disabled={busy || !!validation}
-                className="shrink-0 shadow-glow"
+                className="shrink-0"
               >
                 {busy ? (
                   <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />
@@ -412,7 +412,7 @@ function Sala() {
                 <div className="shrink-0 text-right">
                   <p className="text-xs uppercase text-muted-foreground">Total</p>
                   <p
-                    className="font-display text-5xl font-bold text-primary"
+                    className="font-[family-name:var(--cx-mono)] tabular-nums text-5xl font-bold text-primary"
                     data-testid="latest-total"
                   >
                     {latest.total}
@@ -492,7 +492,7 @@ function Sala() {
                       {r.roll_mode !== "success" && (
                         <div className="shrink-0 text-right">
                           <p className="text-xs text-muted-foreground">Total</p>
-                          <p className="font-display text-3xl font-bold text-primary">{r.total}</p>
+                          <p className="font-[family-name:var(--cx-mono)] tabular-nums text-3xl font-bold text-primary">{r.total}</p>
                         </div>
                       )}
                     </div>
