@@ -42,6 +42,7 @@ use the editor.
 - Use `src/lib/sheets.ts` for sheet parsing, `src/lib/skill-tests.ts` for request queries/selection, and `useSheetUpdates` for scoped live request/history refresh; separate all pending requests from bounded resolved history so actionable requests remain visible.
 
 ## Items and combat architecture
+- Setup checklist and combatSteps derive state only from stored data.
 - Items, sheet assignments and combats are validated by database triggers and security-definer RPCs (combat_attack, combat_set_defense, combat_defend, combat_reroll_attack, combat_damage, combat_cancel); the browser never decides outcomes.
 - Damage formulas are parsed by parse_damage_formula (SQL) mirrored in src/lib/combat.ts — a restricted dice-expression parser, never eval.
 - Combat rolls reuse roll_dice_combined and are tagged roll_mode='combat' with a combat_data snapshot in dice_rolls, so the public history stays the single source of truth.
@@ -65,10 +66,7 @@ use the editor.
 - Use the existing success variant for saves and positive confirmations, not neutral creation/navigation or destructive actions; this keeps semantic color hierarchy consistent.
 - Use app-panel for independent areas and section-group/list dividers for related content, avoiding redundant nested cards; native details keeps secondary template editors mounted and discoverable while reducing page density.
 - Campaign routes use the hybrid-terminal direction (route-local CSS, IBM Plex Mono loaded in the campaign layout head); character sections are tabs whose panels stay mounted via `hidden` so one controlled draft survives tab switches.
-- Terminal styling lives in styles.css utilities (app-panel flat module with mono uppercase title, section-group hairline, section-nav, cx-label) and fonts in __root.tsx: Chakra Petch (--font-display, titles and panel titles), IBM Plex Sans (--font-sans, body, nav, labels, buttons), IBM Plex Mono (--cx-mono/--font-mono, technical and numeric data only); components keep semantic tokens so the identity changes in one place.
-
-## Onboarding
-- Setup checklist (`src/lib/setup.ts`) and combat steps (`combatSteps` in `src/lib/combat.ts`) derive state only from stored data; never mark unverified steps done.
+- Terminal styling: styles.css utilities (app-panel, section-group, section-nav, cx-label); fonts in __root.tsx: Chakra Petch titles, IBM Plex Sans body/UI, IBM Plex Mono only technical/numeric data; semantic tokens only.
 
 ## Items
 - Item category/damage type are labels; deals_damage gates damage_formula. Consumables use the locked, idempotent use_consumable RPC (roll_mode item_use); last unit deletes the link. Helpers in `src/lib/items.ts`.
