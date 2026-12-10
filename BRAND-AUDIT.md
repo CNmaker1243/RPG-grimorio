@@ -104,3 +104,12 @@
 | Sala, painel da mestra, fichas (Mestra) | Verificadas | 390/768/1280px, sem overflow horizontal, sem erros de página, fonte Cormorant aplicada. Painéis capturados ainda carregando em parte (testes/combate). |
 | Cabeçalho no celular | Corrigido | Nome da logo era truncado com Cinzel; rótulos reduzidos no celular. |
 | Login, home, painel, itens, Meus itens, papel Jogador, combate ativo, inventário preenchido | Não inspecionadas nesta rodada | Recebem os mesmos estilos globais, mas sem conferência visual. Contraste das novas fontes, leitor de tela e aparelhos físicos não certificados. |
+
+## Terminal híbrido — etapa 1 — 10/12/2026
+- Direção: software de estação espacial retrofuturista; linguagem pela estrutura (abas, divisões tipográficas, metadados) e não por decoração. Removidos da ficha parafusos, ventilação, lâmpadas decorativas, moldura pesada, linhas de varredura e "tela falsa".
+- Paleta preservada exatamente (#171322, #24212E, #38245B, #8B5CF6, #42D392); roxo só em aba ativa/seleção, verde só em Salvo/Salvar e criação liberada.
+- Fontes: Inter para leitura e controles; IBM Plex Mono (carregada só nas rotas da campanha) para rótulos de terminal, metadados e valores. Sem Cinzel/Cormorant nas áreas tocadas; tipografia global e cabeçalho global inalterados.
+- Layout da campanha: abas superiores "Campanha", "Personagens", "Equipamentos", "Painel da mestra" (só mestra), com rolagem horizontal contida; nome da campanha e "Papel · Mestra/Jogador".
+- Ficha: coluna de identificação (tipo, nome, Salvo/Não salvo, jogador) + abas internas "Visão geral", "Atributos", "Perícias", "Equipamentos", "Anotações" (setas/Home/End). Painéis ocultos com `hidden`, nunca desmontados: um único estado de edição.
+- Arquivos: `src/routes/_authenticated/campanha.$id.tsx`, `src/routes/_authenticated/campanha.$id.fichas.tsx`.
+- Pendente: demais telas da campanha (sala, itens, mestra) continuam com a identidade de fantasia anterior dentro das novas abas.

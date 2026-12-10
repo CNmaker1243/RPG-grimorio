@@ -118,7 +118,7 @@ function Fichas() {
       <form onSubmit={create} className="cx-intake">
         <div className="cx-intake-label" aria-hidden>
           <span className="cx-lamp" data-on={canCreate ? "true" : "false"} />
-          <span className="cx-tag">Nova entrada</span>
+          <span className="cx-tag">Criar personagem</span>
         </div>
         <div className="cx-intake-body">
           <div className="min-w-0 flex-1 space-y-1">
@@ -190,7 +190,7 @@ function Fichas() {
             : "Crie uma ficha acima quando autorizado pela mestra."}
         </EmptyState>
       ) : (
-        <div className="min-w-0 space-y-10">
+        <div className="min-w-0 space-y-6">
           {chars.data.map((c) => (
             <CharacterCard
               key={c.id}
@@ -212,64 +212,56 @@ function Fichas() {
 const CX_CSS = `
 .cx-page{--cx-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-family:Inter,system-ui,sans-serif}
 .cx-page h2,.cx-page h3,.cx-page h4{font-family:Inter,system-ui,sans-serif;letter-spacing:-.01em}
-.cx-page h2::before{content:none!important}
-.cx-tag{font-family:var(--cx-mono);font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--muted-foreground)}
+.cx-page h2::before,.cx-page h3::before,.cx-page h4::before{content:none!important}
+.cx-tag{font-family:var(--cx-mono);font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--muted-foreground)}
 .cx-meta{font-family:var(--cx-mono);font-size:.75rem;color:var(--muted-foreground)}
-.cx-pagehead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem;padding-bottom:.75rem;border-bottom:3px solid var(--brand-secondary);position:relative}
-.cx-pagehead::after{content:"";position:absolute;left:0;bottom:-3px;width:5rem;height:3px;background:var(--brand-highlight)}
-.cx-title{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;line-height:1}
-.cx-count{text-align:right;border-left:1px solid var(--border);padding-left:1rem}
-.cx-count dd{font-family:var(--cx-mono);font-size:2rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
-.cx-intake{display:grid;grid-template-columns:1fr;background:var(--brand-surface);border:1px solid var(--border);border-left:6px solid var(--brand-secondary)}
-.cx-intake-label{display:flex;align-items:center;gap:.6rem;padding:.5rem 1rem;background:var(--brand-bg);border-bottom:1px solid var(--border)}
-.cx-intake-body{display:flex;flex-direction:column;gap:.9rem;padding:1rem}
+.cx-pagehead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.cx-title{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:700;line-height:1.1}
+.cx-count{text-align:right}
+.cx-count dd{font-family:var(--cx-mono);font-size:1.75rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.cx-intake{display:grid;grid-template-columns:1fr;background:var(--brand-surface);border-left:2px solid var(--brand-highlight)}
+.cx-intake-label{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem 0}
+.cx-intake-body{display:flex;flex-direction:column;gap:.9rem;padding:.75rem 1rem 1rem}
 @media (min-width:640px){.cx-intake-body{flex-direction:row;align-items:flex-end}}
-@media (min-width:1024px){.cx-intake{grid-template-columns:11rem 1fr}.cx-intake-label{flex-direction:column;align-items:flex-start;justify-content:space-between;border-bottom:0;border-right:1px solid var(--border);padding:1rem}}
-.cx-field{border-radius:2px!important;background:var(--brand-bg)!important;border-color:var(--border)!important}
-.cx-key{border-radius:2px!important;font-family:var(--cx-mono);text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;box-shadow:inset 0 -3px 0 color-mix(in oklab,var(--brand-bg) 45%,transparent)!important}
-.cx-lamp{width:.55rem;height:.55rem;border-radius:999px;background:var(--brand-secondary);box-shadow:inset 0 0 0 1px var(--border);flex-shrink:0}
-.cx-lamp[data-on=true]{background:var(--brand-action);box-shadow:0 0 6px color-mix(in oklab,var(--brand-action) 55%,transparent)}
-.cx-unit{position:relative;min-width:0;background:color-mix(in oklab,var(--brand-surface) 70%,var(--brand-bg));border:1px solid var(--border);padding:0 .5rem .5rem;scroll-margin-top:18rem}
-@media (min-width:640px){.cx-unit{padding:0 .9rem .9rem;scroll-margin-top:14rem}}
-.cx-screw{position:absolute;width:9px;height:9px;border-radius:999px;background:radial-gradient(circle at 35% 35%,var(--muted-foreground),var(--brand-secondary) 70%);opacity:.55}
-.cx-screw::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:var(--brand-bg);transform:rotate(-35deg)}
-.cx-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.75rem;padding:.55rem 1.25rem;min-height:2.5rem}
-.cx-vent{display:none;height:10px;background:repeating-linear-gradient(90deg,var(--brand-bg) 0 3px,transparent 3px 7px);opacity:.8}
-@media (min-width:640px){.cx-vent{display:block}}
-.cx-plate{font-family:var(--cx-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:.15rem .5rem;background:var(--brand-bg);border:1px solid var(--border);color:var(--foreground);white-space:nowrap}
-.cx-screen{position:relative;background:var(--brand-bg);border:1px solid var(--border);box-shadow:inset 0 0 0 3px color-mix(in oklab,var(--brand-surface) 80%,transparent),inset 0 18px 40px -20px color-mix(in oklab,var(--brand-secondary) 60%,transparent);display:grid;grid-template-columns:minmax(0,1fr)}
-@media (min-width:1024px){.cx-screen{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}}
-.cx-zone{min-width:0;padding:1.25rem}
-@media (min-width:640px){.cx-zone{padding:1.5rem}}
-.cx-zone+.cx-zone{border-top:1px solid var(--border)}
-@media (min-width:1024px){.cx-zone+.cx-zone{border-top:0;border-left:1px solid var(--border)}}
-.cx-id{background:color-mix(in oklab,var(--brand-secondary) 22%,var(--brand-bg))}
-.cx-name{font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;line-height:1.05;overflow-wrap:anywhere}
-.cx-h{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.6rem;margin-bottom:.9rem;font-family:var(--cx-mono)!important;font-size:.72rem!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.2em!important;color:var(--foreground)}
-.cx-h::after{content:"";height:1px;background:linear-gradient(90deg,var(--border),transparent)}
-.cx-h>span{color:var(--brand-highlight)}
-.cx-gauges{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));border-top:1px solid var(--border);border-left:1px solid var(--border)}
-.cx-gauge{min-width:0;padding:.75rem .85rem .8rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
-.cx-gauge input{height:3.25rem;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;font-family:var(--cx-mono);font-size:2.4rem!important;font-weight:600;font-variant-numeric:tabular-nums;color:var(--foreground);box-shadow:none!important}
+.cx-field{border-radius:3px!important;background:var(--brand-bg)!important}
+.cx-key{border-radius:3px!important;box-shadow:none!important}
+.cx-lamp{width:.5rem;height:.5rem;border-radius:999px;background:var(--brand-secondary);flex-shrink:0}
+.cx-lamp[data-on=true]{background:var(--brand-action)}
+.cx-unit{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);background:var(--brand-surface);border-radius:4px;scroll-margin-top:18rem}
+@media (min-width:640px){.cx-unit{scroll-margin-top:14rem}}
+@media (min-width:1024px){.cx-unit{grid-template-columns:17rem minmax(0,1fr)}}
+.cx-side{min-width:0;padding:1.25rem;background:color-mix(in oklab,var(--brand-surface) 55%,var(--brand-bg));display:flex;flex-direction:column;gap:1.25rem}
+.cx-name{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.cx-kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35rem .9rem;align-items:baseline}
+.cx-kv dd{font-family:var(--cx-mono);font-size:.8rem;overflow-wrap:anywhere}
+.cx-main{min-width:0;display:flex;flex-direction:column}
+.cx-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:thin}
+.cx-tab{flex-shrink:0;min-height:2.75rem;padding:0 1rem;font-family:var(--cx-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-foreground);border-bottom:2px solid transparent;margin-bottom:-1px}
+.cx-tab:hover{color:var(--foreground)}
+.cx-tab[aria-selected=true]{color:var(--foreground);border-bottom-color:var(--brand-highlight)}
+.cx-tab:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.cx-tab small{margin-left:.4rem;color:var(--muted-foreground);font-size:.7rem}
+.cx-panel{padding:1.25rem;min-width:0}
+@media (min-width:640px){.cx-panel{padding:1.5rem}}
+.cx-h{font-family:var(--cx-mono)!important;font-size:.75rem!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.12em!important;color:var(--muted-foreground);margin-bottom:1rem}
+.cx-gauges{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1.25rem 1.5rem}
+.cx-gauge{min-width:0;border-top:1px solid var(--border);padding-top:.6rem}
+.cx-gauge input{height:3rem;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;font-family:var(--cx-mono);font-size:2.25rem!important;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:none!important}
 .cx-gauge input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
-.cx-meter{position:relative;height:6px;background:repeating-linear-gradient(90deg,var(--brand-surface) 0 calc(10% - 1px),var(--brand-bg) calc(10% - 1px) 10%);border:1px solid var(--border)}
-.cx-meter>i{position:absolute;inset:0 auto 0 0;background:var(--brand-highlight)}
-.cx-scale{display:flex;justify-content:space-between;font-family:var(--cx-mono);font-size:.6rem;color:var(--muted-foreground);margin-top:.2rem}
-.cx-table{width:100%;border-top:1px solid var(--border)}
-.cx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;align-items:center;padding:.7rem 0;border-bottom:1px dashed var(--border)}
-@media (min-width:768px){.cx-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}}
+.cx-meter{height:3px;background:var(--brand-bg);border-radius:2px;overflow:hidden}
+.cx-meter>i{display:block;height:100%;background:var(--brand-highlight)}
+.cx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--border)}
+.cx-row:last-child{border-bottom:0}
+@media (min-width:768px){.cx-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto}}
 .cx-row-attr{display:none}
 @media (min-width:768px){.cx-row-attr{display:block}}
 .cx-level{display:flex;align-items:center;gap:.4rem;font-family:var(--cx-mono);font-size:.8rem;color:var(--muted-foreground)}
-.cx-level input{width:4.25rem;text-align:center;font-family:var(--cx-mono);font-size:1.1rem;font-weight:600;border-radius:2px!important;background:var(--brand-surface)!important}
-.cx-module{border:1px solid var(--border);background:color-mix(in oklab,var(--brand-surface) 45%,var(--brand-bg));padding:1rem}
-.cx-module .section-group{background:none!important;padding-top:0!important}
-.cx-module .section-group::before{display:none!important}
-.cx-module h4{font-family:var(--cx-mono)!important;font-size:.72rem!important;text-transform:uppercase;letter-spacing:.2em}
-.cx-module textarea{border-radius:2px;background:var(--brand-bg)}
-.cx-controls{display:flex;flex-direction:column-reverse;gap:.75rem;padding:.75rem .25rem 0}
-@media (min-width:640px){.cx-controls{flex-direction:row;align-items:center;justify-content:space-between}}
-@media (prefers-reduced-motion:no-preference){.cx-lamp{transition:background-color .3s}}
+.cx-level input{width:4.25rem;text-align:center;font-family:var(--cx-mono);font-size:1.05rem;font-weight:600;border-radius:3px!important;background:var(--brand-bg)!important}
+.cx-panel .section-group{background:none!important;padding:0!important;border:0!important}
+.cx-panel .section-group::before,.cx-panel .section-group::after{display:none!important}
+.cx-panel textarea{border-radius:3px;background:var(--brand-bg)}
+.cx-controls{display:flex;flex-direction:column-reverse;gap:.75rem;padding:1rem 1.25rem;border-top:1px solid var(--border);margin-top:auto}
+@media (min-width:640px){.cx-controls{flex-direction:row;align-items:center;justify-content:space-between;padding:1rem 1.5rem}}
 `;
 
 function CharacterCard({
@@ -293,6 +285,7 @@ function CharacterCard({
   const [templateId, setTemplateId] = useState(c.template_id ?? "");
   const [data, setData] = useState(readSheet(c.data));
   const [busy, setBusy] = useState(false);
+  const [section, setSection] = useState<"geral" | "atributos" | "pericias" | "equipamentos" | "anotacoes">("geral");
   useEffect(() => {
     setName(c.name);
     setNotes(c.notes);
@@ -361,35 +354,69 @@ function CharacterCard({
       },
     }));
   const pct = (v: unknown) => Math.min(100, Math.max(0, Number(v) || 0));
+  const sections = [
+    { key: "geral", label: "Visão geral" },
+    { key: "atributos", label: "Atributos", count: attrs.length },
+    { key: "pericias", label: "Perícias", count: mySkills.length },
+    { key: "equipamentos", label: "Equipamentos" },
+    { key: "anotacoes", label: "Anotações" },
+  ] as const;
+  const tabId = (k: string) => `${c.id}-aba-${k}`;
+  const panelId = (k: string) => `${c.id}-secao-${k}`;
+  function onTabKey(e: React.KeyboardEvent, i: number) {
+    const n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? sections.length - 1 : null;
+    if (n === null) return;
+    e.preventDefault();
+    const next = sections[(n + sections.length) % sections.length]!.key;
+    setSection(next);
+    document.getElementById(tabId(next))?.focus();
+  }
   return (
-    <article id={`ficha-${c.id}`} className="cx-unit">
-      <span aria-hidden className="cx-screw" style={{ left: 6, top: 6 }} />
-      <span aria-hidden className="cx-screw" style={{ right: 6, top: 6 }} />
-      <span aria-hidden className="cx-screw" style={{ left: 6, bottom: 6 }} />
-      <span aria-hidden className="cx-screw" style={{ right: 6, bottom: 6 }} />
-      <div className="cx-bar">
-        <span className="cx-plate max-w-[10rem] truncate sm:max-w-none">
-          {template?.name ?? "Ficha livre"}
-        </span>
-        <span aria-hidden className="cx-vent" />
-        <span className="flex items-center gap-2">
-          <span aria-hidden className="cx-lamp" data-on={dirty ? "false" : "true"} />
-          <span className={`cx-tag ${dirty ? "" : "!text-success"}`}>
-            {dirty ? "Não salvo" : "Salvo"}
-          </span>
-        </span>
+    <article id={`ficha-${c.id}`} className="cx-unit" aria-label={`Ficha de ${c.name}`}>
+      <div className="cx-side">
+        <header className="space-y-2">
+          <p className="cx-tag">{template?.name ?? "Ficha livre"}</p>
+          <h3 className="cx-name">{c.name}</h3>
+          <p className="flex items-center gap-2" aria-live="polite">
+            <span aria-hidden className="cx-lamp" data-on={dirty ? "false" : "true"} />
+            <span className={`cx-tag ${dirty ? "" : "!text-success"}`}>
+              {dirty ? "Não salvo" : "Salvo"}
+            </span>
+          </p>
+        </header>
+        <dl className="cx-kv">
+          {owner && (
+            <>
+              <dt className="cx-tag">Jogador</dt>
+              <dd>{owner}</dd>
+            </>
+          )}
+        </dl>
       </div>
-      <div className="cx-screen">
-        <div className="cx-zone cx-id space-y-6">
-          <header className="space-y-2">
-            {owner && <p className="cx-tag">Jogador: {owner}</p>}
-            <h3 className="cx-name">{c.name}</h3>
-          </header>
-          <div className="space-y-3">
-            <h4 className="cx-h">
-              <span>01</span>Identidade do personagem
-            </h4>
-            <div className="space-y-1">
+      <div className="cx-main">
+        <div role="tablist" aria-label={`Seções da ficha de ${c.name}`} className="cx-tabs">
+          {sections.map((s, i) => (
+            <button
+              key={s.key}
+              type="button"
+              role="tab"
+              id={tabId(s.key)}
+              aria-selected={section === s.key}
+              aria-controls={panelId(s.key)}
+              tabIndex={section === s.key ? 0 : -1}
+              className="cx-tab"
+              onClick={() => setSection(s.key)}
+              onKeyDown={(e) => onTabKey(e, i)}
+            >
+              {s.label}
+              {"count" in s && <small>{s.count}</small>}
+            </button>
+          ))}
+        </div>
+        <section role="tabpanel" id={panelId("geral")} aria-labelledby={tabId("geral")} hidden={section !== "geral"} className="cx-panel space-y-5">
+          <h4 className="cx-h">Identificação</h4>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="min-w-0 space-y-1">
               <Label className="cx-tag">Nome do personagem</Label>
               <Input
                 aria-label={`Nome de ${c.name}`}
@@ -399,34 +426,37 @@ function CharacterCard({
                 className="cx-field text-lg font-semibold"
               />
             </div>
-            {master ? (
-              <Select
-                value={templateId || "legacy"}
-                onValueChange={(v) => {
-                  setTemplateId(v === "legacy" ? "" : v);
-                  setData({ values: {}, skills: {} });
-                }}
-              >
-                <SelectTrigger aria-label={`Modelo de ${c.name}`} className="cx-field">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="legacy">Ficha livre</SelectItem>
-                  {templates.map((t) => (
-                    <SelectItem key={t.id} value={t.id}>
-                      {t.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            ) : (
-              <p className="cx-meta text-primary">{template?.name ?? "Ficha livre"}</p>
-            )}
+            <div className="min-w-0 space-y-1">
+              <p className="cx-tag">Tipo de ficha</p>
+              {master ? (
+                <Select
+                  value={templateId || "legacy"}
+                  onValueChange={(v) => {
+                    setTemplateId(v === "legacy" ? "" : v);
+                    setData({ values: {}, skills: {} });
+                  }}
+                >
+                  <SelectTrigger aria-label={`Modelo de ${c.name}`} className="cx-field">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="legacy">Ficha livre</SelectItem>
+                    {templates.map((t) => (
+                      <SelectItem key={t.id} value={t.id}>
+                        {t.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              ) : (
+                <p className="cx-meta py-2 text-primary">{template?.name ?? "Ficha livre"}</p>
+              )}
+            </div>
           </div>
           {infos.length > 0 && (
-            <div className="space-y-3">
+            <div className="grid gap-4 md:grid-cols-2">
               {infos.map((f) => (
-                <div key={f.id} className="min-w-0 space-y-1">
+                <div key={f.id} className={`min-w-0 space-y-1 ${f.kind === "textarea" ? "md:col-span-2" : ""}`}>
                   <Label htmlFor={`${c.id}-${f.id}`} className="cx-tag">
                     {f.name}
                   </Label>
@@ -456,128 +486,120 @@ function CharacterCard({
               ))}
             </div>
           )}
-        </div>
-        <div className="cx-zone space-y-8">
-          {attrs.length > 0 && (
-            <section>
-              <h4 className="cx-h">
-                <span>02</span>Atributos e informações
-              </h4>
-              <div className="cx-gauges">
-                {attrs.map((f) => (
-                  <div key={f.id} className="cx-gauge">
-                    <Label htmlFor={`${c.id}-${f.id}`} className="cx-tag block break-words">
-                      {f.name}
-                    </Label>
-                    <Input
-                      aria-invalid={numInvalid(data.values[f.id])}
-                      id={`${c.id}-${f.id}`}
-                      type="number"
-                      min={0}
-                      max={100}
-                      step={1}
-                      value={numValue(f)}
-                      onChange={onValue(f)}
-                    />
-                    <div aria-hidden className="cx-meter">
-                      <i style={{ width: `${pct(data.values[f.id])}%` }} />
-                    </div>
-                    <div aria-hidden className="cx-scale">
-                      <span>0</span>
-                      <span>100</span>
-                    </div>
+        </section>
+        <section role="tabpanel" id={panelId("atributos")} aria-labelledby={tabId("atributos")} hidden={section !== "atributos"} className="cx-panel">
+          <h4 className="cx-h">Atributos do modelo · escala 0 a 100</h4>
+          {attrs.length > 0 ? (
+            <div className="cx-gauges">
+              {attrs.map((f) => (
+                <div key={f.id} className="cx-gauge">
+                  <Label htmlFor={`${c.id}-${f.id}`} className="cx-tag block break-words">
+                    {f.name}
+                  </Label>
+                  <Input
+                    aria-invalid={numInvalid(data.values[f.id])}
+                    id={`${c.id}-${f.id}`}
+                    type="number"
+                    min={0}
+                    max={100}
+                    step={1}
+                    value={numValue(f)}
+                    onChange={onValue(f)}
+                  />
+                  <div aria-hidden className="cx-meter">
+                    <i style={{ width: `${pct(data.values[f.id])}%` }} />
                   </div>
-                ))}
-              </div>
-            </section>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">Este tipo de ficha não define atributos.</p>
           )}
-          {mySkills.length > 0 && (
-            <section>
-              <h4 className="cx-h">
-                <span>03</span>Perícias
-              </h4>
-              <div className="cx-table">
-                {mySkills.map((s) => (
-                  <div key={s.id} className="cx-row">
-                    <div className="min-w-0">
-                      <Label htmlFor={`${c.id}-${s.id}`} className="font-semibold">
-                        {s.name}
-                      </Label>
-                      <p className="cx-meta break-words md:hidden">
-                        {fields.find((f) => f.id === s.attribute_id)?.name} · máximo {s.max_level}
-                      </p>
-                      {s.description && (
-                        <p className="break-words text-sm text-muted-foreground">{s.description}</p>
-                      )}
-                    </div>
-                    <p className="cx-row-attr cx-meta min-w-0 break-words">
+        </section>
+        <section role="tabpanel" id={panelId("pericias")} aria-labelledby={tabId("pericias")} hidden={section !== "pericias"} className="cx-panel">
+          <h4 className="cx-h">Perícias do modelo</h4>
+          {mySkills.length > 0 ? (
+            <div>
+              {mySkills.map((s) => (
+                <div key={s.id} className="cx-row">
+                  <div className="min-w-0">
+                    <Label htmlFor={`${c.id}-${s.id}`} className="font-semibold">
+                      {s.name}
+                    </Label>
+                    <p className="cx-meta break-words md:hidden">
                       {fields.find((f) => f.id === s.attribute_id)?.name} · máximo {s.max_level}
                     </p>
-                    <div className="cx-level">
-                      <Input
-                        id={`${c.id}-${s.id}`}
-                        type="number"
-                        min={0}
-                        max={s.max_level}
-                        step={1}
-                        value={Number.isNaN(data.skills[s.id]) ? "" : (data.skills[s.id] ?? 0)}
-                        onChange={(e) =>
-                          setData((d) => ({
-                            ...d,
-                            skills: { ...d.skills, [s.id]: e.target.valueAsNumber },
-                          }))
-                        }
-                      />
-                      <span aria-hidden>/ {s.max_level}</span>
-                    </div>
+                    {s.description && (
+                      <p className="break-words text-sm text-muted-foreground">{s.description}</p>
+                    )}
                   </div>
-                ))}
-              </div>
-            </section>
+                  <p className="cx-row-attr cx-meta min-w-0 break-words">
+                    {fields.find((f) => f.id === s.attribute_id)?.name} · máximo {s.max_level}
+                  </p>
+                  <div className="cx-level">
+                    <Input
+                      id={`${c.id}-${s.id}`}
+                      type="number"
+                      min={0}
+                      max={s.max_level}
+                      step={1}
+                      value={Number.isNaN(data.skills[s.id]) ? "" : (data.skills[s.id] ?? 0)}
+                      onChange={(e) =>
+                        setData((d) => ({
+                          ...d,
+                          skills: { ...d.skills, [s.id]: e.target.valueAsNumber },
+                        }))
+                      }
+                    />
+                    <span aria-hidden>/ {s.max_level}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">Este tipo de ficha não tem perícias.</p>
           )}
-          <div className="grid min-w-0 gap-4 xl:grid-cols-2">
-            <div className="cx-module min-w-0">
-              <CharacterItems campaignId={c.campaign_id} characterId={c.id} />
-            </div>
-            <div className="cx-module min-w-0 space-y-3">
-              <Label className="cx-h !mb-0" htmlFor={`notes-${c.id}`}>
-                Anotações
-              </Label>
-              <Textarea
-                id={`notes-${c.id}`}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                rows={4}
-              />
-            </div>
+        </section>
+        <section role="tabpanel" id={panelId("equipamentos")} aria-labelledby={tabId("equipamentos")} hidden={section !== "equipamentos"} className="cx-panel">
+          <CharacterItems campaignId={c.campaign_id} characterId={c.id} />
+        </section>
+        <section role="tabpanel" id={panelId("anotacoes")} aria-labelledby={tabId("anotacoes")} hidden={section !== "anotacoes"} className="cx-panel space-y-3">
+          <Label className="cx-h !mb-0 block" htmlFor={`notes-${c.id}`}>
+            Anotações
+          </Label>
+          <Textarea
+            id={`notes-${c.id}`}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            rows={6}
+          />
+        </section>
+        {!valid && (
+          <p role="alert" className="px-5 pb-3 text-sm text-destructive sm:px-6">
+            Revise os valores: atributos de 0 a 100 e perícias até o nível máximo.
+          </p>
+        )}
+        <div className="cx-controls">
+          <div className="flex flex-col-reverse gap-1 sm:flex-row sm:items-center sm:gap-4">
+            <Button className="cx-key text-destructive" variant="ghost" size="sm" onClick={remove}>
+              <Trash2 className="h-4 w-4" />
+              Excluir
+            </Button>
+            <Button asChild variant="link" className="cx-meta px-0">
+              <Link to="/campanha/$id" params={{ id: c.campaign_id }}>
+                Dados, testes e combate da campanha
+              </Link>
+            </Button>
           </div>
-          {!valid && (
-            <p role="alert" className="text-sm text-destructive">
-              Revise os valores: atributos de 0 a 100 e perícias até o nível máximo.
-            </p>
-          )}
-        </div>
-      </div>
-      <div className="cx-controls">
-        <div className="flex flex-col-reverse gap-1 sm:flex-row sm:items-center sm:gap-4">
-          <Button className="cx-key text-destructive" variant="ghost" size="sm" onClick={remove}>
-            <Trash2 className="h-4 w-4" />
-            Excluir
-          </Button>
-          <Button asChild variant="link" className="cx-meta px-0">
-            <Link to="/campanha/$id" params={{ id: c.campaign_id }}>
-              Dados, testes e combate da campanha
-            </Link>
+          <Button
+            variant="success"
+            className="cx-key"
+            onClick={save}
+            disabled={busy || !dirty || !valid || !name.trim()}
+          >
+            {busy ? "Salvando…" : "Salvar ficha"}
           </Button>
         </div>
-        <Button
-          variant="success"
-          className="cx-key"
-          onClick={save}
-          disabled={busy || !dirty || !valid || !name.trim()}
-        >
-          {busy ? "Salvando…" : "Salvar ficha"}
-        </Button>
       </div>
     </article>
   );

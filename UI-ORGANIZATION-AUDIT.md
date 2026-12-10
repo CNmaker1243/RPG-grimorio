@@ -74,3 +74,7 @@ Nenhum arquivo de regras, teste, banco, migration, RLS, RPC, autenticação ou h
 
 ## Verificação de lacunas — 10/12/2026 14:40 UTC
 Os seis pontos do novo pedido (sala, painel da mestra, fichas, cartões/divisores, responsividade e identidade) foram comparados ao código atual e a este relatório. Todos já estão atendidos pelo commit `b4dcce8` (o commit real não se chama “Refinou organização da UI”). Nenhum arquivo de interface foi alterado. Nenhum cartão dentro de cartão foi encontrado no código (`app-panel` aninhado). Nesta rodada, a suíte de testes foi executada novamente; a inspeção visual não foi repetida porque nada mudou desde a verificação registrada acima. As limitações listadas acima continuam valendo.
+
+## Terminal híbrido — etapa 1 — verificado em 10/12/2026
+- Verificado como Mestra, campanha real "a volta dos q n foram" (2 fichas, 1 atributo e 1 perícia cada), em 390/768/1280px: sem overflow horizontal, sem erros de página; abas da campanha navegam para Personagens; nome editado sem salvar persistiu ao alternar Visão geral → Atributos → Perícias → Visão geral, com "Não salvo" exibido; alteração desfeita, nada salvo.
+- Não verificado: visão do Jogador, abas Equipamentos/Anotações com conteúdo preenchido, campos informativos de texto do modelo, mensagem de valores inválidos, leitor de tela e aparelhos físicos.
