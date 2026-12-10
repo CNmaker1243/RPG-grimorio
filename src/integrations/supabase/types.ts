@@ -24,6 +24,7 @@ export type Database = {
           role: Database["public"]["Enums"]["campaign_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           can_create_characters?: boolean
@@ -62,6 +63,7 @@ export type Database = {
           name: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -91,6 +93,7 @@ export type Database = {
           item_id: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           character_id: string
@@ -135,7 +138,7 @@ export type Database = {
         Row: {
           campaign_id: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           name: string
           notes: string
@@ -143,10 +146,11 @@ export type Database = {
           template_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name: string
           notes?: string
@@ -157,7 +161,7 @@ export type Database = {
         Update: {
           campaign_id?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name?: string
           notes?: string
@@ -212,6 +216,7 @@ export type Database = {
           tiebreak: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attack_highest?: number | null
           attack_results?: number[]
@@ -308,7 +313,7 @@ export type Database = {
           character_name: string
           combat_data: Json | null
           created_at: string
-          dice_groups: Json
+          dice_groups: NonNullable<Json>
           expression: string
           id: string
           label: string
@@ -320,13 +325,14 @@ export type Database = {
           total: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           character_id?: string | null
           character_name?: string
           combat_data?: Json | null
           created_at?: string
-          dice_groups?: Json
+          dice_groups?: NonNullable<Json>
           expression: string
           id?: string
           label?: string
@@ -344,7 +350,7 @@ export type Database = {
           character_name?: string
           combat_data?: Json | null
           created_at?: string
-          dice_groups?: Json
+          dice_groups?: NonNullable<Json>
           expression?: string
           id?: string
           label?: string
@@ -368,8 +374,8 @@ export type Database = {
       }
       items: {
         Row: {
-          attributes: Json
-          bonuses: Json
+          attributes: NonNullable<Json>
+          bonuses: NonNullable<Json>
           campaign_id: string
           category: string
           created_at: string
@@ -377,12 +383,13 @@ export type Database = {
           description: string
           id: string
           name: string
-          properties: Json
+          properties: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          attributes?: Json
-          bonuses?: Json
+          attributes?: NonNullable<Json>
+          bonuses?: NonNullable<Json>
           campaign_id: string
           category?: string
           created_at?: string
@@ -390,12 +397,12 @@ export type Database = {
           description?: string
           id?: string
           name: string
-          properties?: Json
+          properties?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
-          attributes?: Json
-          bonuses?: Json
+          attributes?: NonNullable<Json>
+          bonuses?: NonNullable<Json>
           campaign_id?: string
           category?: string
           created_at?: string
@@ -403,7 +410,7 @@ export type Database = {
           description?: string
           id?: string
           name?: string
-          properties?: Json
+          properties?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -423,6 +430,7 @@ export type Database = {
           member_id: string
           template_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           max_characters?: number
@@ -458,6 +466,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -479,6 +488,7 @@ export type Database = {
           name: string
           template_id: string
         }
+        ComputedFields: never
         Insert: {
           attribute_id: string
           description?: string
@@ -509,21 +519,22 @@ export type Database = {
         Row: {
           campaign_id: string
           created_at: string
-          fields: Json
+          fields: NonNullable<Json>
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           name: string
         }
         Update: {
           campaign_id?: string
           created_at?: string
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           name?: string
         }
@@ -545,6 +556,7 @@ export type Database = {
           name: string
           skill_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           difficulty?: number
@@ -585,7 +597,10 @@ export type Database = {
       character_attribute: {
         Args: {
           _attr: string
-          _character: Database["public"]["Tables"]["characters"]["Row"]
+          _character: Omit<
+            Database["public"]["Tables"]["characters"]["Row"],
+            Database["public"]["Tables"]["characters"]["ComputedFields"]
+          >
         }
         Returns: Record<string, unknown>
       }
@@ -786,7 +801,10 @@ export type Database = {
       }
       combat_roll_d20: {
         Args: {
-          _cb: Database["public"]["Tables"]["combats"]["Row"]
+          _cb: Omit<
+            Database["public"]["Tables"]["combats"]["Row"],
+            Database["public"]["Tables"]["combats"]["ComputedFields"]
+          >
           _character: string
           _count: number
           _label: string
@@ -798,7 +816,7 @@ export type Database = {
           character_name: string
           combat_data: Json | null
           created_at: string
-          dice_groups: Json
+          dice_groups: NonNullable<Json>
           expression: string
           id: string
           label: string
@@ -888,7 +906,7 @@ export type Database = {
           character_name: string
           combat_data: Json | null
           created_at: string
-          dice_groups: Json
+          dice_groups: NonNullable<Json>
           expression: string
           id: string
           label: string
@@ -922,7 +940,7 @@ export type Database = {
           character_name: string
           combat_data: Json | null
           created_at: string
-          dice_groups: Json
+          dice_groups: NonNullable<Json>
           expression: string
           id: string
           label: string
@@ -949,7 +967,7 @@ export type Database = {
           character_name: string
           combat_data: Json | null
           created_at: string
-          dice_groups: Json
+          dice_groups: NonNullable<Json>
           expression: string
           id: string
           label: string
