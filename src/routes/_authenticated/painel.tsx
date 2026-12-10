@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { LoadingState, ErrorState, EmptyState } from "@/components/Feedback";
 import { Crown, Plus, LogIn, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/_authenticated/painel")({
 });
 
 function Painel() {
-  const { data, isLoading } = useQuery(myCampaignsQuery());
+  const { data, isLoading, isError, refetch } = useQuery(myCampaignsQuery());
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -41,8 +42,11 @@ function Painel() {
       setName("");
       await qc.invalidateQueries({ queryKey: ["my-campaigns"] });
       await navigate({ to: "/campanha/$id", params: { id } });
-    } catch (error) { toast.error(errMsg(error)); }
-    finally { setBusy(false); }
+    } catch (error) {
+      toast.error(errMsg(error));
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function join(e: React.FormEvent) {
@@ -50,7 +54,10 @@ function Painel() {
     setBusy(true);
     const { data: id, error } = await supabase.rpc("join_campaign", { _code: code });
     setBusy(false);
-    if (error) { toast.error(errMsg(error)); return; }
+    if (error) {
+      toast.error(errMsg(error));
+      return;
+    }
     setCode("");
     qc.invalidateQueries({ queryKey: ["my-campaigns"] });
     navigate({ to: "/campanha/$id", params: { id: id as string } });
@@ -58,28 +65,52 @@ function Painel() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-4xl font-bold">Painel</h1>
+      <h1 className="text-4xl font-bold">Minhas campanhas</h1>
       <div className="grid gap-4 md:grid-cols-2">
-        <form onSubmit={create} className="space-y-3 rounded-lg border border-border bg-card p-5">
-          <h2 className="flex items-center gap-2 text-2xl font-semibold"><Plus className="h-5 w-5 text-primary" /> Nova campanha</h2>
+        <form onSubmit={create} className="space-y-3 border-b border-border pb-6">
+          <h2 className="flex items-center gap-2 text-2xl font-semibold">
+            <Plus className="h-5 w-5 text-primary" /> Nova campanha
+          </h2>
           <Label htmlFor="cname">Nome da campanha</Label>
-          <Input id="cname" required maxLength={120} value={name} onChange={(e) => setName(e.target.value)} />
-          <Button type="submit" disabled={busy || !name.trim()}>Criar como mestra</Button>
+          <Input
+            id="cname"
+            required
+            maxLength={120}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <Button type="submit" disabled={busy || !name.trim()}>
+            {busy ? "Aguarde…" : "Criar como mestra"}
+          </Button>
         </form>
-        <form onSubmit={join} className="space-y-3 rounded-lg border border-border bg-card p-5">
-          <h2 className="flex items-center gap-2 text-2xl font-semibold"><LogIn className="h-5 w-5 text-primary" /> Entrar com convite</h2>
+        <form onSubmit={join} className="space-y-3 border-b border-border pb-6">
+          <h2 className="flex items-center gap-2 text-2xl font-semibold">
+            <LogIn className="h-5 w-5 text-primary" /> Entrar com convite
+          </h2>
           <Label htmlFor="code">Código de convite</Label>
-          <Input id="code" required value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} className="font-mono tracking-widest" />
-          <Button type="submit" variant="secondary" disabled={busy || !code.trim()}>Entrar como jogador</Button>
+          <Input
+            id="code"
+            required
+            value={code}
+            onChange={(e) => setCode(e.target.value.toUpperCase())}
+            className="font-mono tracking-normal"
+          />
+          <Button type="submit" variant="secondary" disabled={busy || !code.trim()}>
+            {busy ? "Aguarde…" : "Entrar como jogador"}
+          </Button>
         </form>
       </div>
 
       <section>
-        <h2 className="mb-3 text-3xl font-semibold">Minhas campanhas</h2>
+        <h2 className="mb-3 text-3xl font-semibold">Suas mesas</h2>
         {isLoading ? (
-          <p className="text-muted-foreground">Carregando...</p>
+          <LoadingState label="Carregando suas campanhas…" />
+        ) : isError ? (
+          <ErrorState message="Não foi possível carregar suas campanhas." retry={refetch} />
         ) : !data?.length ? (
-          <p className="text-muted-foreground">Você ainda não participa de nenhuma campanha.</p>
+          <EmptyState title="Você ainda não participa de nenhuma campanha.">
+            Crie uma mesa ou entre com um convite acima.
+          </EmptyState>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {data.map(({ role, campaign }) => (
@@ -89,10 +120,14 @@ function Painel() {
                 params={{ id: campaign.id }}
                 className="rounded-lg border border-border bg-card p-5 transition hover:border-primary hover:shadow-glow"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-2xl font-semibold">{campaign.name}</h3>
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
+                  <h3 className="min-w-0 break-words text-2xl font-semibold">{campaign.name}</h3>
                   <Badge variant={role === "mestra" ? "default" : "secondary"} className="shrink-0">
-                    {role === "mestra" ? <Crown className="mr-1 h-3 w-3" /> : <User className="mr-1 h-3 w-3" />}
+                    {role === "mestra" ? (
+                      <Crown className="mr-1 h-3 w-3" />
+                    ) : (
+                      <User className="mr-1 h-3 w-3" />
+                    )}
                     {role === "mestra" ? "Mestra" : "Jogador"}
                   </Badge>
                 </div>

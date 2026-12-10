@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { LoadingState, ErrorState, EmptyState } from "@/components/Feedback";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -18,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/fichas")({
 });
 
 function MinhasFichas() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["my-characters"],
     queryFn: async () => {
       const uid = await currentUserId();
@@ -36,9 +38,20 @@ function MinhasFichas() {
     <div className="space-y-4">
       <h1 className="text-4xl font-bold">Minhas fichas</h1>
       {isLoading ? (
-        <p className="text-muted-foreground">Carregando...</p>
+        <LoadingState label="Carregando suas fichas…" />
+      ) : isError ? (
+        <ErrorState message="Não foi possível carregar suas fichas." retry={refetch} />
       ) : !data?.length ? (
-        <p className="text-muted-foreground">Nenhuma ficha ainda. Crie uma dentro de uma campanha.</p>
+        <EmptyState
+          title="Você ainda não possui fichas."
+          action={
+            <Button asChild variant="secondary">
+              <Link to="/painel">Ver minhas campanhas</Link>
+            </Button>
+          }
+        >
+          Crie seu personagem dentro de uma campanha.
+        </EmptyState>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((c) => (
@@ -48,7 +61,7 @@ function MinhasFichas() {
               params={{ id: c.campaign_id }}
               className="rounded-lg border border-border bg-card p-5 hover:border-primary"
             >
-              <h3 className="text-2xl font-semibold">{c.name}</h3>
+              <h3 className="break-words text-2xl font-semibold">{c.name}</h3>
               <p className="text-sm text-muted-foreground">{c.campaign?.name}</p>
             </Link>
           ))}

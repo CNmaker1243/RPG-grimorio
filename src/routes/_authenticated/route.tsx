@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_authenticated")({
   component: () => (
     <div className="min-h-screen">
       <AppHeader />
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main id="conteudo" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-6">
         <Outlet />
       </main>
     </div>

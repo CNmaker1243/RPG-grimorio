@@ -14,23 +14,42 @@ export function AppHeader() {
     navigate({ to: "/auth", replace: true });
   }
   return (
-    <header className="border-b border-border bg-card/60 backdrop-blur sticky top-0 z-20">
-      <div className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] max-w-6xl items-center gap-2 px-4 py-3">
-        <Link to="/painel" className="flex min-w-0 items-center gap-2 font-display text-2xl font-bold text-primary">
-          <Dices className="h-6 w-6 shrink-0" /> <span className="truncate">Grimório</span>
-        </Link>
-        <nav aria-label="Navegação principal" className="flex items-center gap-1 text-sm">
-          <Link to="/painel" className="rounded-md px-2 py-3 sm:px-3 hover:bg-secondary" activeProps={{ className: "text-primary" }}>
-            Campanhas
+    <>
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:p-3 focus:text-primary-foreground"
+      >
+        Pular para o conteúdo
+      </a>
+      <header className="border-b border-border bg-card/60 backdrop-blur sticky top-0 z-20">
+        <div className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] max-w-6xl items-center gap-2 px-4 py-3">
+          <Link
+            to="/painel"
+            className="flex min-w-0 items-center gap-2 font-display text-2xl font-bold text-primary"
+          >
+            <Dices className="h-6 w-6 shrink-0" /> <span className="truncate">Grimório</span>
           </Link>
-          <Link to="/fichas" className="rounded-md px-2 py-3 sm:px-3 hover:bg-secondary" activeProps={{ className: "text-primary" }}>
-            Fichas
-          </Link>
-          <Button variant="ghost" size="sm" onClick={signOut} aria-label="Sair" title="Sair">
-            <LogOut className="h-4 w-4" /> <span className="hidden sm:inline">Sair</span>
-          </Button>
-        </nav>
-      </div>
-    </header>
+          <nav aria-label="Navegação principal" className="flex items-center gap-1 text-sm">
+            <Link
+              to="/painel"
+              className="rounded-md px-2 py-3 sm:px-3 hover:bg-secondary"
+              activeProps={{ className: "text-primary" }}
+            >
+              Campanhas
+            </Link>
+            <Link
+              to="/fichas"
+              className="rounded-md px-2 py-3 sm:px-3 hover:bg-secondary"
+              activeProps={{ className: "text-primary" }}
+            >
+              Fichas
+            </Link>
+            <Button variant="ghost" size="sm" onClick={signOut} aria-label="Sair" title="Sair">
+              <LogOut className="h-4 w-4" /> <span className="hidden sm:inline">Sair</span>
+            </Button>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }
