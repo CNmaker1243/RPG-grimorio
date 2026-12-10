@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedFichasRouteImport } from './routes/_authenticated/fichas'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
+import { Route as AuthenticatedTesteTipografiaRouteImport } from './routes/_authenticated/teste-tipografia'
 import { Route as ConviteCodeRouteImport } from './routes/convite.$code'
 import { Route as AuthenticatedCampanhaIdRouteImport } from './routes/_authenticated/campanha.$id'
 import { Route as AuthenticatedCampanhaIdIndexRouteImport } from './routes/_authenticated/campanha.$id.index'
@@ -45,6 +46,12 @@ const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
   path: '/painel',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTesteTipografiaRoute =
+  AuthenticatedTesteTipografiaRouteImport.update({
+    id: '/teste-tipografia',
+    path: '/teste-tipografia',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ConviteCodeRoute = ConviteCodeRouteImport.update({
   id: '/convite/$code',
   path: '/convite/$code',
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/fichas': typeof AuthenticatedFichasRoute
   '/painel': typeof AuthenticatedPainelRoute
+  '/teste-tipografia': typeof AuthenticatedTesteTipografiaRoute
   '/convite/$code': typeof ConviteCodeRoute
   '/campanha/$id': typeof AuthenticatedCampanhaIdRouteWithChildren
   '/campanha/$id/fichas': typeof AuthenticatedCampanhaIdFichasRoute
@@ -97,6 +105,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/fichas': typeof AuthenticatedFichasRoute
   '/painel': typeof AuthenticatedPainelRoute
+  '/teste-tipografia': typeof AuthenticatedTesteTipografiaRoute
   '/convite/$code': typeof ConviteCodeRoute
   '/campanha/$id/fichas': typeof AuthenticatedCampanhaIdFichasRoute
   '/campanha/$id/itens': typeof AuthenticatedCampanhaIdItensRoute
@@ -110,6 +119,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/fichas': typeof AuthenticatedFichasRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
+  '/_authenticated/teste-tipografia': typeof AuthenticatedTesteTipografiaRoute
   '/convite/$code': typeof ConviteCodeRoute
   '/_authenticated/campanha/$id': typeof AuthenticatedCampanhaIdRouteWithChildren
   '/_authenticated/campanha/$id/fichas': typeof AuthenticatedCampanhaIdFichasRoute
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/fichas'
     | '/painel'
+    | '/teste-tipografia'
     | '/convite/$code'
     | '/campanha/$id'
     | '/campanha/$id/fichas'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/fichas'
     | '/painel'
+    | '/teste-tipografia'
     | '/convite/$code'
     | '/campanha/$id/fichas'
     | '/campanha/$id/itens'
@@ -148,6 +160,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/fichas'
     | '/_authenticated/painel'
+    | '/_authenticated/teste-tipografia'
     | '/convite/$code'
     | '/_authenticated/campanha/$id'
     | '/_authenticated/campanha/$id/fichas'
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       path: '/painel'
       fullPath: '/painel'
       preLoaderRoute: typeof AuthenticatedPainelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/teste-tipografia': {
+      id: '/_authenticated/teste-tipografia'
+      path: '/teste-tipografia'
+      fullPath: '/teste-tipografia'
+      preLoaderRoute: typeof AuthenticatedTesteTipografiaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/convite/$code': {
@@ -268,12 +288,14 @@ const AuthenticatedCampanhaIdRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedFichasRoute: typeof AuthenticatedFichasRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+  AuthenticatedTesteTipografiaRoute: typeof AuthenticatedTesteTipografiaRoute
   AuthenticatedCampanhaIdRoute: typeof AuthenticatedCampanhaIdRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFichasRoute: AuthenticatedFichasRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
+  AuthenticatedTesteTipografiaRoute: AuthenticatedTesteTipografiaRoute,
   AuthenticatedCampanhaIdRoute: AuthenticatedCampanhaIdRouteWithChildren,
 }
 
