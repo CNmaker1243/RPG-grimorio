@@ -27,14 +27,17 @@ export function TemplatePermissions({ id, memberId }: { id: string; memberId: st
       {data?.templates.map((t) => {
         const limit = data.limits.find((l) => l.member_id === memberId && l.template_id === t.id);
         return (
-          <div key={t.id} className="flex flex-wrap items-center gap-3 text-sm">
+          <div
+            key={t.id}
+            className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 text-sm sm:flex sm:flex-wrap"
+          >
             <Switch
               aria-label={`Permitir ${t.name}`}
               checked={(limit?.max_characters ?? 0) > 0}
               onCheckedChange={(v) => update(t.id, v ? 1 : 0)}
             />
             <span className="min-w-0 flex-1 break-words">{t.name}</span>
-            <label className="flex items-center gap-2">
+            <label className="col-span-2 flex items-center justify-between gap-2 sm:justify-start">
               Máximo deste tipo
               <Input
                 aria-label={`Máximo de ${t.name}`}

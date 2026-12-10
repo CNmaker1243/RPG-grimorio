@@ -119,16 +119,15 @@ export function CombatPanel({ id }: { id: string }) {
       />
     );
   return (
-    <section
-      id="combate"
-      className="scroll-mt-28 space-y-5 border-y border-border py-6"
-      aria-label="Combate"
-    >
-      <h2 className="flex items-center gap-2 text-3xl">
+    <section id="combate" className="app-panel space-y-5" aria-label="Combate">
+      <h2 className="flex items-center gap-2 text-2xl font-semibold">
         <Swords className="h-6 w-6 text-primary" />
         Combate
       </h2>
-      <form onSubmit={attack} className="space-y-4">
+      <p className="text-sm text-muted-foreground">
+        Prepare o ataque e acompanhe a próxima etapa de cada disputa.
+      </p>
+      <form onSubmit={attack} className="section-group">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1">
             <Label>Atacante</Label>
@@ -223,7 +222,7 @@ export function CombatPanel({ id }: { id: string }) {
       </form>
       {!combats.data?.length && <EmptyState title="Nenhum combate registrado." />}
       {!!combats.data?.length && (
-        <ul className="space-y-3">
+        <ul className="section-group space-y-4">
           {combats.data.map((cb) => (
             <CombatCard
               key={cb.id}

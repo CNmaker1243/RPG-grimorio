@@ -103,13 +103,9 @@ export function SuccessTestRoller({ id }: { id: string }) {
       />
     );
   return (
-    <section
-      id="testes"
-      aria-label="Testes de sucesso"
-      className="min-w-0 scroll-mt-28 space-y-6 border-y border-border py-6"
-    >
+    <section id="testes" aria-label="Testes de sucesso" className="app-panel space-y-6">
       <div className="space-y-2">
-        <h2 className="flex items-center gap-2 text-3xl">
+        <h2 className="flex items-center gap-2 text-2xl font-semibold">
           <Dices className="size-6 shrink-0 text-primary" />
           Testes de sucesso
         </h2>
@@ -126,7 +122,7 @@ export function SuccessTestRoller({ id }: { id: string }) {
       ) : (
         <form
           onSubmit={request}
-          className="space-y-4"
+          className="section-group"
           aria-label={isGM ? "Teste direto da mestra" : "Solicitar teste"}
         >
           <fieldset disabled={busy} className="grid min-w-0 gap-3 sm:grid-cols-2">
@@ -281,8 +277,13 @@ export function SuccessTestRoller({ id }: { id: string }) {
         <ErrorState message="Não foi possível carregar as solicitações." retry={requests.refetch} />
       ) : (
         <>
-          <div className="space-y-3" aria-live="polite">
-            <h3 className="text-2xl">
+          <section
+            id="solicitacoes"
+            aria-label="Solicitações pendentes"
+            className="section-group scroll-mt-72 sm:scroll-mt-56"
+            aria-live="polite"
+          >
+            <h3 className="text-xl font-semibold">
               {isGM ? "Solicitações pendentes" : "Suas solicitações pendentes"} · {pending.length}
             </h3>
             {!pending.length ? (
@@ -292,9 +293,9 @@ export function SuccessTestRoller({ id }: { id: string }) {
                 <PendingRequest key={r.id} request={r} isGM={isGM} refresh={refresh} />
               ))
             )}
-          </div>
-          <div className="space-y-4" aria-live="polite">
-            <h3 className="text-2xl">Testes resolvidos</h3>
+          </section>
+          <div className="section-group" aria-live="polite">
+            <h3 className="text-xl font-semibold">Testes resolvidos</h3>
             {!requests.data?.resolved.length ? (
               <EmptyState title="Nenhum teste livre resolvido ainda.">
                 Os resultados serão públicos e também aparecerão no histórico da campanha.
@@ -304,7 +305,7 @@ export function SuccessTestRoller({ id }: { id: string }) {
                 <article
                   key={r.id}
                   aria-label={`Teste resolvido ${r.character_name} · ${r.skill_name}`}
-                  className="min-w-0 space-y-3 rounded-lg border border-border bg-card p-4"
+                  className="min-w-0 space-y-3 border-b border-border py-4 last:border-b-0"
                 >
                   <RequestIdentity request={r} />
                   <Badge variant="secondary" className="text-success">
@@ -387,7 +388,7 @@ function PendingRequest({
   return (
     <article
       aria-label={`Solicitação ${r.character_name} · ${r.skill_name}`}
-      className="min-w-0 space-y-3 rounded-lg border border-border bg-card p-4"
+      className="min-w-0 space-y-3 border-b border-border py-4 last:border-b-0"
     >
       <RequestIdentity request={r} />
       <Badge variant="secondary">{busy ? "Em processamento" : "Aguardando a mestra"}</Badge>

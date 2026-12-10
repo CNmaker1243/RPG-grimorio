@@ -40,9 +40,12 @@ export function TemplateEditor({ id }: { id: string }) {
     void qc.invalidateQueries({ queryKey: ["sheets", id] });
   }
   return (
-    <section id="modelos" className="scroll-mt-28 space-y-6">
+    <section id="modelos" className="scroll-mt-48 space-y-5">
       <h2 className="text-3xl font-semibold">Modelos de ficha</h2>
-      <form onSubmit={create} className="flex flex-wrap items-end gap-3">
+      <p className="text-sm text-muted-foreground">
+        Crie um tipo de ficha ou abra um modelo para editar seus campos e perícias.
+      </p>
+      <form onSubmit={create} className="app-panel flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1 space-y-2">
           <Label htmlFor="template-name">Novo tipo de ficha</Label>
           <Input
@@ -125,129 +128,135 @@ function Model({
     await refresh();
   }
   return (
-    <article className="space-y-6 border-y border-border py-6">
-      <header className="space-y-3">
-        <h3 className="break-words text-3xl">{t.name}</h3>
-        <p className="text-sm text-muted-foreground">
-          {fields.filter((f) => f.kind === "attribute").length} atributos ·{" "}
-          {fields.filter((f) => f.kind !== "attribute").length} outros campos · {skills.length}{" "}
-          perícias
-        </p>
-      </header>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-        <Input
-          aria-label={`Nome do modelo ${t.name}`}
-          value={name}
-          maxLength={120}
-          onChange={(e) => setName(e.target.value)}
-          className="font-display text-2xl"
-        />
-        <Button
-          variant="ghost"
-          className="text-destructive"
-          size="icon"
-          aria-label={`Excluir modelo ${t.name}`}
-          title="Excluir modelo"
-          onClick={remove}
-        >
-          <Trash2 className="h-4 w-4" />
-        </Button>
-      </div>
-      <div className="space-y-3">
-        <h3 className="text-xl">Campos e atributos</h3>
-        {fields.map((f, i) => (
-          <div
-            key={f.id}
-            className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,1fr)_12rem_auto]"
-          >
+    <article className="app-panel">
+      <details>
+        <summary className="editor-summary">
+          <span className="break-words font-semibold">{t.name}</span>
+          <span className="mt-1 block font-sans text-sm text-muted-foreground">
+            {fields.filter((f) => f.kind === "attribute").length} atributos ·{" "}
+            {fields.filter((f) => f.kind !== "attribute").length} outros campos · {skills.length}{" "}
+            perícias · Abrir editor
+          </span>
+        </summary>
+        <div className="mt-5 space-y-6">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
             <Input
-              className="col-span-2 sm:col-span-1"
-              placeholder="Nome do campo"
-              aria-label={`Nome do campo ${i + 1}`}
-              value={f.name}
+              aria-label={`Nome do modelo ${t.name}`}
+              value={name}
               maxLength={120}
-              onChange={(e) =>
-                setFields((v) => v.map((x) => (x.id === f.id ? { ...x, name: e.target.value } : x)))
-              }
+              onChange={(e) => setName(e.target.value)}
+              className="font-display text-2xl"
             />
-            <Select
-              value={f.kind}
-              onValueChange={(v) =>
-                setFields((fs) =>
-                  fs.map((x) => (x.id === f.id ? { ...x, kind: v as SheetField["kind"] } : x)),
-                )
-              }
-            >
-              <SelectTrigger aria-label={`Tipo do campo ${i + 1}`} className="sm:w-48">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="attribute">Atributo</SelectItem>
-                <SelectItem value="number">Número</SelectItem>
-                <SelectItem value="text">Texto curto</SelectItem>
-                <SelectItem value="textarea">Texto longo</SelectItem>
-              </SelectContent>
-            </Select>
             <Button
               variant="ghost"
               className="text-destructive"
               size="icon"
-              aria-label={`Remover campo ${f.name || i + 1}`}
-              title="Remover campo"
-              onClick={async () => {
-                if (
-                  !f.name.trim() ||
-                  (await confirm({
-                    title: `Remover o campo "${f.name}"?`,
-                    description:
-                      "A remoção será aplicada ao salvar o modelo. O campo deixará de aparecer nas fichas que usam este modelo.",
-                    action: "Remover campo",
-                  }))
-                )
-                  setFields((v) => v.filter((x) => x.id !== f.id));
-              }}
+              aria-label={`Excluir modelo ${t.name}`}
+              title="Excluir modelo"
+              onClick={remove}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
           </div>
-        ))}
-        <div className="flex flex-wrap gap-3">
-          <Button
-            variant="secondary"
-            onClick={() =>
-              setFields((v) => [...v, { id: crypto.randomUUID(), name: "", kind: "attribute" }])
-            }
-          >
-            <Plus className="h-4 w-4" />
-            Adicionar campo
-          </Button>
-          <Button
-            variant="success"
-            onClick={save}
-            disabled={busy || !name.trim() || fields.some((f) => !f.name.trim())}
-          >
-            Salvar modelo
-          </Button>
+          <div className="space-y-3">
+            <h4 className="text-xl font-semibold">Campos e atributos</h4>
+            {fields.map((f, i) => (
+              <div
+                key={f.id}
+                className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,1fr)_12rem_auto]"
+              >
+                <Input
+                  className="col-span-2 sm:col-span-1"
+                  placeholder="Nome do campo"
+                  aria-label={`Nome do campo ${i + 1}`}
+                  value={f.name}
+                  maxLength={120}
+                  onChange={(e) =>
+                    setFields((v) =>
+                      v.map((x) => (x.id === f.id ? { ...x, name: e.target.value } : x)),
+                    )
+                  }
+                />
+                <Select
+                  value={f.kind}
+                  onValueChange={(v) =>
+                    setFields((fs) =>
+                      fs.map((x) => (x.id === f.id ? { ...x, kind: v as SheetField["kind"] } : x)),
+                    )
+                  }
+                >
+                  <SelectTrigger aria-label={`Tipo do campo ${i + 1}`} className="sm:w-48">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="attribute">Atributo</SelectItem>
+                    <SelectItem value="number">Número</SelectItem>
+                    <SelectItem value="text">Texto curto</SelectItem>
+                    <SelectItem value="textarea">Texto longo</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Button
+                  variant="ghost"
+                  className="text-destructive"
+                  size="icon"
+                  aria-label={`Remover campo ${f.name || i + 1}`}
+                  title="Remover campo"
+                  onClick={async () => {
+                    if (
+                      !f.name.trim() ||
+                      (await confirm({
+                        title: `Remover o campo "${f.name}"?`,
+                        description:
+                          "A remoção será aplicada ao salvar o modelo. O campo deixará de aparecer nas fichas que usam este modelo.",
+                        action: "Remover campo",
+                      }))
+                    )
+                      setFields((v) => v.filter((x) => x.id !== f.id));
+                  }}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            ))}
+            <div className="flex flex-wrap gap-3">
+              <Button
+                variant="secondary"
+                onClick={() =>
+                  setFields((v) => [...v, { id: crypto.randomUUID(), name: "", kind: "attribute" }])
+                }
+              >
+                <Plus className="h-4 w-4" />
+                Adicionar campo
+              </Button>
+              <Button
+                variant="success"
+                onClick={save}
+                disabled={busy || !name.trim() || fields.some((f) => !f.name.trim())}
+              >
+                Salvar modelo
+              </Button>
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-border pt-4">
+            <h4 className="text-xl font-semibold">Perícias</h4>
+            {!readFields(t.fields).some((f) => f.kind === "attribute") && (
+              <p className="text-sm text-muted-foreground">
+                Adicione um atributo e salve o modelo para associar perícias.
+              </p>
+            )}
+            {skills.map((s) => (
+              <details
+                key={`${s.id}-${s.max_level}-${s.name}-${s.attribute_id}`}
+                className="border-b border-border pb-3"
+              >
+                <summary className="editor-summary text-base">{s.name} · Editar perícia</summary>
+                <SkillForm template={t} fields={readFields(t.fields)} skill={s} refresh={refresh} />
+              </details>
+            ))}
+            <SkillForm template={t} fields={readFields(t.fields)} refresh={refresh} />
+          </div>
         </div>
-      </div>
-      <div className="space-y-4 border-t border-border pt-4">
-        <h3 className="text-2xl">Perícias</h3>
-        {!readFields(t.fields).some((f) => f.kind === "attribute") && (
-          <p className="text-sm text-muted-foreground">
-            Adicione um atributo e salve o modelo para associar perícias.
-          </p>
-        )}
-        {skills.map((s) => (
-          <SkillForm
-            key={`${s.id}-${s.max_level}-${s.name}-${s.attribute_id}`}
-            template={t}
-            fields={readFields(t.fields)}
-            skill={s}
-            refresh={refresh}
-          />
-        ))}
-        <SkillForm template={t} fields={readFields(t.fields)} refresh={refresh} />
-      </div>
+      </details>
     </article>
   );
 }
@@ -365,7 +374,10 @@ function SkillForm({
         />
       </div>
       <div className="flex gap-2">
-        <Button variant={skill ? "success" : "default"} disabled={busy || !attribute || !name.trim() || !integerInRange(max, 0, 100)}>
+        <Button
+          variant={skill ? "success" : "default"}
+          disabled={busy || !attribute || !name.trim() || !integerInRange(max, 0, 100)}
+        >
           {skill ? "Salvar perícia" : "Criar perícia"}
         </Button>
         {skill && (

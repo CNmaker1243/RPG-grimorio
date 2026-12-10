@@ -158,74 +158,77 @@ function PainelMestra() {
   return (
     <div className="space-y-8">
       <h2 className="text-3xl">Painel da mestra</h2>
-      <nav aria-label="Configurações da mestra" className="flex flex-wrap gap-2">
+      <nav aria-label="Configurações da mestra" className="section-nav">
         {[
           ["convites", "Convites"],
           ["configuracoes", "Configurações"],
           ["jogadores", "Jogadores e limites"],
           ["modelos", "Modelos e perícias"],
-          
+          ["testes-livres", "Testes livres"],
+          ["perigo", "Zona de perigo"],
         ].map(([anchor, text]) => (
           <Button asChild variant="secondary" key={anchor}>
             <a href={`#${anchor}`}>{text}</a>
           </Button>
         ))}
       </nav>
-      <section id="convites" className="scroll-mt-28 space-y-3 border-b border-border pb-6">
-        <h2 className="text-2xl font-semibold">Convite</h2>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md border border-border bg-muted px-3 py-2 font-mono text-lg tracking-normal">
-            {c.invite_code}
-          </span>
-          <Button variant="secondary" size="sm" onClick={() => copy(c.invite_code)}>
-            <Copy className="h-4 w-4" /> Código
-          </Button>
-          <Button variant="secondary" size="sm" onClick={() => copy(link)}>
-            <Copy className="h-4 w-4" /> Link
-          </Button>
-          <Button variant="ghost" size="sm" onClick={regen}>
-            <RefreshCw className="h-4 w-4" /> Gerar novo
-          </Button>
-        </div>
-        <p className="break-all text-sm text-muted-foreground">{link}</p>
-      </section>
-
-      <form
-        id="configuracoes"
-        onSubmit={saveSettings}
-        className="scroll-mt-28 space-y-4 border-b border-border pb-6"
-      >
-        <h2 className="text-2xl font-semibold">Configurações da campanha</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Label htmlFor="n">Nome</Label>
-            <Input
-              id="n"
-              required
-              maxLength={120}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
+        <section id="convites" className="app-panel space-y-4">
+          <h2 className="text-2xl font-semibold">Convite</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-md border border-border bg-muted px-3 py-2 font-mono text-lg tracking-normal">
+              {c.invite_code}
+            </span>
+            <Button variant="secondary" size="sm" onClick={() => copy(c.invite_code)}>
+              <Copy className="h-4 w-4" /> Código
+            </Button>
+            <Button variant="secondary" size="sm" onClick={() => copy(link)}>
+              <Copy className="h-4 w-4" /> Link
+            </Button>
+            <Button variant="ghost" size="sm" onClick={regen}>
+              <RefreshCw className="h-4 w-4" /> Gerar novo
+            </Button>
           </div>
-          <div className="space-y-1">
-            <Label htmlFor="l">Fichas por jogador (padrão)</Label>
-            <Input
-              id="l"
-              type="number"
-              min={0}
-              max={50}
-              required
-              value={Number.isNaN(limit) ? "" : limit}
-              onChange={(e) => setLimit(e.target.valueAsNumber)}
-            />
-          </div>
-        </div>
-        <Button variant="success" type="submit" disabled={!name.trim() || !integerInRange(limit, 0, 50)}>
-          Salvar
-        </Button>
-      </form>
+          <p className="break-all text-sm text-muted-foreground">{link}</p>
+        </section>
 
-      <section id="jogadores" className="scroll-mt-28 border-b border-border pb-6">
+        <form id="configuracoes" onSubmit={saveSettings} className="app-panel space-y-4">
+          <h2 className="text-2xl font-semibold">Configurações da campanha</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1">
+              <Label htmlFor="n">Nome</Label>
+              <Input
+                id="n"
+                required
+                maxLength={120}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="l">Fichas por jogador (padrão)</Label>
+              <Input
+                id="l"
+                type="number"
+                min={0}
+                max={50}
+                required
+                value={Number.isNaN(limit) ? "" : limit}
+                onChange={(e) => setLimit(e.target.valueAsNumber)}
+              />
+            </div>
+          </div>
+          <Button
+            variant="success"
+            type="submit"
+            disabled={!name.trim() || !integerInRange(limit, 0, 50)}
+          >
+            Salvar
+          </Button>
+        </form>
+      </div>
+
+      <section id="jogadores" className="app-panel">
         <h2 className="mb-3 text-2xl font-semibold">Jogadores</h2>
         {members.isPending ? (
           <LoadingState label="Carregando jogadores…" />
@@ -288,14 +291,21 @@ function PainelMestra() {
       </section>
 
       <TemplateEditor id={id} />
-      <section className="space-y-3 border-t border-border pt-6">
+      <section id="testes-livres" className="app-panel space-y-3">
         <h2 className="text-2xl">Testes livres de perícia</h2>
-        <p className="text-sm text-muted-foreground">As solicitações e a definição de dificuldade ficam na sala da campanha. Não é necessário cadastrar testes antecipadamente.</p>
-        <Button asChild variant="secondary"><Link to="/campanha/$id" params={{ id }} hash="testes">Abrir solicitações de testes</Link></Button>
+        <p className="text-sm text-muted-foreground">
+          As solicitações e a definição de dificuldade ficam na sala da campanha. Não é necessário
+          cadastrar testes antecipadamente.
+        </p>
+        <Button asChild variant="secondary">
+          <Link to="/campanha/$id" params={{ id }} hash="testes">
+            Abrir solicitações de testes
+          </Link>
+        </Button>
       </section>
 
       {camp.data.userId === c.owner_id && (
-        <section className="rounded-lg border border-destructive/50 bg-card p-5">
+        <section id="perigo" className="app-panel border-destructive/50">
           <h2 className="text-2xl font-semibold text-destructive">Zona de perigo</h2>
           <Button variant="destructive" className="mt-3" onClick={deleteCampaign}>
             Excluir campanha

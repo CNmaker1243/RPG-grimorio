@@ -167,7 +167,7 @@ function Fichas() {
             : "Crie uma ficha acima quando autorizado pela mestra."}
         </EmptyState>
       ) : (
-        <div className="grid min-w-0 gap-5 xl:grid-cols-2">
+        <div className="grid min-w-0 items-start gap-6 xl:grid-cols-2">
           {chars.data.map((c) => (
             <CharacterCard
               key={c.id}
@@ -259,16 +259,16 @@ function CharacterCard({
     void qc.invalidateQueries({ queryKey: ["my-characters"] });
   }
   return (
-    <article
-      id={`ficha-${c.id}`}
-      className="min-w-0 scroll-mt-28 space-y-6 rounded-lg border border-border bg-card p-4 sm:p-6"
-    >
+    <article id={`ficha-${c.id}`} className="app-panel space-y-6">
       <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <h3 className="min-w-0 break-words text-3xl font-semibold">{c.name}</h3>
-        <span className={`pt-2 text-sm ${dirty ? "text-muted-foreground" : "text-success"}`}>{dirty ? "Não salvo" : "Salvo"}</span>
+        <span className={`pt-2 text-sm ${dirty ? "text-muted-foreground" : "text-success"}`}>
+          {dirty ? "Não salvo" : "Salvo"}
+        </span>
       </header>
       {owner && <p className="text-sm text-muted-foreground">Jogador: {owner}</p>}
-      <div className="space-y-2">
+      <div className="section-group">
+        <h4 className="text-xl font-semibold">Identidade do personagem</h4>
         <Label>Nome do personagem</Label>
         <Input
           aria-label={`Nome de ${c.name}`}
@@ -302,8 +302,8 @@ function CharacterCard({
         )}
       </div>
       {fields.length > 0 && (
-        <section className="space-y-4 border-t border-border pt-5">
-          <h4 className="font-display text-2xl">Atributos e informações</h4>
+        <section className="section-group">
+          <h4 className="text-xl font-semibold">Atributos e informações</h4>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
               ...fields.filter((f) => f.kind === "attribute"),
@@ -362,41 +362,48 @@ function CharacterCard({
         </section>
       )}
       {mySkills.length > 0 && (
-        <div className="space-y-3 border-t border-border pt-4">
-          <h3 className="text-2xl">Perícias</h3>
-          {mySkills.map((s) => (
-            <div key={s.id} className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
-                <Label htmlFor={`${c.id}-${s.id}`}>{s.name}</Label>
-                <p className="break-words text-sm text-muted-foreground">
-                  {fields.find((f) => f.id === s.attribute_id)?.name} · máximo {s.max_level}
-                </p>
-                {s.description && (
-                  <p className="break-words text-sm text-muted-foreground">{s.description}</p>
-                )}
+        <div className="section-group">
+          <h4 className="text-xl font-semibold">Perícias</h4>
+          <div className="divide-y divide-border">
+            {mySkills.map((s) => (
+              <div
+                key={s.id}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 py-4 first:pt-0 last:pb-0"
+              >
+                <div className="min-w-0 flex-1">
+                  <Label htmlFor={`${c.id}-${s.id}`}>{s.name}</Label>
+                  <p className="break-words text-sm text-muted-foreground">
+                    {fields.find((f) => f.id === s.attribute_id)?.name} · máximo {s.max_level}
+                  </p>
+                  {s.description && (
+                    <p className="break-words text-sm text-muted-foreground">{s.description}</p>
+                  )}
+                </div>
+                <Input
+                  id={`${c.id}-${s.id}`}
+                  className="w-20 shrink-0"
+                  type="number"
+                  min={0}
+                  max={s.max_level}
+                  step={1}
+                  value={Number.isNaN(data.skills[s.id]) ? "" : (data.skills[s.id] ?? 0)}
+                  onChange={(e) =>
+                    setData((d) => ({
+                      ...d,
+                      skills: { ...d.skills, [s.id]: e.target.valueAsNumber },
+                    }))
+                  }
+                />
               </div>
-              <Input
-                id={`${c.id}-${s.id}`}
-                className="w-20 shrink-0"
-                type="number"
-                min={0}
-                max={s.max_level}
-                step={1}
-                value={Number.isNaN(data.skills[s.id]) ? "" : (data.skills[s.id] ?? 0)}
-                onChange={(e) =>
-                  setData((d) => ({
-                    ...d,
-                    skills: { ...d.skills, [s.id]: e.target.valueAsNumber },
-                  }))
-                }
-              />
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       )}
       <CharacterItems campaignId={c.campaign_id} characterId={c.id} />
-      <div className="space-y-1">
-        <Label htmlFor={`notes-${c.id}`}>Anotações</Label>
+      <div className="section-group">
+        <Label className="font-display text-xl font-semibold" htmlFor={`notes-${c.id}`}>
+          Anotações
+        </Label>
         <Textarea
           id={`notes-${c.id}`}
           value={notes}
@@ -409,12 +416,16 @@ function CharacterCard({
           Revise os valores: atributos de 0 a 100 e perícias até o nível máximo.
         </p>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+      <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
         <Button className="text-destructive" variant="ghost" size="sm" onClick={remove}>
           <Trash2 className="h-4 w-4" />
           Excluir
         </Button>
-        <Button variant="success" onClick={save} disabled={busy || !dirty || !valid || !name.trim()}>
+        <Button
+          variant="success"
+          onClick={save}
+          disabled={busy || !dirty || !valid || !name.trim()}
+        >
           {busy ? "Salvando…" : "Salvar ficha"}
         </Button>
       </div>

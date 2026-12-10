@@ -48,3 +48,8 @@
 - [x] Validate both authorized roles using the existing Gerson Pastelão player and requester GM, without new characters or campaigns.
 - [x] Run available tests and authorized browser checks; record limits in SKILL-TEST-AUDIT.md.
 - [ ] Certify direct GM tests and simultaneous distinct-character/skill requests — requires authorized real sheets with suitable skills; no demonstration data.
+
+# UI organization refinement
+- [x] Inspect real campaign, GM and character screens and identify remaining density problems.
+- [x] Refine main areas, secondary editors and sheet groups without changing logic or data.
+- [x] Run regression tests and multi-width visual checks; record evidence and limitations in UI-ORGANIZATION-AUDIT.md.

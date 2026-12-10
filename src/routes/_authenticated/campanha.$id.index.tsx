@@ -152,10 +152,13 @@ function Sala() {
     r.roller_name || members.data?.find((m) => m.user_id === r.user_id)?.name || "Alguém";
   return (
     <div className="space-y-6">
-      <nav aria-label="Ações da sala" className="flex flex-wrap gap-2 border-b border-border pb-4">
+      <nav aria-label="Ações da sala" className="section-nav">
         {[
+          ["personagens", "Personagens"],
+          ["participantes", "Participantes"],
           ["dados", "Dados"],
           ["testes", "Testes"],
+          ["solicitacoes", "Pendentes"],
           ["combate", "Combate"],
           ["historico", "Histórico"],
         ].map(([anchor, text]) => (
@@ -164,47 +167,70 @@ function Sala() {
           </Button>
         ))}
       </nav>
-      <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div className="min-w-0 space-y-8">
         <div className="min-w-0 space-y-8">
-          <section className="border-b border-border pb-5" aria-label="Personagens disponíveis">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-2xl">
-                {camp.data?.me?.role === "mestra" ? "Personagens da campanha" : "Seus personagens"}
-              </h2>
-              <Button asChild variant="link">
-                <Link to="/campanha/$id/fichas" params={{ id }}>
-                  Ver fichas
-                </Link>
-              </Button>
-            </div>
-            {chars.isPending ? (
-              <LoadingState label="Carregando personagens…" />
-            ) : characterOptions.length ? (
-              <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                {characterOptions.map((c) => (
-                  <li key={c.id}>
-                    <Link
-                      to="/campanha/$id/fichas"
-                      params={{ id }}
-                      className="break-words font-medium text-primary underline-offset-4 hover:underline"
-                    >
-                      {c.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                Nenhum personagem disponível nesta campanha.
-              </p>
-            )}
-          </section>
-          <form
-            id="dados"
-            aria-busy={busy}
-            onSubmit={roll}
-            className="scroll-mt-28 space-y-5 rounded-lg border border-border bg-card p-4 sm:p-6"
-          >
+          <div className="grid min-w-0 items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(240px,0.6fr)]">
+            <section
+              id="personagens"
+              className="app-panel space-y-4"
+              aria-label="Personagens disponíveis"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl">
+                  {camp.data?.me?.role === "mestra"
+                    ? "Personagens da campanha"
+                    : "Seus personagens"}
+                </h2>
+                <Button asChild variant="link">
+                  <Link to="/campanha/$id/fichas" params={{ id }}>
+                    Ver fichas
+                  </Link>
+                </Button>
+              </div>
+              {chars.isPending ? (
+                <LoadingState label="Carregando personagens…" />
+              ) : characterOptions.length ? (
+                <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                  {characterOptions.map((c) => (
+                    <li key={c.id}>
+                      <Link
+                        to="/campanha/$id/fichas"
+                        params={{ id }}
+                        className="break-words font-medium text-primary underline-offset-4 hover:underline"
+                      >
+                        {c.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Nenhum personagem disponível nesta campanha.
+                </p>
+              )}
+            </section>
+            <aside id="participantes" aria-label="Participantes" className="app-panel">
+              <h2 className="mb-4 text-2xl font-semibold">Participantes</h2>
+              {members.isPending ? (
+                <LoadingState label="Carregando participantes…" />
+              ) : members.isError ? (
+                <p className="text-sm text-destructive">Participantes indisponíveis.</p>
+              ) : (
+                <ul className="space-y-3">
+                  {members.data?.map((m) => (
+                    <li key={m.id} className="flex items-center gap-2 text-sm">
+                      {m.role === "mestra" && <Crown className="h-4 w-4 shrink-0 text-primary" />}
+                      <span className="min-w-0 break-words">{m.name}</span>
+                      <span className="ml-auto shrink-0 text-xs text-muted-foreground">
+                        {m.role === "mestra" ? "Mestra" : "Jogador"}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </aside>
+          </div>
+          <form id="dados" aria-busy={busy} onSubmit={roll} className="app-panel space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="flex items-center gap-2 text-2xl font-semibold">
                 <Dices className="h-6 w-6 text-primary" /> Rolador de dados
@@ -396,13 +422,9 @@ function Sala() {
               <DiceResults roll={latest} />
             </section>
           )}
-          <CombatPanel id={id} />
           <SuccessTestRoller id={id} />
-          <section
-            id="historico"
-            className="min-w-0 scroll-mt-28"
-            aria-label="Histórico de rolagens"
-          >
+          <CombatPanel id={id} />
+          <section id="historico" className="app-panel" aria-label="Histórico de rolagens">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-2xl font-semibold">Histórico de rolagens</h2>
               <span className="flex items-center gap-0.5 text-xs text-muted-foreground">
@@ -490,26 +512,6 @@ function Sala() {
             )}
           </section>
         </div>
-        <aside className="min-w-0 border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-          <h2 className="mb-4 text-2xl font-semibold">Participantes</h2>
-          {members.isPending ? (
-            <LoadingState label="Carregando participantes…" />
-          ) : members.isError ? (
-            <p className="text-sm text-destructive">Participantes indisponíveis.</p>
-          ) : (
-            <ul className="space-y-3">
-              {members.data?.map((m) => (
-                <li key={m.id} className="flex items-center gap-2 text-sm">
-                  {m.role === "mestra" && <Crown className="h-4 w-4 shrink-0 text-primary" />}
-                  <span className="min-w-0 break-words">{m.name}</span>
-                  <span className="ml-auto shrink-0 text-xs text-muted-foreground">
-                    {m.role === "mestra" ? "Mestra" : "Jogador"}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </aside>
       </div>
     </div>
   );

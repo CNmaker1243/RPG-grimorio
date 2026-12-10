@@ -63,3 +63,4 @@ use the editor.
 - Keep campaign tools in the existing campaign room with named in-page anchors; campaign resources remain distinct existing routes.
 - Use PageLoadingState only for an existing whole-page content wait and LoadingState for local lists; this preserves non-blocking skeletons without adding asynchronous states.
 - Use the existing success variant for saves and positive confirmations, not neutral creation/navigation or destructive actions; this keeps semantic color hierarchy consistent.
+- Use app-panel for independent areas and section-group/list dividers for related content, avoiding redundant nested cards; native details keeps secondary template editors mounted and discoverable while reducing page density.

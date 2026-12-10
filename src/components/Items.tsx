@@ -312,7 +312,10 @@ function ItemForm({
         onChange={(properties) => setD({ ...d, properties })}
       />
       <div className="flex gap-2">
-        <Button variant={item ? "success" : "default"} disabled={busy || !d.name.trim() || !!formulaError}>
+        <Button
+          variant={item ? "success" : "default"}
+          disabled={busy || !d.name.trim() || !!formulaError}
+        >
           {item ? "Salvar item" : "Criar item"}
         </Button>
         {item && (
@@ -526,8 +529,8 @@ export function CharacterItems({
   const items = useQuery(itemsQuery(campaignId));
   const links = items.data?.links.filter((l) => l.character_id === characterId) ?? [];
   return (
-    <div className="space-y-3 border-t border-border pt-4">
-      <h3 className="text-2xl">Itens</h3>
+    <div className="section-group">
+      <h4 className="text-xl font-semibold">Itens</h4>
       {items.isPending ? (
         <LoadingState label="Carregando inventário…" />
       ) : items.isError ? (
