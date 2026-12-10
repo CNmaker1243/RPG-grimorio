@@ -71,3 +71,6 @@ Campanha real “a volta dos q n foram”, sessões autorizadas da mestra e joga
 - `AGENTS.md`, `roadmap.md`, este relatório e memória de organização visual na identidade aprovada.
 
 Nenhum arquivo de regras, teste, banco, migration, RLS, RPC, autenticação ou hook de realtime foi alterado.
+
+## Verificação de lacunas — 10/12/2026 14:40 UTC
+Os seis pontos do novo pedido (sala, painel da mestra, fichas, cartões/divisores, responsividade e identidade) foram comparados ao código atual e a este relatório. Todos já estão atendidos pelo commit `b4dcce8` (o commit real não se chama “Refinou organização da UI”). Nenhum arquivo de interface foi alterado. Nenhum cartão dentro de cartão foi encontrado no código (`app-panel` aninhado). Nesta rodada, a suíte de testes foi executada novamente; a inspeção visual não foi repetida porque nada mudou desde a verificação registrada acima. As limitações listadas acima continuam valendo.
