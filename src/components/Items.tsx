@@ -312,7 +312,7 @@ function ItemForm({
         onChange={(properties) => setD({ ...d, properties })}
       />
       <div className="flex gap-2">
-        <Button disabled={busy || !d.name.trim() || !!formulaError}>
+        <Button variant={item ? "success" : "default"} disabled={busy || !d.name.trim() || !!formulaError}>
           {item ? "Salvar item" : "Criar item"}
         </Button>
         {item && (
@@ -501,7 +501,7 @@ export function ItemsManager({ id }: { id: string }) {
                             ))}
                         </SelectContent>
                       </Select>
-                      <Button variant="secondary" disabled={!assign[i.id]} onClick={() => give(i)}>
+                      <Button variant="success" disabled={!assign[i.id]} onClick={() => give(i)}>
                         Entregar
                       </Button>
                     </div>

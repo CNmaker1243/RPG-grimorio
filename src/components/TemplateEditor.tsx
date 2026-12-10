@@ -222,6 +222,7 @@ function Model({
             Adicionar campo
           </Button>
           <Button
+            variant="success"
             onClick={save}
             disabled={busy || !name.trim() || fields.some((f) => !f.name.trim())}
           >
@@ -364,7 +365,7 @@ function SkillForm({
         />
       </div>
       <div className="flex gap-2">
-        <Button disabled={busy || !attribute || !name.trim() || !integerInRange(max, 0, 100)}>
+        <Button variant={skill ? "success" : "default"} disabled={busy || !attribute || !name.trim() || !integerInRange(max, 0, 100)}>
           {skill ? "Salvar perícia" : "Criar perícia"}
         </Button>
         {skill && (

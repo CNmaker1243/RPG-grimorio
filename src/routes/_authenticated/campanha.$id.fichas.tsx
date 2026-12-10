@@ -265,7 +265,7 @@ function CharacterCard({
     >
       <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <h3 className="min-w-0 break-words text-3xl font-semibold">{c.name}</h3>
-        <span className="pt-2 text-sm text-muted-foreground">{dirty ? "Não salvo" : "Salvo"}</span>
+        <span className={`pt-2 text-sm ${dirty ? "text-muted-foreground" : "text-success"}`}>{dirty ? "Não salvo" : "Salvo"}</span>
       </header>
       {owner && <p className="text-sm text-muted-foreground">Jogador: {owner}</p>}
       <div className="space-y-2">
@@ -414,7 +414,7 @@ function CharacterCard({
           <Trash2 className="h-4 w-4" />
           Excluir
         </Button>
-        <Button onClick={save} disabled={busy || !dirty || !valid || !name.trim()}>
+        <Button variant="success" onClick={save} disabled={busy || !dirty || !valid || !name.trim()}>
           {busy ? "Salvando…" : "Salvar ficha"}
         </Button>
       </div>

@@ -37,3 +37,7 @@
 - [x] Review existing navigation, sheets, editors and reusable controls without changing RPG rules or identity.
 - [x] Improve campaign hierarchy, character sheets, combat/test feedback, inventory and shared loading/empty/error/confirmation states.
 - [x] Verify GM/player flows and desktop/tablet/mobile layouts; run regression tests and document remaining manual checks in UX-AUDIT.md.
+# Complementary brand audit
+- [x] Inspect accessible internal screens at mobile, tablet and desktop without creating data.
+- [x] Apply semantic positive colors and reuse the logo for existing page-level loading.
+- [x] Run regression tests and validation; document screen-by-screen evidence and blocked checks in BRAND-AUDIT.md.

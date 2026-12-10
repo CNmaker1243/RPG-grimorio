@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { LoadingState, ErrorState, EmptyState } from "@/components/Feedback";
+import { PageLoadingState, ErrorState, EmptyState } from "@/components/Feedback";
 import { ArrowLeft, Crown } from "lucide-react";
 import { campaignQuery } from "@/lib/rpg";
 
@@ -28,7 +28,7 @@ export function useCampaign() {
 function CampaignLayout() {
   const { id } = Route.useParams();
   const { data, isLoading, isError, refetch } = useCampaign();
-  if (isLoading) return <LoadingState label="Abrindo campanha…" />;
+  if (isLoading) return <PageLoadingState label="Abrindo campanha…" />;
   if (isError)
     return (
       <ErrorState

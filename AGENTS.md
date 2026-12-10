@@ -61,3 +61,5 @@ use the editor.
 - Use Feedback components for loading, empty and retryable query errors so unavailable data is never presented as a successful empty list.
 - Use ConfirmProvider's promise-based AlertDialog for destructive actions; preserve existing mutation handlers and restore focus to the invoking control on cancellation.
 - Keep campaign tools in the existing campaign room with named in-page anchors; campaign resources remain distinct existing routes.
+- Use PageLoadingState only for an existing whole-page content wait and LoadingState for local lists; this preserves non-blocking skeletons without adding asynchronous states.
+- Use the existing success variant for saves and positive confirmations, not neutral creation/navigation or destructive actions; this keeps semantic color hierarchy consistent.

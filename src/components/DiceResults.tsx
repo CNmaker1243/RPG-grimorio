@@ -76,7 +76,7 @@ export function DiceResults({ roll }: { roll: DiceRoll }) {
             </span>
             <span className="font-mono">{String(success["dice_count"])}d10</span>
           </div>
-          <div className="grid gap-2 border-l-2 border-primary pl-3">
+          <div className={`grid gap-2 border-l-2 pl-3 ${success["passed"] ? "border-success" : "border-destructive"}`}>
             <strong
               className={
                 success["passed"]
@@ -103,7 +103,7 @@ export function DiceResults({ roll }: { roll: DiceRoll }) {
               <span
                 key={i}
                 aria-label={`d${group.sides}: ${result}`}
-                className={`flex h-9 min-w-9 items-center justify-center rounded-md border px-2 font-mono font-semibold ${success && result >= 6 ? "border-primary bg-primary text-primary-foreground" : "border-border bg-secondary"}`}
+                className={`flex h-9 min-w-9 items-center justify-center rounded-md border px-2 font-mono font-semibold ${success && result >= 6 ? "border-success bg-success text-success-foreground" : "border-border bg-secondary"}`}
               >
                 {result}
               </span>

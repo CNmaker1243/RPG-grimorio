@@ -158,6 +158,7 @@ function TestSettings({ test, refresh }: { test: SuccessTest; refresh: () => Pro
         />
       </div>
       <Button
+        variant="success"
         onClick={save}
         disabled={
           !name.trim() || !Number.isInteger(difficulty) || difficulty < 1 || difficulty > 100

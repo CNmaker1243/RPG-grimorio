@@ -221,7 +221,7 @@ function PainelMestra() {
             />
           </div>
         </div>
-        <Button type="submit" disabled={!name.trim() || !integerInRange(limit, 0, 50)}>
+        <Button variant="success" type="submit" disabled={!name.trim() || !integerInRange(limit, 0, 50)}>
           Salvar
         </Button>
       </form>

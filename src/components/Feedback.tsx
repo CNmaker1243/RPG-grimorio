@@ -2,6 +2,19 @@ import type { ReactNode } from "react";
 import { AlertCircle, ScrollText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BrandLogo } from "@/components/BrandLogo";
+
+/** Only for an existing page-level wait; local lists keep LoadingState. */
+export function PageLoadingState({ label = "Carregando…" }: { label?: string }) {
+  return (
+    <div className="mx-auto w-full max-w-xl py-6">
+      <div className="flex items-center justify-center gap-3">
+        <BrandLogo className="h-12" />
+      </div>
+      <LoadingState label={label} />
+    </div>
+  );
+}
 
 export function LoadingState({ label = "Carregando…" }: { label?: string }) {
   return (

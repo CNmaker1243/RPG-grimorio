@@ -23,3 +23,72 @@
 - Telas internas (sala, fichas, combate, itens, mestra) não foram conferidas visualmente com sessão nesta etapa; herdam os tokens, mas precisam de revisão manual.
 - Tela de carregamento com logo não existe (carregamentos usam skeletons).
 - Nenhuma regra, permissão, banco ou realtime foi alterado.
+
+# Rodada complementar — 10/12/2026
+
+## Escopo e acesso
+- Identidade oficial preservada: nenhuma alteração de logo, asset, paleta, fontes ou dependências.
+- Sessão autorizada da pessoa solicitante restaurada; as três campanhas existentes nessa sessão têm papel **Mestra**. Nenhuma conta, campanha, ficha, item ou rolagem foi criada; nenhum dado foi salvo, removido ou alterado.
+- Não foi escolhida outra conta nem simulada permissão de Jogador. Esse papel permanece pendente por falta de sessão autorizada disponível.
+- Verificação realizada no aplicativo em execução, com Playwright/Chromium: 390px (celular), 768px (tablet), 1280px (desktop, altura 1800px). Capturas de tela e snapshots em `/tmp/browser/brand-review` são evidências temporárias desta execução, não arquivos permanentes do projeto.
+
+## Tabela por área/tela
+
+| Área/tela | Situação | Evidência / limitação |
+| --- | --- | --- |
+| Painel/listagem de campanhas | Verificada | Três campanhas reais da sessão, todas Mestra; 390/768/1280px sem overflow horizontal. Ações de criação/entrada permaneceram neutras e não foram executadas. |
+| Listagem geral de fichas `/fichas` | Verificada | Página acessível nas três larguras, sem overflow. |
+| Sala da campanha | Verificada | As três salas existentes foram abertas nas três larguras. Navegação, participantes, controles e seções preservados. |
+| Fichas e atributos | Corrigida | Duas fichas existentes na campanha com modelo e atributo foram visualizadas; indicador Salvo e botão Salvar ficha passaram a verde. Botão sem alterações permaneceu disabled, opacidade 0,5. Nenhuma edição foi salva. |
+| Modelos/editor de ficha | Corrigida | Modelo existente, campo de atributo, seletor de tipo, remoção e adicionar campo conferidos nas três larguras. Salvar modelo verde; adicionar permanece secundário. |
+| Perícias | Verificada / pendente | Formulário de nova perícia e estado disabled conferidos; nenhum modelo acessível tinha perícias cadastradas. Edição de perícia existente e níveis na ficha não foram certificados. Botão de edição usa success, criação permanece primária. |
+| Itens | Verificada / pendente | Formulário de criação aberto sem envio e lista vazia conferidos nas três larguras. Nenhuma campanha acessível tinha itens; edição e entrega reais não puderam ser visualizadas. Salvar item/Entregar receberam success, criar continua primário. |
+| Inventário | Verificada / pendente | Estado vazio das fichas existentes conferido. Inventário preenchido, quantidades e propriedades aguardam dados existentes acessíveis; nada foi criado para preencher a tela. |
+| Dados individuais e combinados | Verificada | Controles, troca de modalidade e quantidades visualizados; rolar permanece roxo. Nenhuma rolagem executada para não adicionar registros. |
+| Histórico de dados | Verificada | Histórico existente de rolagem livre e ataque em combate, com autor, personagem, expressão, dados, total e horário; conferido nas três larguras. Não foi criado resultado novo. |
+| Testes de sucesso | Verificada / pendente | Formulários de configuração e execução sem testes disponíveis conferidos, incluindo controles disabled. Não existem testes/perícias disponíveis para validar resultado ao vivo ou edição de teste existente. Sucesso já estava verde e não foi recolorido redundante; dados que contam sucesso e borda do resultado foram alinhados ao token semântico. |
+| Combate | Verificada / pendente | Combate existente aguardando defesa, participantes, atributo, resultados e próxima etapa visualizados nas três larguras. Nenhuma ação executada. Estados de vitória, empate, dano e demais etapas não certificados nesta rodada. |
+| Configurações da mestra | Corrigida | Convites, configurações, jogadores/limites, modelos/perícias, testes e zona de perigo nas três campanhas; Salvar verde. Nenhuma configuração ou convite alterado. |
+| Abertura da campanha | Corrigida | Requisição de leitura retida somente no navegador: BrandLogo carregada, 37×48px, fonte original 1102×1428; captura mostra transparência e proporção. Ao liberar a leitura, a sala abriu normalmente. |
+| Skeletons locais | Verificada / preservada | Implementação de LoadingState e todos os seus usos locais mantidos; listas não foram substituídas por tela bloqueante. Não foi retida individualmente cada consulta de cada lista. |
+| Fluxo Jogador: painel, sala, fichas, itens, testes, combate e histórico | Pendente | A sessão autorizada só possui participação como Mestra; nenhuma sessão Jogador autorizada disponível nesta rodada. |
+| Painel da mestra no papel Jogador | Não aplicável | Área exclusiva da Mestra; não houve tentativa de mudar ou contornar permissão. |
+| Home/login | Verificadas na etapa anterior | Nenhuma alteração nesta rodada; as evidências anteriores não foram apresentadas como nova execução. |
+
+## Uso semântico do verde
+- Botões existentes: Salvar configurações da campanha, Salvar ficha, Salvar modelo, Salvar perícia (edição), Salvar teste (edição), Salvar item (edição) e Entregar item.
+- Indicadores: Salvo na ficha; dados que contribuem para sucesso usam `bg-success` com `text-success-foreground`; borda do resultado acompanha Sucesso/Falha.
+- Resultado textual Sucesso já usava `text-success`: preservado sem mudança redundante.
+- Criação, navegação, links, dados, ataques, defesa e dano continuam nas cores anteriores; cancelar/excluir/encerrar não receberam verde.
+- Foreground escuro existente respeitado. Contraste medido no botão Salvar: #171322 sobre #42D392 = **9,51:1**. Hover observado com transparência existente; foco roxo visível e movimentação por Tab conferidos. Com redução de movimento, a transição do botão é `none`.
+- Não se trata de certificação completa de contraste/WCAG: medição cobriu o par semântico verde; leitores de tela, todos os controles e todos os estados ainda dependem de auditoria específica.
+
+## Logo em carregamentos e skeletons preservados
+- Novo componente de apresentação `PageLoadingState` no arquivo Feedback, reutilizando BrandLogo e LoadingState.
+- Aplicado somente no estado **já existente** “Abrindo campanha…” do layout da campanha, sem nova espera assíncrona, atraso, guarda ou animação.
+- Mantidos os skeletons locais de campanhas, fichas, personagens, participantes, histórico, modelos, testes, combate, itens e inventário; o skeleton da própria abertura da campanha também foi preservado.
+- Não foi criada uma tela global nova nem modificado o comportamento de autenticação/transições.
+
+## Arquivos alterados nesta rodada
+- `src/components/Feedback.tsx`
+- `src/components/DiceResults.tsx`
+- `src/components/TemplateEditor.tsx`
+- `src/components/SuccessTests.tsx`
+- `src/components/Items.tsx`
+- `src/routes/_authenticated/campanha.$id.tsx`
+- `src/routes/_authenticated/campanha.$id.fichas.tsx`
+- `src/routes/_authenticated/campanha.$id.mestra.tsx`
+- `AGENTS.md`, `roadmap.md`, este relatório e memória da identidade aprovada.
+
+## Testes e validação
+- `bun run test --maxWorkers=2`: **37 testes aprovados em 10 arquivos**. Não foram adicionados testes de regras, pois nenhuma regra de negócio mudou.
+- Validação automática do projeto após as mudanças de código: **build OK**, entrada 12:20:37 UTC em `build-errors.log`. Não foi executado build de produção separado nem lint geral nesta rodada.
+- Navegador: 14 páginas acessíveis (painel, listagem geral de fichas e quatro páginas por cada uma das três campanhas) × três larguras; nenhum overflow horizontal detectado. Seções abaixo da dobra também capturadas na campanha com fichas/modelo/combate existentes.
+- Botão Salvar: contraste, hover, foco e Tab; Salvar ficha: estado disabled; carregamento de campanha: imagem carregada e retorno ao conteúdo após liberação da requisição de leitura.
+- Nenhum erro de página reportado pelos scripts de conferência. A primeira tentativa de espera confundiu o status “Próxima etapa” com carregamento; corrigiu-se somente o seletor do teste. A primeira medição da imagem aconteceu antes do download terminar; conferência posterior aguardou o carregamento real e confirmou a imagem.
+
+## Limitações restantes
+- Sessão autorizada de Jogador; perícias/testes existentes; itens/inventário preenchidos; resultados de sucesso e demais etapas de combate/dano não disponíveis para esta verificação visual.
+- Não foram executados salvar, entregar, rolar ou excluir: essas ações adicionariam ou modificariam dados existentes, fora do escopo desta rodada.
+- Aparelhos físicos, leitores de tela, todos os diálogos/estados e contraste de toda a aplicação não certificados.
+- Ausência de dados/sessão foi registrada como limitação de verificação, não como defeito. Nenhuma regra de RPG, permissão, autenticação, tabela, migration, RLS, RPC ou realtime foi alterada.
