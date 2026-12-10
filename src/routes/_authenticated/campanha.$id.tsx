@@ -57,7 +57,7 @@ function CampaignLayout() {
     );
   const isMestra = data.me.role === "mestra";
   const tab =
-    "shrink-0 border-b-2 border-transparent px-4 py-3 font-[family-name:var(--cx-mono)] text-xs uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+    "shrink-0 border-b-2 border-transparent px-4 py-3 font-sans font-medium text-xs uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
   const active = { className: "!border-primary !text-foreground" };
   return (
     <div className="space-y-6" style={{ ["--cx-mono" as string]: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace' }}>

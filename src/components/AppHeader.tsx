@@ -32,7 +32,7 @@ export function AppHeader() {
           </Link>
           <nav
             aria-label="Navegação principal"
-            className="flex items-center gap-1 font-[family-name:var(--cx-mono)] text-[0.65rem] uppercase tracking-[0.06em] sm:text-xs sm:tracking-[0.1em]"
+            className="flex items-center gap-1 font-sans font-medium text-[0.65rem] uppercase tracking-[0.06em] sm:text-xs sm:tracking-[0.1em]"
           >
             <Link
               to="/painel"

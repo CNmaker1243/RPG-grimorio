@@ -61,10 +61,10 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-display: "Inter", system-ui, sans-serif;
+  --font-display: "Chakra Petch", "IBM Plex Sans", system-ui, sans-serif;
   --font-rune: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
 }
 
 :root {
@@ -152,8 +152,8 @@
   /* Terminal section titles: mono, uppercase, compact. */
 :where(.app-panel) > h2:first-child,
 :where(.app-panel) > :first-child h2 {
-  font-family: var(--cx-mono);
-  font-size: 0.85rem !important;
+  font-family: var(--font-display);
+  font-size: 0.95rem !important;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -179,7 +179,7 @@
 }
 @utility section-nav {
   @apply sticky top-20 z-10 flex gap-1 overflow-x-auto rounded-[4px] bg-card p-1;
-  font-family: var(--cx-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -188,7 +188,7 @@
   @apply min-h-11 cursor-pointer rounded-[4px] px-3 py-3 text-lg font-semibold hover:bg-secondary/30;
 }
 @utility cx-label {
-  font-family: var(--cx-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 500;
   text-transform: uppercase;

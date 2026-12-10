@@ -210,8 +210,8 @@ function Fichas() {
 }
 
 const CX_CSS = `
-.cx-page{--cx-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-family:Inter,system-ui,sans-serif}
-.cx-page h2,.cx-page h3,.cx-page h4{font-family:Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.cx-page{--cx-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-family:var(--font-sans)}
+.cx-page h2,.cx-page h3,.cx-page h4{font-family:var(--font-display);letter-spacing:0}
 .cx-page h2::before,.cx-page h3::before,.cx-page h4::before{content:none!important}
 .cx-tag{font-family:var(--cx-mono);font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--muted-foreground)}
 .cx-meta{font-family:var(--cx-mono);font-size:.75rem;color:var(--muted-foreground)}
@@ -236,14 +236,14 @@ const CX_CSS = `
 .cx-kv dd{font-family:var(--cx-mono);font-size:.8rem;overflow-wrap:anywhere}
 .cx-main{min-width:0;display:flex;flex-direction:column}
 .cx-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:thin}
-.cx-tab{flex-shrink:0;min-height:2.75rem;padding:0 1rem;font-family:var(--cx-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-foreground);border-bottom:2px solid transparent;margin-bottom:-1px}
+.cx-tab{flex-shrink:0;min-height:2.75rem;padding:0 1rem;font-family:var(--font-sans);font-weight:500;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-foreground);border-bottom:2px solid transparent;margin-bottom:-1px}
 .cx-tab:hover{color:var(--foreground)}
 .cx-tab[aria-selected=true]{color:var(--foreground);border-bottom-color:var(--brand-highlight)}
 .cx-tab:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
 .cx-tab small{margin-left:.4rem;color:var(--muted-foreground);font-size:.7rem}
 .cx-panel{padding:1.25rem;min-width:0}
 @media (min-width:640px){.cx-panel{padding:1.5rem}}
-.cx-h{font-family:var(--cx-mono)!important;font-size:.75rem!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.12em!important;color:var(--muted-foreground);margin-bottom:1rem}
+.cx-h{font-family:var(--font-display)!important;font-size:.85rem!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.12em!important;color:var(--muted-foreground);margin-bottom:1rem}
 .cx-gauges{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1.25rem 1.5rem}
 .cx-gauge{min-width:0;border-top:1px solid var(--border);padding-top:.6rem}
 .cx-gauge input{height:3rem;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;font-family:var(--cx-mono);font-size:2.25rem!important;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:none!important}
