@@ -80,7 +80,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Grimório — Campanhas de RPG" },
+      { title: "Grimório PC — Campanhas de RPG" },
+      { name: "application-name", content: "Grimório PC" },
       {
         name: "description",
         content: "Gerencie campanhas de RPG de mesa com fichas, rolagens e convites.",

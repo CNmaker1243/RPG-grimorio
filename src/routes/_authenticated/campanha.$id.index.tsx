@@ -40,13 +40,13 @@ import { useSheetUpdates } from "@/hooks/use-sheet-updates";
 export const Route = createFileRoute("/_authenticated/campanha/$id/")({
   head: () => ({
     meta: [
-      { title: "Dados e rolagens — Grimório" },
+      { title: "Dados e rolagens — Grimório PC" },
       {
         name: "description",
         content:
           "Rolagens individuais e combinadas com resultados e histórico ao vivo da campanha.",
       },
-      { property: "og:title", content: "Dados e rolagens — Grimório" },
+      { property: "og:title", content: "Dados e rolagens — Grimório PC" },
       {
         property: "og:description",
         content:

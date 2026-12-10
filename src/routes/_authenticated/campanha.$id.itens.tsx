@@ -9,12 +9,12 @@ import { useSheetUpdates } from "@/hooks/use-sheet-updates";
 export const Route = createFileRoute("/_authenticated/campanha/$id/itens")({
   head: () => ({
     meta: [
-      { title: "Itens da campanha — Grimório" },
+      { title: "Itens da campanha — Grimório PC" },
       {
         name: "description",
         content: "Itens, bônus, propriedades e fórmulas de dano definidos pela mestra.",
       },
-      { property: "og:title", content: "Itens da campanha — Grimório" },
+      { property: "og:title", content: "Itens da campanha — Grimório PC" },
       {
         property: "og:description",
         content: "Itens, bônus, propriedades e fórmulas de dano definidos pela mestra.",

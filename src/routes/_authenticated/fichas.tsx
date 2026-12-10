@@ -8,9 +8,9 @@ import { currentUserId } from "@/lib/rpg";
 export const Route = createFileRoute("/_authenticated/fichas")({
   head: () => ({
     meta: [
-      { title: "Minhas fichas — Grimório" },
+      { title: "Minhas fichas — Grimório PC" },
       { name: "description", content: "Todas as suas fichas de personagem." },
-      { property: "og:title", content: "Minhas fichas — Grimório" },
+      { property: "og:title", content: "Minhas fichas — Grimório PC" },
       { property: "og:description", content: "Todas as suas fichas de personagem." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -33,9 +33,9 @@ import { CharacterItems } from "@/components/Items";
 export const Route = createFileRoute("/_authenticated/campanha/$id/fichas")({
   head: () => ({
     meta: [
-      { title: "Fichas da campanha — Grimório" },
+      { title: "Fichas da campanha — Grimório PC" },
       { name: "description", content: "Personagens e anotações da sua campanha de RPG." },
-      { property: "og:title", content: "Fichas da campanha — Grimório" },
+      { property: "og:title", content: "Fichas da campanha — Grimório PC" },
       { property: "og:description", content: "Personagens e anotações da sua campanha de RPG." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

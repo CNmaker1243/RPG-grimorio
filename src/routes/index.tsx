@@ -8,9 +8,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Grimório — Gerencie suas campanhas de RPG" },
+      { title: "Grimório PC — Gerencie suas campanhas de RPG" },
       { name: "description", content: "Crie campanhas, convide jogadores, gerencie fichas e role dados em tempo real." },
-      { property: "og:title", content: "Grimório — Campanhas de RPG de mesa" },
+      { property: "og:title", content: "Grimório PC — Campanhas de RPG de mesa" },
       { property: "og:description", content: "Campanhas, fichas e rolagens para qualquer sistema de RPG." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,7 +45,7 @@ function Index() {
         </div>
       </header>
       <section className="mx-auto max-w-6xl px-4 pt-16 pb-16">
-        <p className="cx-label">Terminal de campanha</p>
+        <p className="cx-label">PONTO CEGO · Terminal de campanha</p>
         <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-foreground sm:text-6xl">
           Sua mesa de RPG, <span className="text-primary">organizada</span>.
         </h1>

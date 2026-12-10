@@ -8,9 +8,9 @@ import { campaignQuery } from "@/lib/rpg";
 export const Route = createFileRoute("/_authenticated/campanha/$id")({
   head: () => ({
     meta: [
-      { title: "Sala da campanha — Grimório" },
+      { title: "Sala da campanha — Grimório PC" },
       { name: "description", content: "Sala da campanha de RPG." },
-      { property: "og:title", content: "Sala da campanha — Grimório" },
+      { property: "og:title", content: "Sala da campanha — Grimório PC" },
       { property: "og:description", content: "Sala da campanha de RPG." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

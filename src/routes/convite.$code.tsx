@@ -8,9 +8,9 @@ export const Route = createFileRoute("/convite/$code")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Convite para campanha — Grimório" },
-      { name: "description", content: "Você foi convidado para uma campanha de RPG no Grimório." },
-      { property: "og:title", content: "Convite para campanha — Grimório" },
+      { title: "Convite para campanha — Grimório PC" },
+      { name: "description", content: "Você foi convidado para uma campanha de RPG no Grimório PC." },
+      { property: "og:title", content: "Convite para campanha — Grimório PC" },
       { property: "og:description", content: "Entre na campanha de RPG com este link." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

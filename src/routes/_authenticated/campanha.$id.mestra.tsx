@@ -19,15 +19,15 @@ import { useSheetUpdates } from "@/hooks/use-sheet-updates";
 export const Route = createFileRoute("/_authenticated/campanha/$id/mestra")({
   head: () => ({
     meta: [
-      { title: "Painel da mestra — Grimório" },
+      { title: "Painel da mestra — Grimório PC" },
       {
         name: "description",
-        content: "Configurações, convites e participantes da campanha no Grimório.",
+        content: "Configurações, convites e participantes da campanha no Grimório PC.",
       },
-      { property: "og:title", content: "Painel da mestra — Grimório" },
+      { property: "og:title", content: "Painel da mestra — Grimório PC" },
       {
         property: "og:description",
-        content: "Configurações, convites e participantes da campanha no Grimório.",
+        content: "Configurações, convites e participantes da campanha no Grimório PC.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -13,9 +13,9 @@ export const Route = createFileRoute("/auth")({
   validateSearch: z.object({ redirect: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Entrar — Grimório" },
-      { name: "description", content: "Entre ou crie sua conta no Grimório." },
-      { property: "og:title", content: "Entrar — Grimório" },
+      { title: "Entrar — Grimório PC" },
+      { name: "description", content: "Entre ou crie sua conta no Grimório PC." },
+      { property: "og:title", content: "Entrar — Grimório PC" },
       { property: "og:description", content: "Acesse suas campanhas de RPG." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -110,6 +110,7 @@ function AuthPage() {
         >
           <BrandLogo className="h-14" nameClassName="text-3xl" />
         </Link>
+        <p className="cx-label mt-2 text-center">PONTO CEGO</p>
         {sent ? (
           <div className="mt-6 space-y-4">
             <h1 className="text-center text-2xl">Confirme seu e-mail</h1>

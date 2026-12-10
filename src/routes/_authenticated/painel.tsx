@@ -14,9 +14,9 @@ import { myCampaignsQuery, errMsg, createCampaign } from "@/lib/rpg";
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
     meta: [
-      { title: "Painel — Grimório" },
+      { title: "Painel — Grimório PC" },
       { name: "description", content: "Suas campanhas de RPG." },
-      { property: "og:title", content: "Painel — Grimório" },
+      { property: "og:title", content: "Painel — Grimório PC" },
       { property: "og:description", content: "Suas campanhas de RPG." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
