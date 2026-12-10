@@ -43,7 +43,8 @@
 - [x] Run regression tests and validation; document screen-by-screen evidence and blocked checks in BRAND-AUDIT.md.
 
 # Free skill tests
-- [ ] Replace advance-test UI with owned-character skill requests and GM resolution.
-- [ ] Add secure, idempotent request RPCs and live request/history refresh; preserve legacy history.
-- [ ] Validate both authorized roles using the existing Gerson Pastelão player and requester GM, without new characters or campaigns.
-- [ ] Run available tests and authorized browser checks; record limits in SKILL-TEST-AUDIT.md.
+- [x] Replace advance-test UI with owned-character skill requests and GM resolution.
+- [x] Add secure, idempotent request RPCs and live request/history refresh; preserve legacy history.
+- [x] Validate both authorized roles using the existing Gerson Pastelão player and requester GM, without new characters or campaigns.
+- [x] Run available tests and authorized browser checks; record limits in SKILL-TEST-AUDIT.md.
+- [ ] Certify direct GM tests and simultaneous distinct-character/skill requests — requires authorized real sheets with suitable skills; no demonstration data.
