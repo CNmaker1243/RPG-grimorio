@@ -73,4 +73,4 @@ use the editor.
 - Crits: weapon config snapshotted into combats; server decides is_critical and multiplies dice only.
 
 ## Co-mestras
-- Any member with role mestra gets full GM tools via is_mestra; only the campaign owner may change roles or remove other members, enforced in members_guard (members may still leave; the owner stays mestra) so direct API calls cannot bypass it.
+- Only the owner changes roles/removes others (members_guard); co-mestras get GM tools via is_mestra.
