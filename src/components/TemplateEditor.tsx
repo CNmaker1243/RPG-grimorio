@@ -45,7 +45,10 @@ export function TemplateEditor({ id }: { id: string }) {
       <p className="text-sm text-muted-foreground">
         Crie um tipo de ficha ou abra um modelo para editar seus campos e perícias.
       </p>
-      <form onSubmit={create} className="app-panel flex flex-col gap-3 sm:flex-row sm:items-end">
+      <form
+        onSubmit={create}
+        className="app-panel flex flex-col gap-3 sm:flex-row sm:items-end [&>div:first-child]:mb-0 [&>div:first-child]:border-b-0 [&>div:first-child]:pb-0"
+      >
         <div className="min-w-0 flex-1 space-y-2">
           <Label htmlFor="template-name">Novo tipo de ficha</Label>
           <Input
