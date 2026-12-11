@@ -71,3 +71,6 @@ use the editor.
 ## Items
 - Item category/damage type are labels; deals_damage gates damage_formula. Consumables use the locked, idempotent use_consumable RPC (roll_mode item_use); last unit deletes the link. Helpers in `src/lib/items.ts`.
 - Crits: weapon config snapshotted into combats; server decides is_critical and multiplies dice only.
+
+## Co-mestras
+- Any member with role mestra gets full GM tools via is_mestra; only the campaign owner may change roles or remove other members, enforced in members_guard (members may still leave; the owner stays mestra) so direct API calls cannot bypass it.

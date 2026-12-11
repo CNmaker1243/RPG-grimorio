@@ -4,7 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Copy, RefreshCw, UserMinus } from "lucide-react";
+import { Copy, Crown, RefreshCw, ShieldMinus, ShieldPlus, UserMinus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -56,8 +56,10 @@ function PainelMestra() {
   }, [c]);
 
   if (camp.data?.me?.role !== "mestra")
-    return <p className="text-muted-foreground">Área exclusiva da mestra.</p>;
+    return <p className="text-muted-foreground">Área exclusiva das mestras da campanha.</p>;
   if (!c) return null;
+  const isOwner = camp.data.userId === c.owner_id;
+  const masters = members.data?.filter((m) => m.role === "mestra") ?? [];
   const link = `${window.location.origin}/convite/${c.invite_code}`;
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ["campaign", id] });
@@ -114,6 +116,26 @@ function PainelMestra() {
     }
     refresh();
   }
+  async function setRole(mid: string, n: string, role: "mestra" | "jogador") {
+    const promote = role === "mestra";
+    if (
+      !(await confirm({
+        title: promote ? `Tornar "${n}" co-mestra?` : `Voltar "${n}" a jogador?`,
+        description: promote
+          ? "Ela terá as mesmas ferramentas de mestra: verá todas as fichas e inventários e poderá gerenciar modelos, itens, combates e testes. Só você pode alterar papéis ou remover pessoas."
+          : "Ela perderá as ferramentas de mestra e passará a ver só as próprias fichas.",
+        action: promote ? "Tornar co-mestra" : "Voltar a jogador",
+      }))
+    )
+      return;
+    const { error } = await supabase.from("campaign_members").update({ role }).eq("id", mid);
+    if (error) {
+      toast.error(errMsg(error));
+      return;
+    }
+    toast.success(promote ? "Agora é co-mestra" : "Agora é jogador");
+    refresh();
+  }
   async function removeMember(mid: string, n: string) {
     if (
       !(await confirm({
@@ -164,6 +186,7 @@ function PainelMestra() {
           ["preparacao", "Preparação"],
           ["convites", "Convites"],
           ["configuracoes", "Configurações"],
+          ["mestras", "Mestras"],
           ["jogadores", "Jogadores e limites"],
           ["modelos", "Modelos e perícias"],
           ["testes-livres", "Testes de perícia"],
@@ -231,6 +254,39 @@ function PainelMestra() {
         </form>
       </div>
 
+      <section id="mestras" className="app-panel">
+        <h2 className="mb-3 text-2xl font-semibold">Mestras</h2>
+        <ul className="divide-y divide-border">
+          {masters.map((m) => {
+            const creator = m.user_id === c.owner_id;
+            return (
+              <li key={m.id} className="flex flex-col gap-3 py-4 sm:flex-row sm:flex-wrap sm:items-center">
+                <span className="flex min-w-0 items-center gap-2 font-semibold sm:w-48">
+                  <Crown aria-hidden className="h-4 w-4 shrink-0 text-primary" />
+                  <span className="break-words">{m.name}</span>
+                </span>
+                <span className="cx-label">{creator ? "Criadora" : "Co-mestra"}</span>
+                {isOwner && !creator && (
+                  <div className="flex flex-wrap gap-2 sm:ml-auto">
+                    <Button variant="secondary" size="sm" onClick={() => setRole(m.id, m.name, "jogador")}>
+                      <ShieldMinus className="h-4 w-4" /> Voltar a jogador
+                    </Button>
+                    <Button variant="ghost" size="sm" className="text-destructive" onClick={() => removeMember(m.id, m.name)}>
+                      <UserMinus className="h-4 w-4" /> Remover
+                    </Button>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {isOwner
+            ? "Só você, como criadora, pode tornar jogadores co-mestras, rebaixá-las ou remover participantes."
+            : "Só a criadora da campanha pode alterar papéis ou remover participantes."}
+        </p>
+      </section>
+
       <section id="jogadores" className="app-panel">
         <h2 className="mb-3 text-2xl font-semibold">Jogadores</h2>
         {members.isPending ? (
@@ -274,14 +330,21 @@ function PainelMestra() {
                     }}
                   />
                 </label>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-destructive sm:ml-auto"
-                  onClick={() => removeMember(m.id, m.name)}
-                >
-                  <UserMinus className="h-4 w-4" /> Remover
-                </Button>
+                {isOwner && (
+                  <div className="flex flex-wrap gap-2 sm:ml-auto">
+                    <Button variant="secondary" size="sm" onClick={() => setRole(m.id, m.name, "mestra")}>
+                      <ShieldPlus className="h-4 w-4" /> Tornar co-mestra
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-destructive"
+                      onClick={() => removeMember(m.id, m.name)}
+                    >
+                      <UserMinus className="h-4 w-4" /> Remover
+                    </Button>
+                  </div>
+                )}
                 <TemplatePermissions id={id} memberId={m.id} />
               </li>
             ))}

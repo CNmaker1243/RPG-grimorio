@@ -92,6 +92,13 @@
       "when": 1796922587619,
       "tag": "0012_weapon_critical_hits",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796995499783,
+      "tag": "0013_co_mestras_owner_managed_roles",
+      "breakpoints": true
     }
   ]
 }
